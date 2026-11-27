@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_sf_iuop" model="ir.ui.view">
+        <field name="name">product.template.form.sf.iuop</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock_delivery.product_template_hs_code"/>
+        <field name="arch" type="xml">
+            <field name="country_of_origin" position="after">
+                <field name="sf_iuop_ename"/>
+                <field name="sf_iuop_length"/>
+                <field name="sf_iuop_width"/>
+                <field name="sf_iuop_height"/>
+            </field>
+        </field>
+    </record>
+</odoo>

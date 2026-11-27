@@ -1,0 +1,64 @@
+# Woow_odoo_delivery_sf
+
+WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`delivery_sf_iuop`**。
+
+從台灣出貨，經順豐推薦的 **IUOP_CREATE_ORDER（國際快遞業務場景接口）** 建單、取消、取得面單與報關發票連結。
+授權 **LGPL-3**（寫在模組 manifest；若日後公開發佈，請補上完整授權全文）。
+
+## 與 `mommy_delivery_sf` 的關係
+
+這是**獨立重寫**的模組，不依賴、也不包含任何 `mommy_*`（Qingdao Ohm，OPL-1）廠商程式碼：
+
+- `depends` 只有 Odoo 自己的 `stock_delivery`、`sale_stock`；Python 套件只有 Odoo 本來就必備的 `requests`、`cryptography`。
+- 運送類型是 `sf_iuop`、欄位前綴 `sf_iuop_`，與廠商模組**不衝突，可並存**。
+- 連線與 AES 加密是 WoowTech 自己的程式；訊息格式與在順豐正式環境驗證過的舊實作位元組層級相容
+  （2026-11-27 以新舊客戶端互相加解密、比對簽章確認）。
+- 本專案的測試用 `tools/odoo.sh`，它的 addons 路徑**只有 Odoo 本身與本專案**：能安裝並通過測試，就證明不需要其他模組。
+
+## 已決定的做法（2026-11-27）
+
+| 項目 | 決定 |
+|---|---|
+| 取件 | 上門收件（`pickupType=1`） |
+| 運費 | 我們付，寄付月結（`payMethod=1` ＋ 月結卡） |
+| 關稅 | 我們付，寄方付（`taxPayMethod=1` ＋ 月結卡） |
+| 授權 | 獨立 WoowTech 模組，LGPL-3 |
+| 目標站 | `aiot.woowtech.io`（WoowTech 正式站，Odoo 18.0-20250807） |
+| 順豐帳號 | 已在 IUOP 註冊（客戶編號由順豐提供）；路線：台灣寄台灣、台灣寄國外 |
+| 產品碼 | 境內 `INT0005` 順豐特快；跨境 `INT0008` 國際標快（包裹）；港澳菲 `INT0139` 國際標快＋ |
+
+這些是模組的**預設值**，仍可在運送方式上逐一更改。程式依順豐官方規格 `IUOP_CREATE_ORDER`（2026-11-27 讀取）修正，差異見 `docs/上線手冊.md` 第 5 節。
+
+## 目錄
+
+```
+addons/delivery_sf_iuop/     模組本體
+  models/sf_rules.py         申報與付款規則（純 Python）
+  models/sf_client.py        順豐連線、加密、簽章（純 Python）
+  models/sf_order.py         訂單訊息組裝（純 Python）
+  models/delivery_carrier.py 運送方式：建單、取消、報價
+  tests/                     自動測試（見下）
+docs/上線手冊.md              安裝、設定、驗收、回滾
+docs/SF_索取資料清單.md        要向順豐索取／確認的資料
+tools/configure_carriers.py  一次設定好正式站的兩個順豐運送方式（金鑰執行時才輸入，預設只預覽）
+tools/                       測試執行腳本
+```
+
+## 測試
+
+```bash
+tools/run_pure_tests.sh      # 不需要 Odoo：規則 58 項＋連線層 15 項（對假的順豐閘道）
+tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 133 項（預設資料庫 dsi_dev）
+SF_TEST_DB=dsi_x tools/run_odoo_tests.sh   # 資料庫不存在就「全新安裝」，存在就「升級」
+```
+
+測試分六個接縫：① 申報與付款規則 ② 建單 ③ 取消 ④ 運費報價 ⑤ 安裝與權限 ⑥ 連線層（加密、簽章、token、錯誤、日誌）。
+**沒有任何測試會連到順豐**：順豐在 ②–⑤ 是假的客戶端，在 ⑥ 是假的閘道（用另一個 AES 函式庫獨立解密）。
+測試用的憑證都是明顯的假值（`TEST-…`）。
+
+測試共用 `~/work/odoo-sf-recovery-20261127/runtime/` 的 Odoo 原始碼、虛擬環境與內嵌資料庫
+（可用環境變數 `SF_RUNTIME` 指向別處）。
+
+## 還沒做、或要順豐回答的事
+
+見 `docs/上線手冊.md` 第 8 節與 `docs/SF_索取資料清單.md`。

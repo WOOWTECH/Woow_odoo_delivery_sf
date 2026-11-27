@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_sf_iuop" model="ir.ui.view">
+        <field name="name">stock.picking.form.sf.iuop</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='tracking']" position="after">
+                <field name="delivery_type" invisible="1"/>
+                <field name="sf_iuop_order_no" invisible="delivery_type != 'sf_iuop' or not sf_iuop_order_no"/>
+                <field name="sf_iuop_label_url" widget="url" text="Print Label" invisible="delivery_type != 'sf_iuop' or not sf_iuop_label_url"/>
+                <field name="sf_iuop_invoice_url" widget="url" text="Print Invoice" invisible="delivery_type != 'sf_iuop' or not sf_iuop_invoice_url"/>
+            </xpath>
+            <button name="print_return_label" position="after">
+                <button name="action_sf_iuop_book" string="Order SF" type="object" class="oe_highlight"
+                        invisible="delivery_type != 'sf_iuop' or carrier_tracking_ref or state in ('draft', 'cancel')"/>
+            </button>
+        </field>
+    </record>
+</odoo>

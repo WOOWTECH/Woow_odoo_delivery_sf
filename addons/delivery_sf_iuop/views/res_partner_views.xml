@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_sf_iuop" model="ir.ui.view">
+        <field name="name">res.partner.form.sf.iuop</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="sf_iuop" string="SF Express">
+                    <group>
+                        <group string="Customs (cross-border receivers in Korea, Indonesia)">
+                            <field name="sf_iuop_cert_type"/>
+                            <field name="sf_iuop_cert_no"/>
+                        </group>
+                        <group string="Korean address">
+                            <field name="sf_iuop_road"/>
+                            <field name="sf_iuop_building"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delivery_carrier_form_sf_iuop" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.sf.iuop</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='destination']" position="before">
+                <page name="sf_iuop" string="SF Express (IUOP)" invisible="delivery_type != 'sf_iuop'">
+                    <group>
+                        <!-- groups: the credential fields are dropped from this view for everybody
+                             but stock managers -->
+                        <group string="Credentials">
+                            <field name="sf_iuop_app_key" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_app_secret" password="1" invisible="not prod_environment"/>
+                            <field name="sf_iuop_sandbox_app_secret" password="1" invisible="prod_environment"/>
+                            <field name="sf_iuop_aes_key" password="1" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_customer_code" required="delivery_type == 'sf_iuop'" placeholder="ICRM-XXXXXXXXXX"/>
+                            <field name="sf_iuop_monthly_card"/>
+                        </group>
+                        <group string="Shipping">
+                            <field name="sf_iuop_domestic_product_code" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_product_code" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_pickup_type" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_pickup_hour" widget="float_time" invisible="sf_iuop_pickup_type != '1'"/>
+                            <field name="sf_iuop_pickup_timezone" invisible="sf_iuop_pickup_type != '1'" required="delivery_type == 'sf_iuop' and sf_iuop_pickup_type == '1'"/>
+                            <field name="sf_iuop_freight_payment" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_tax_payer" required="delivery_type == 'sf_iuop'"/>
+                            <field name="sf_iuop_default_unit_weight"/>
+                            <field name="sf_iuop_sender_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

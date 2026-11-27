@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Starts on "Get Rate" with the manual "Order SF" button: validating a delivery must not
+             create real SF shipments (or fail on missing credentials) until someone has configured
+             and checked the carrier and switched Integration Level to create shipments. -->
+        <record id="carrier_sf_iuop" model="delivery.carrier">
+            <field name="name">SF Express (IUOP)</field>
+            <field name="delivery_type">sf_iuop</field>
+            <field name="product_id" ref="delivery.product_product_delivery"/>
+            <field name="integration_level">rate</field>
+        </record>
+    </data>
+</odoo>
