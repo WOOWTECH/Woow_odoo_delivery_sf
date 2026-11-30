@@ -15,18 +15,21 @@ regions SF serves.
 * Freight and duties can be paid by the sender on the monthly account, or by the receiver.
 * A cancellation only counts when SF confirms it.
 * The SF credentials are visible to stock managers only; warehouse users still ship and cancel.
+* Per-delivery receiver details can be entered without creating a customer contact.
+* The receiver workspace is visible on outgoing drafts; delivery slips use the actual address.
 
 Independent of any other SF module: it depends on Odoo's own delivery modules only.
 """,
     'author': "WoowTech",
     'website': "https://woowtech.com",
     'category': 'Inventory/Delivery',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.2.0',
     'license': 'LGPL-3',
     'depends': ['stock_delivery', 'sale_stock'],
     'data': [
         'views/delivery_carrier_views.xml',
         'views/stock_picking_views.xml',
+        'views/report_deliveryslip.xml',
         'views/product_template_views.xml',
         'views/res_partner_views.xml',
         'data/delivery_carrier_data.xml',

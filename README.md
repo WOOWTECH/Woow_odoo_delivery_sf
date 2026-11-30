@@ -3,7 +3,16 @@
 WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`delivery_sf_iuop`**。
 
 從台灣出貨，經順豐推薦的 **IUOP_CREATE_ORDER（國際快遞業務場景接口）** 建單、取消、取得面單與報關發票連結。
-授權 **LGPL-3**（寫在模組 manifest；若日後公開發佈，請補上完整授權全文）。
+授權 **LGPL-3**，授權全文已附於倉庫與模組內。
+
+## 18.0.1.2.0：送貨單直接填本次順豐收件資料
+
+此功能已併入同一個 `delivery_sf_iuop` 模組，安裝或升級順豐套件就有，不需額外地址模組。
+出貨送貨單新增「順豐出貨」頁籤，草稿也可見；可切換沿用原收貨地址或直接填本張單的
+收件人、電話、國家與詳細地址，不建立／修改客戶聯絡人。原生送貨單列印也採本次地址。
+已建運單會鎖定收件資料，先確認物流取消成功，再改址重訂。
+
+操作、升級、驗證與尚未部署正式站的界線，見 [本單收件地址說明](docs/本單順豐收件地址_18.0.1.2.0.md)。
 
 ## 與 `mommy_delivery_sf` 的關係
 
@@ -48,7 +57,7 @@ tools/                       測試執行腳本
 
 ```bash
 tools/run_pure_tests.sh      # 不需要 Odoo：規則 58 項＋連線層 15 項（對假的順豐閘道）
-tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 133 項（預設資料庫 dsi_dev）
+tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 157 項（預設資料庫 dsi_dev）
 SF_TEST_DB=dsi_x tools/run_odoo_tests.sh   # 資料庫不存在就「全新安裝」，存在就「升級」
 ```
 

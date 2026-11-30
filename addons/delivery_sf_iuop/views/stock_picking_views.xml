@@ -13,8 +13,58 @@
             </xpath>
             <button name="print_return_label" position="after">
                 <button name="action_sf_iuop_book" string="Order SF" type="object" class="oe_highlight"
-                        invisible="delivery_type != 'sf_iuop' or carrier_tracking_ref or state in ('draft', 'cancel')"/>
+                        invisible="picking_type_code != 'outgoing' or delivery_type != 'sf_iuop' or carrier_tracking_ref or state in ('draft', 'cancel')"/>
             </button>
+            <xpath expr="//notebook" position="inside">
+                <page name="sf_iuop_shipping" string="順豐出貨" invisible="picking_type_code != 'outgoing'">
+                    <field name="sf_iuop_receiver_locked" invisible="1"/>
+                    <field name="sf_iuop_receiver_country_code" invisible="1"/>
+                    <div class="alert alert-info" role="status" invisible="delivery_type == 'sf_iuop'">
+                        可先準備本張單的順豐收件資料。要使用順豐建單，請在下方選擇 SF Express (IUOP) 承運商；其他承運商不會使用本區的自訂地址。
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="state != 'draft'">
+                        草稿可以填寫地址。請先加入出貨品項並按上方「標記為待辦」，之後才會顯示 Order SF；「核實／驗證」是完成庫存出貨的另一個動作。
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="not sf_iuop_receiver_locked">
+                        本張單已有順豐運單，或送貨作業已完成／取消，收件資料已鎖定。已建單改址須先確認物流取消成功，再重新建單並換貼新面單。
+                    </div>
+                    <group>
+                        <field name="carrier_id" string="承運商／運送方式" readonly="sf_iuop_receiver_locked" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="sf_iuop_receiver_mode" widget="radio" readonly="sf_iuop_receiver_locked"/>
+                    </group>
+                    <div class="mb-3" invisible="sf_iuop_receiver_mode != 'custom'">
+                        <p>以下資料只儲存在本張送貨單，不會新增或改寫客戶聯絡人。原銷售單、發票與原收貨地址保留；順豐面單與本張送貨單列印使用下列實際收件資料。</p>
+                        <button name="action_sf_iuop_copy_receiver" type="object" string="帶入原收貨地址再修改" class="btn-secondary" invisible="sf_iuop_receiver_locked"/>
+                    </div>
+                    <group name="sf_iuop_custom_receiver" invisible="sf_iuop_receiver_mode != 'custom'">
+                        <group string="本次實際收件人">
+                            <field name="sf_iuop_receiver_name" readonly="sf_iuop_receiver_locked" placeholder="例如：陳先生（內湖案場）"/>
+                            <field name="sf_iuop_receiver_phone" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_kind" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_company" invisible="sf_iuop_receiver_kind != 'company'" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_email" widget="email" readonly="sf_iuop_receiver_locked"/>
+                        </group>
+                        <group string="本次實際送達地點">
+                            <field name="sf_iuop_receiver_country_id" readonly="sf_iuop_receiver_locked" options="{'no_create': True}"/>
+                            <field name="sf_iuop_receiver_state_id" domain="[('country_id', '=', sf_iuop_receiver_country_id)]" readonly="sf_iuop_receiver_locked" options="{'no_create': True}"/>
+                            <field name="sf_iuop_receiver_city" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_street" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_street2" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_zip" readonly="sf_iuop_receiver_locked"/>
+                        </group>
+                        <group string="跨境清關（依目的地填寫）" invisible="sf_iuop_receiver_country_code not in ('KR', 'ID')">
+                            <field name="sf_iuop_receiver_cert_type" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_cert_no" readonly="sf_iuop_receiver_locked"/>
+                            <field name="sf_iuop_receiver_road" readonly="sf_iuop_receiver_locked" invisible="sf_iuop_receiver_country_code != 'KR'"/>
+                            <field name="sf_iuop_receiver_building" readonly="sf_iuop_receiver_locked" invisible="sf_iuop_receiver_country_code != 'KR'"/>
+                        </group>
+                    </group>
+                    <group string="建單前核對">
+                        <field name="sf_iuop_receiver_preview" nolabel="1" readonly="1"/>
+                    </group>
+                    <p class="text-muted">建單前請核對姓名、電話、國家、縣市／省、城市／區、詳細地址與郵遞區號。缺項會在建單前提示；建立新運單後，請再次核對順豐面單。</p>
+                </page>
+            </xpath>
         </field>
     </record>
 </odoo>

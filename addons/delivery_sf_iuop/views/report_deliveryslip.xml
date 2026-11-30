@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_custom_receiver" inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[@name='outgoing_delivery_address']" position="replace">
+            <div name="outgoing_delivery_address" t-if="o._sf_iuop_has_custom_receiver() or o.should_print_delivery_address()">
+                <strong>Delivery Address:</strong>
+                <div t-if="o._sf_iuop_has_custom_receiver()" name="sf_iuop_actual_delivery_address">
+                    <div t-if="o.sf_iuop_receiver_kind == 'company'" t-field="o.sf_iuop_receiver_company"/>
+                    <div t-field="o.sf_iuop_receiver_name"/>
+                    <div t-field="o.sf_iuop_receiver_country_id.name"/>
+                    <div><span t-field="o.sf_iuop_receiver_state_id.name"/> <span t-field="o.sf_iuop_receiver_city"/></div>
+                    <div t-field="o.sf_iuop_receiver_street"/>
+                    <div t-field="o.sf_iuop_receiver_street2"/>
+                    <div t-field="o.sf_iuop_receiver_zip"/>
+                    <div t-field="o.sf_iuop_receiver_phone"/>
+                </div>
+                <div t-else="" t-out="o.move_ids[0].partner_id or o.partner_id"
+                     t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

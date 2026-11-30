@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
+import re
 
 import pytz
 from markupsafe import Markup
@@ -221,18 +222,25 @@ class DeliveryCarrier(models.Model):
         """``(order, problems)`` for one picking. Everything SF would reject is collected into
         ``problems`` (and ``order`` is None) so it can be reported before anything is sent."""
         sender = self._sf_iuop_sender(picking)
-        receiver = picking.partner_id
         sender_info = self._sf_iuop_party(sender, sender.commercial_partner_id.name, cargo_type=2)
-        receiver_company = receiver.commercial_partner_id
-        receiver_info = self._sf_iuop_party(
-            receiver, receiver_company.name if receiver_company.is_company else "",
-            cargo_type=2 if receiver_company.is_company else 1,    # 2 company, 1 personal shipment
-            receiver=True)
+        receiver_info = self._sf_iuop_receiver_info(picking)
         domestic = bool(sender_info["country"]) and sender_info["country"] == receiver_info["country"]
 
         problems = (sf_rules.party_problems(sender_info, "寄件人")
                     + sf_rules.party_problems(receiver_info, "收件人")
                     + sf_rules.destination_problems(sender_info, receiver_info))
+        if picking.sf_iuop_receiver_mode == 'custom':
+            if not (picking.sf_iuop_receiver_street or '').strip() and not (
+                    picking.sf_iuop_receiver_street2 or '').strip():
+                problems.append('收件人: 缺少詳細地址（街道／門牌）')
+            if picking.sf_iuop_receiver_kind == 'company' and not receiver_info['company'].strip():
+                problems.append('收件人: 公司收件必須填實際收件公司')
+            if ((self.country_ids and picking.sf_iuop_receiver_country_id not in self.country_ids)
+                    or (self.state_ids and picking.sf_iuop_receiver_state_id not in self.state_ids)
+                    or (self.zip_prefix_ids and not re.match(
+                        '|'.join('^' + prefix for prefix in self.zip_prefix_ids.mapped('name')),
+                        (picking.sf_iuop_receiver_zip or '').upper()))):
+                problems.append('收件人: 實際收件地址不符合本承運商的國家／地區／郵遞區號範圍，請選擇正確順豐承運商')
         lines = self._sf_iuop_declaration_lines(picking)
         items = self._sf_iuop_collect(
             problems, sf_rules.declaration_items, lines,
@@ -281,6 +289,35 @@ class DeliveryCarrier(models.Model):
         else the company's."""
         warehouse_partner = picking.picking_type_id.warehouse_id.partner_id
         return self.sf_iuop_sender_id or warehouse_partner or picking.company_id.partner_id
+
+    def _sf_iuop_receiver_info(self, picking):
+        """Read the chosen source without creating a contact, even a temporary database one."""
+        if picking.sf_iuop_receiver_mode != 'custom':
+            receiver = picking.partner_id
+            company = receiver.commercial_partner_id
+            return self._sf_iuop_party(
+                receiver, company.name if company.is_company else '',
+                cargo_type=2 if company.is_company else 1, receiver=True)
+        country = picking.sf_iuop_receiver_country_id
+        city = picking.sf_iuop_receiver_city or ''
+        state = picking.sf_iuop_receiver_state_id.name or ''
+        return {
+            'contact': picking.sf_iuop_receiver_name or '',
+            'company': (picking.sf_iuop_receiver_company or '') if picking.sf_iuop_receiver_kind == 'company' else '',
+            'country': country.code or '',
+            'postCode': picking.sf_iuop_receiver_zip or '',
+            'regionFirst': state or (city if country and not country.state_ids else ''),
+            'regionSecond': city,
+            'address': ' '.join(part for part in (
+                state, city, picking.sf_iuop_receiver_street, picking.sf_iuop_receiver_street2) if part),
+            'phoneNo': picking.sf_iuop_receiver_phone or '',
+            'email': picking.sf_iuop_receiver_email or '',
+            'cargoType': 2 if picking.sf_iuop_receiver_kind == 'company' else 1,
+            'certType': picking.sf_iuop_receiver_cert_type or '',
+            'certCardNo': picking.sf_iuop_receiver_cert_no or '',
+            'regionFifth': picking.sf_iuop_receiver_road or '',
+            'regionSixth': picking.sf_iuop_receiver_building or '',
+        }
 
     @staticmethod
     def _sf_iuop_party(partner, company, cargo_type, receiver=False):
