@@ -33,6 +33,7 @@
 <a href="#flow-fulfillment">揀貨、順豐與出庫</a>
 <a href="#flow-invoicing">發票、電子發票與收款</a>
 <a href="#flow-returns">退貨、折讓與退款</a>
+<a href="#shipping-buttons">找不到建單／核實／取消按鈕</a>
 <a href="#customer-tracking">客戶自己查訂單與貨況</a>
 <a href="#flow-troubleshooting">常見問題與教學 PDF</a>
 <a href="#inline-receiver">新版：本單直接填址</a>
@@ -60,7 +61,7 @@
  <div class="hero-copy">
   <div class="eyebrow">Woowtech × SF Express</div>
   <h1>從電商下單，<br>到出貨、開票與收款。</h1>
-  <p class="lead">從電商或業務報價開始，串起銷售訂單、案場地址、順豐、庫存、發票、收款與退貨，並讓客戶自行查件。共 83 張 Odoo 18 操作截圖（74 張隔離環境、9 張正式站，含明確標示的模擬貨況畫面），另有 1 張正式順豐面單預覽與 2 份教學 PDF。跨境寄送仍保留實際權限與驗收限制。</p>
+  <p class="lead">從電商或業務報價開始，串起銷售訂單、案場地址、順豐、庫存、發票、收款與退貨，並讓客戶自行查件。共 88 張 Odoo 18 操作截圖（79 張隔離環境、9 張正式站，含明確標示的模擬貨況畫面），另有 1 張正式順豐面單預覽與 2 份教學 PDF。跨境寄送仍保留實際權限與驗收限制。</p>
   <p class="script">Ready to ship.</p>
   <div class="hero-links"><a class="btn primary" href="#inline-receiver">看本單直接填址</a><a class="btn secondary" href="#daily">查看出貨步驟</a><a class="btn secondary" href="#routes">查目的地條件</a></div>
   <p class="source-line">正式站目前版本：<strong>delivery_sf_iuop 18.0.1.2.0</strong><br>2026.11.30 22:13（台灣時間）已升級，重新整理 Odoo 即可使用<br>本頁整合你標記的後續對話；不是舊版 mommy_delivery_sf 的操作手冊。</p>
@@ -107,6 +108,21 @@
 <p class="caption">下載檔全為隔離教學資料，不能用於實際出貨、報帳或申報；送貨單不是順豐面單，會計發票不是統一發票證明聯。</p>
 <p>原生功能參考：<a href="https://www.odoo.com/documentation/18.0/applications/websites/ecommerce/order_handling.html" target="_blank" rel="noopener">電商訂單處理</a>、<a href="https://www.odoo.com/documentation/18.0/applications/finance/payment_providers/wire_transfer.html" target="_blank" rel="noopener">電匯付款</a>、<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/invoicing/invoicing_policy.html" target="_blank" rel="noopener">開票政策</a>、<a href="https://www.odoo.com/documentation/18.0/applications/finance/accounting/payments/forecast.html" target="_blank" rel="noopener">付款與暫收款項</a>、<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/returns.html" target="_blank" rel="noopener">退貨與退款</a>。實際按鈕與欄位以本次原生介面實拍及正式站權限為準。</p></section>
 
+<section class="section" id="shipping-buttons">
+<div class="section-heading"><p class="eyebrow">Shipping Controls</p><h2>找不到 Order SF、核實、取消時，先看這裡</h2></div>
+<p><strong>按鈕會隨送貨單狀態與承運商改變。</strong>電商或銷售訂單確認後，從右上的「送貨」開啟庫存送貨單。在完成出庫前，打開「順豐出貨」頁籤選擇 SF Express 或 SF Express 標快+，再填寫本次收件資料。</p>
+<div class="callout"><strong>先確認是不是已完成的單</strong><p>已完成且未選順豐的送貨單，沒有 Order SF、核實或取消庫存單，是正常狀態規則。不要再核實、強改狀態或建立重複出貨。若實際需要撤銷出庫，請按事實處理退貨。</p></div>
+<div class="table-wrap"><table><thead><tr><th>按鈕</th><th>處理什麼</th><th>何時顯示</th></tr></thead><tbody>
+<tr><td>Order SF</td><td>向順豐建立物流運單</td><td>已選順豐、沒有單號，且不是草稿或取消單。</td></tr>
+<tr><td>核實／驗證</td><td>完成庫存出貨</td><td>依 Odoo 原生狀態規則；已完成或取消的單不再顯示。</td></tr>
+<tr><td>取消</td><td>取消尚未完成的庫存送貨作業</td><td>草稿、等待或備貨中的單；不等於順豐已取消。</td></tr>
+<tr><td>取消順豐運單</td><td>向順豐申請取消該物流運單</td><td>順豐出貨單已有單號時，包括尚未核實出庫；不還原庫存。</td></tr>
+</tbody></table></div>
+<ol class="steps"><li>開啟尚未完成的送貨單，選擇順豐承運商，核對品項、數量與實際地址。</li><li>手動草稿先加入品項並按「標記為待辦」；銷售訂單確認產生的送貨單通常已進入待出貨流程。</li><li>按 Order SF 建運單。成功後保存單號並核對面單；Order SF 會隱藏。</li><li>需要改址時，先按「取消順豐運單」。順豐確認成功後，修改尚未完成單的地址，再按 Order SF 建立新運單及換貼面單。</li><li>依實際揀貨、出庫情況核實庫存。已完成單的地址仍鎖定，取消物流運單不會把庫存變回未出庫。</li></ol>
+<p><strong>正式站已於 2026-12-01 15:56（台灣時間）完成升級至 18.0.1.3.1。</strong>16:02 以一般庫存使用者完成正式瀏覽器唯讀驗收：已完成、未選順豐的單據正確顯示原因，原生核實與取消維持隱藏。Web 與排程服務健康，沒有待升級模組；本次未操作真實物流或庫存。<a href="production-buttons-evidence.json" download>正式站按鈕驗收證據</a></p>
+<p>套件 18.0.1.3.1 補上頂部「取消順豐運單」，修正先建單、尚未核實時原生畫面缺少取消入口的問題。下方五張為隔離環境實拍，示範單號不是實際順豐運單。</p>
+<figure class="real-shot"><a class="shot-link" href="screenshots/85-buttons-completed-no-carrier.jpg" data-lightbox aria-label="放大：已完成、未選順豐：三種按鈕都不會顯示"><img src="screenshots/85-buttons-completed-no-carrier.jpg" alt="已完成、未選順豐：三種按鈕都不會顯示" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>已完成、未選順豐：三種按鈕都不會顯示</strong><span>這和最近正式單的狀態相同。庫存已出庫，不能為了找按鈕而再核實或重複出貨。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/86-buttons-ready-sf.jpg" data-lightbox aria-label="放大：待出貨、已選順豐：Order SF 與核實可見"><img src="screenshots/86-buttons-ready-sf.jpg" alt="待出貨、已選順豐：Order SF 與核實可見" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>待出貨、已選順豐：Order SF 與核實可見</strong><span>先核對本次地址與商品，再按 Order SF 建立物流運單；核實是另一個庫存出庫動作。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/87-buttons-booked-cancel.jpg" data-lightbox aria-label="放大：已有順豐單號：顯示取消順豐運單"><img src="screenshots/87-buttons-booked-cancel.jpg" alt="已有順豐單號：顯示取消順豐運單" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>已有順豐單號：顯示取消順豐運單</strong><span>示範單號為虛構。建單後 Order SF 隱藏；改址前先取消順豐運單，確認成功再修改未完成單的地址與重新建單。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/88-buttons-draft.jpg" data-lightbox aria-label="放大：手動新增草稿：先加入品項並標記為待辦"><img src="screenshots/88-buttons-draft.jpg" alt="手動新增草稿：先加入品項並標記為待辦" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>手動新增草稿：先加入品項並標記為待辦</strong><span>草稿可先填地址，Order SF 尚未出現。選定順豐承運商，填妥品項並標記為待辦後，再進行物流建單。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/89-buttons-cancelled.jpg" data-lightbox aria-label="放大：庫存送貨單已取消：不再提供建單或核實"><img src="screenshots/89-buttons-cancelled.jpg" alt="庫存送貨單已取消：不再提供建單或核實" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>庫存送貨單已取消：不再提供建單或核實</strong><span>若仍有真實順豐單號，另按取消順豐運單確認物流取消；取消庫存單並不代表物流已取消。</span></figcaption></figure><p><a href="buttons-browser-evidence.json" download>下載按鈕瀏覽器驗收證據</a>。完整回歸 174 項通過；五種畫面、取消確認提示已實測，本次沒有新增真實派送。</p>
+</section>
 <section class="section" id="customer-tracking">
 <div class="section-heading"><p class="eyebrow">Customer Portal</p><h2>客戶自己查看訂單、送貨單與順豐貨況</h2></div>
 <p>電商或業務建立的銷售訂單，都使用同一個客戶入口。套件 18.0.1.3.0 列出全部分批出貨，逐張顯示實際案場地址。</p>

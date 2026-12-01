@@ -1,0 +1,74 @@
+{
+  "environment": "isolated current production image plus SF 18.0.1.3.1",
+  "mock_waybill": true,
+  "external_sf_calls": 0,
+  "shipping_actions_submitted": 0,
+  "scenarios": [
+    {
+      "case": "done_no_carrier",
+      "state": "done",
+      "buttons": {
+        "action_sf_iuop_book": false,
+        "button_validate": false,
+        "action_cancel": false,
+        "cancel_shipment": false,
+        "action_confirm": false
+      },
+      "filename": "85-buttons-completed-no-carrier.jpg",
+      "sha256": "7f498dfa77ad1fa6452639f2a1c484c27ea5528b628e278c0bed3a8fa3400aeb"
+    },
+    {
+      "case": "ready",
+      "state": "assigned",
+      "buttons": {
+        "action_sf_iuop_book": true,
+        "button_validate": true,
+        "action_cancel": true,
+        "cancel_shipment": false,
+        "action_confirm": false
+      },
+      "filename": "86-buttons-ready-sf.jpg",
+      "sha256": "23e0f75928e6efb999af69c7e88722611d03c6eead87c85597f865bbe84a0b6e"
+    },
+    {
+      "case": "booked",
+      "state": "assigned",
+      "buttons": {
+        "action_sf_iuop_book": false,
+        "button_validate": true,
+        "action_cancel": true,
+        "cancel_shipment": true,
+        "action_confirm": false
+      },
+      "filename": "87-buttons-booked-cancel.jpg",
+      "sha256": "e912eeab6e31ea9b51bed7e8f9989347788b6fa0a3b19044a6bb1d8bfb5a2307"
+    },
+    {
+      "case": "draft",
+      "state": "draft",
+      "buttons": {
+        "action_sf_iuop_book": false,
+        "button_validate": true,
+        "action_cancel": true,
+        "cancel_shipment": false,
+        "action_confirm": true
+      },
+      "filename": "88-buttons-draft.jpg",
+      "sha256": "1578cde04e77a0689b04a6e6f6e91cbcbbacb27226f765687ba4d8aa9fe17df5"
+    },
+    {
+      "case": "cancelled",
+      "state": "cancel",
+      "buttons": {
+        "action_sf_iuop_book": false,
+        "button_validate": false,
+        "action_cancel": false,
+        "cancel_shipment": false,
+        "action_confirm": false
+      },
+      "filename": "89-buttons-cancelled.jpg",
+      "sha256": "2092e79fcd95c49506480899938b50418929214160088b8c69b745a6ca5b2ae8"
+    }
+  ],
+  "javascript_errors": []
+}

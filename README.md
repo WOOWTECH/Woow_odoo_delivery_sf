@@ -5,6 +5,8 @@ WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`de
 從台灣出貨，經順豐推薦的 **IUOP_CREATE_ORDER（國際快遞業務場景接口）** 建單、取消、取得面單與報關發票連結。
 授權 **LGPL-3**，授權全文已附於倉庫與模組內。
 
+**目前正式版：18.0.1.3.1（2026-12-01）。** 已補上未核實出庫前的「取消順豐運單」與按鈕狀態說明，174 項測試通過，正式瀏覽器唯讀驗收完成。操作順序及五種畫面對照見[送貨單按鈕說明](docs/送貨單按鈕_18.0.1.3.1.md)。
+
 ## 18.0.1.2.0：送貨單直接填本次順豐收件資料
 
 此功能已併入同一個 `delivery_sf_iuop` 模組，安裝或升級順豐套件就有，不需額外地址模組。
@@ -19,7 +21,7 @@ WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`de
 
 **2026-12-01 已完成正式站逐欄瀏覽器驗收。** 在 S00979／WH/OUT/00835 實際確認銷售單，修改 16 個欄位並完成 20 次儲存／重開；9 張正式站實拍與[完整驗收紀錄](docs/正式站瀏覽器驗收_2026-12-01.md)已補入教學。測試單已取消、臨時帳號停用。
 
-[公開操作教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 83 張 Odoo 介面實拍（74 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽、2 份教學 PDF 及驗收證據；本庫與 Gitea main 同步維護。
+[公開操作教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 88 張 Odoo 介面實拍（79 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽、2 份教學 PDF 及驗收證據；本庫與 Gitea main 同步維護。
 
 **完整營運流程：** 已新增電商購物車與結帳、分開帳單與送貨地址、手動報價、庫存保留與扣帳、發票過帳、收付款及部分退貨折讓的 37 張實拍，詳見[全流程驗收](docs/電商到出貨發票全流程_2026-12-01.md)。全部新增帳務與庫存操作均在隔離環境完成。
 
@@ -68,7 +70,7 @@ tools/                       測試執行腳本
 
 ```bash
 tools/run_pure_tests.sh      # 不需要 Odoo：規則 58 項＋連線層 15 項（對假的順豐閘道）
-tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 170 項（預設資料庫 dsi_dev）
+tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 174 項（預設資料庫 dsi_dev）
 SF_TEST_DB=dsi_x tools/run_odoo_tests.sh   # 資料庫不存在就「全新安裝」，存在就「升級」
 ```
 
