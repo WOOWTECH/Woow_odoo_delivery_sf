@@ -50,3 +50,6 @@
 
 /* Respect the intrinsic dimensions of captures from both tutorial versions. */
 .shot-link img{aspect-ratio:3/2}.shot-link img[height="1100"]{aspect-ratio:15/11}
+
+/* Full sales / eCommerce / inventory / accounting tutorial */
+.flow-entry{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.flow-entry .btn{min-height:44px;white-space:normal;text-align:center}.flow-journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0;list-style:none;margin:28px 0}.flow-journey li{border:1px solid rgba(33,33,33,.1);border-radius:20px;background:#fff}.flow-journey a{display:flex;align-items:center;min-height:76px;padding:20px;color:var(--text,#212121);text-decoration:none;font-weight:500}.flow-journey a:hover{background:#EEF2FF;border-radius:20px}.flow-journey a:focus-visible{outline:3px solid #6183FC;outline-offset:3px}@media(max-width:600px){.flow-entry{flex-direction:column}.flow-entry .btn{width:100%}.flow-journey{grid-template-columns:1fr}.flow-journey a{min-height:56px;padding:16px}}
