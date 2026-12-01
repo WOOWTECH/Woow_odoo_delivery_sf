@@ -1,0 +1,452 @@
+{
+  "tested_at": "2026-12-01T00:04:47.251Z",
+  "environment": "https://aiot.woowtech.io",
+  "database": "woow_prod",
+  "authentication": "normal browser login with temporary sales/inventory user",
+  "production_browser_ui_tested": true,
+  "sale_id": 979,
+  "sale": "S00979",
+  "picking_id": 1296,
+  "picking": "WH/OUT/00835",
+  "field_count": 16,
+  "fields": [
+    "mode",
+    "name",
+    "phone",
+    "country_id",
+    "state_id",
+    "city",
+    "street",
+    "street2",
+    "zip",
+    "email",
+    "cert_type",
+    "cert_no",
+    "road",
+    "building",
+    "kind",
+    "company"
+  ],
+  "steps": [
+    {
+      "label": "地址來源切為本單自訂",
+      "fields": [
+        "mode"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "收件人",
+      "fields": [
+        "name"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "收件電話",
+      "fields": [
+        "phone"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "收件國家台灣",
+      "fields": [
+        "country_id"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "縣市台中",
+      "fields": [
+        "state_id"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "城市區",
+      "fields": [
+        "city"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "街道門牌",
+      "fields": [
+        "street"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "樓層棟別",
+      "fields": [
+        "street2"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "郵遞區號",
+      "fields": [
+        "zip"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "收件Email",
+      "fields": [
+        "email"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "同單再次改電話與門牌",
+      "fields": [
+        "phone",
+        "street",
+        "street2"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "換日本清除原台灣縣市",
+      "fields": [
+        "country_id",
+        "state_id"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "日本資料儲存重開",
+      "fields": [
+        "name",
+        "phone",
+        "city",
+        "street",
+        "street2",
+        "zip"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "韓國清關證件道路建築欄位",
+      "fields": [
+        "country_id",
+        "cert_type",
+        "cert_no",
+        "road",
+        "building"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "印尼證件種類與號碼",
+      "fields": [
+        "country_id",
+        "cert_type",
+        "cert_no"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "改公司收件",
+      "fields": [
+        "country_id",
+        "state_id",
+        "kind"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "實際收件公司與地址",
+      "fields": [
+        "company",
+        "name",
+        "phone",
+        "city",
+        "street",
+        "street2",
+        "zip"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "切回沿用原地址",
+      "fields": [
+        "mode"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "切回自訂保留前次內容",
+      "fields": [
+        "mode",
+        "street"
+      ],
+      "saved": true,
+      "reopened": true
+    },
+    {
+      "label": "按鈕帶入原地址並重開",
+      "fields": [
+        "mode",
+        "name",
+        "phone",
+        "kind",
+        "country_id",
+        "state_id",
+        "city",
+        "zip",
+        "street",
+        "street2",
+        "email",
+        "cert_type",
+        "cert_no",
+        "road",
+        "building"
+      ],
+      "saved": true,
+      "reopened": true
+    }
+  ],
+  "screenshots": [
+    {
+      "asset": "screenshots/33-prod-sales-confirmed.jpg",
+      "title": "正式站：在瀏覽器確認測試銷售單",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/34-prod-tw-fields-reopened.jpg",
+      "title": "正式站：姓名、電話、完整台灣地址逐欄儲存重開",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/35-prod-repeated-edit.jpg",
+      "title": "正式站：同單再次改電話、門牌與樓層後重開",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/36-prod-jp-country-change.jpg",
+      "title": "正式站：改日本並儲存，原台灣縣市已清空",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/37-prod-kr-customs-fields.jpg",
+      "title": "正式站：韓國證件、道路與建築號碼儲存重開（虛構資料）",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/38-prod-id-customs-fields.jpg",
+      "title": "正式站：印尼稅號欄位儲存重開，韓國道路欄位隱藏",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/39-prod-company-receiver.jpg",
+      "title": "正式站：公司收件與實際公司名稱儲存重開",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/40-prod-original-mode.jpg",
+      "title": "正式站：沿用原地址恢復預覽，自訂內容保留",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    },
+    {
+      "asset": "screenshots/41-prod-copy-original.jpg",
+      "title": "正式站：按帶入原收貨地址後重開，原聯絡人保持不變",
+      "source": "production Odoo browser, temporary limited sales/inventory user",
+      "data": "fictional acceptance records; no shipping request",
+      "width": 1500,
+      "height": 1400
+    }
+  ],
+  "original_contact_and_sale_unchanged": true,
+  "no_sf_waybill": true,
+  "no_sf_booking_button_invoked": true,
+  "blocked_attempts": [],
+  "ui_write_requests": [
+    {
+      "model": "sale.order",
+      "method": "action_confirm",
+      "at": "2026-12-01T00:02:45.742Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:02:55.557Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:00.404Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:05.294Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:12.802Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:19.638Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:25.086Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:29.503Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:33.968Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:38.557Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:43.419Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:49.151Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:03:54.735Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:01.423Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:08.848Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:15.389Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:22.773Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:29.940Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:34.454Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "web_save",
+      "at": "2026-12-01T00:04:39.065Z"
+    },
+    {
+      "model": "stock.picking",
+      "method": "action_sf_iuop_copy_receiver",
+      "at": "2026-12-01T00:04:42.687Z"
+    }
+  ],
+  "javascript_errors": [],
+  "cleanup": {
+    "at": "2026-12-01T00:04:48.494033+00:00",
+    "sale_cancelled": true,
+    "pickings_cancelled": true,
+    "no_invoices": true,
+    "no_sf_waybill": true,
+    "product_id_archived": true,
+    "partner_id_archived": true,
+    "user_id_archived": true,
+    "user_partner_id_archived": true
+  },
+  "module_version": "18.0.1.2.0",
+  "production_image": "jcr-prod.woowtech.io/woow-paas-docker-local/paas-odoo-official:20261130.2339@sha256:33b5fb9cc60de9d7e7d2d2b69e222b322323967a7589e634c4886b488dafb64f",
+  "verification_roles": [
+    "sales user",
+    "inventory user"
+  ],
+  "test_scope": "Browser edits and normal saves/reloads on fictional fixtures; no SF booking or stock validation.",
+  "earlier_attempts": [
+    {
+      "sale": "S00976",
+      "reason": "Browser harness stdin error before sale confirmation",
+      "cleaned_up": true
+    },
+    {
+      "sale": "S00977",
+      "picking": "WH/OUT/00833",
+      "reason": "Browser harness matched hidden certificate option instead of country option; fixed selector scope",
+      "cleaned_up": true
+    },
+    {
+      "sale": "S00978",
+      "reason": "Production platform rollout returned HTTP 503 during page reload; fixtures retired after service recovery",
+      "cleaned_up": true
+    }
+  ],
+  "contact_count_unchanged": true
+}

@@ -1,0 +1,31 @@
+{
+  "new_workflow_sections": 9,
+  "new_real_screenshots": 37,
+  "total_ui_screenshots": 77,
+  "masked_production_sf_label_previews": 1,
+  "teaching_pdf_downloads": 2,
+  "all_images_loaded": true,
+  "anchors_valid": true,
+  "lightbox_passed": true,
+  "fullflow_evidence_verified": true,
+  "standalone_pdf_and_evidence_embedded": true,
+  "responsive": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1440,
+      "scroll": 1440
+    }
+  ],
+  "javascript_errors": []
+}

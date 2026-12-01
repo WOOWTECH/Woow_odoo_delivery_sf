@@ -1,0 +1,29 @@
+{
+  "ui_screenshots": 40,
+  "production_browser_screenshots": 9,
+  "actual_masked_label_previews": 1,
+  "assets_loaded": true,
+  "anchors_valid": true,
+  "production_evidence_verified": true,
+  "lightbox_passed": true,
+  "standalone_embeds_production_evidence_and_pdf_preview": true,
+  "responsive": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1440,
+      "scroll": 1440
+    }
+  ],
+  "javascript_errors": []
+}

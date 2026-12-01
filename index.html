@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="WoowTech Odoo 18 順豐 IUOP 操作指南：台灣出貨、案場直送與臨時選址、同客戶多地址實拍、建單列印、取消重訂、跨境資料、管理員設定與測試證據。">
+<title>順豐出貨操作指南｜woowtech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Yellowtail&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到說明內容</a>
+<header class="topbar">
+ <a class="wordmark" href="#overview" aria-label="woowtech 指南首頁">woowtech<span>Operation Guide</span></a>
+ <div class="top-actions"><span class="edition">Odoo 18 / 順豐 IUOP</span><button class="btn quiet" id="print-guide" type="button">列印指南</button><a class="btn primary" href="https://aiot.woowtech.io/web/login" target="_blank" rel="noopener">開啟 Odoo 正式站</a></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="sidebar-inner">
+  <p class="eyebrow">Shipping Handbook</p>
+  <p class="side-title">台灣出貨<br>操作與設定</p>
+  <nav aria-label="章節導覽" id="toc">
+   <a href="#overview" class="active">目前可以做什麼</a>
+   <a href="#full-flow">全流程總覽與對帳</a>
+<a href="#flow-preparation">商品與庫存準備</a>
+<a href="#flow-manual">業務手動報價</a>
+<a href="#flow-commerce">電商下單與地址</a>
+<a href="#flow-order">後台接單與確認</a>
+<a href="#flow-fulfillment">揀貨、順豐與出庫</a>
+<a href="#flow-invoicing">發票、電子發票與收款</a>
+<a href="#flow-returns">退貨、折讓與退款</a>
+<a href="#shipping-buttons">找不到建單／核實／取消按鈕</a>
+<a href="#waybill-documents">順豐運單與面單</a>
+<a href="#customer-tracking">客戶自己查訂單與貨況</a>
+<a href="#flow-troubleshooting">常見問題與教學 PDF</a>
+<a href="#inline-receiver">新版：本單直接填址</a>
+   <a href="#address-edit-screens">地址編輯實拍</a>
+   <a href="#crossborder-live-check">跨境接口實測與待辦</a>
+   <a href="#production-browser">正式站逐欄操作實拍</a>
+   <a href="#production-acceptance">正式站驗收與面單</a>
+ <a href="#site-delivery">原生案場與收貨地址</a>
+   <a href="#practice">實拍：同客戶多地址</a>
+   <a href="#daily">國內出貨操作</a>
+   <a href="#cancel">取消與重新下單</a>
+   <a href="#routes">各地區寄件條件</a>
+   <a href="#data">商品與收件資料</a>
+   <a href="#settings">管理員設定</a>
+   <a href="#troubleshoot">遇到問題怎麼辦</a>
+   <a href="#handoff">跨境開通與分工</a>
+   <a href="#evidence">版本與驗證依據</a>
+  </nav>
+  <div class="side-note"><span class="icon-tile small" data-icon="book-open-page-variant-outline"></span><div>第一次使用？<br><a href="#inline-receiver">從本單自訂地址開始</a></div></div>
+  <div class="side-meta">更新 2026.12.01<br>正式站升級 2026.11.30<br>本頁為說明文件，非即時監控。</div>
+ </div>
+</aside>
+<main id="main">
+<section class="hero section" id="overview">
+ <div class="hero-copy">
+  <div class="eyebrow">Woowtech × SF Express</div>
+  <h1>從電商下單，<br>到出貨、開票與收款。</h1>
+  <p class="lead">從電商或業務報價開始，串起銷售訂單、案場地址、順豐、庫存、發票、收款與退貨，並讓客戶自行查件。共 89 張 Odoo 18 操作截圖（80 張隔離環境、9 張正式站，含明確標示的模擬貨況畫面），另有 1 張正式順豐面單預覽與 2 份教學 PDF。跨境寄送仍保留實際權限與驗收限制。</p>
+  <p class="script">Ready to ship.</p>
+  <div class="hero-links"><a class="btn primary" href="#inline-receiver">看本單直接填址</a><a class="btn secondary" href="#daily">查看出貨步驟</a><a class="btn secondary" href="#routes">查目的地條件</a></div>
+  <p class="source-line">正式站目前版本：<strong>delivery_sf_iuop 18.0.1.2.0</strong><br>2026.11.30 22:13（台灣時間）已升級，重新整理 Odoo 即可使用<br>本頁整合你標記的後續對話；不是舊版 mommy_delivery_sf 的操作手冊。</p>
+ </div>
+ <div class="journey" aria-label="出貨流程示意">
+  <div class="journey-head"><span>你的出貨工作台</span><span class="text-status">操作示意</span></div>
+  <div class="shipment-preview"><div class="icon-tile" data-icon="clipboard-check-outline"></div><div><span class="caption">Odoo 庫存出貨單</span><h3>確認資料，建立運單</h3></div></div>
+  <div class="journey-row"><span class="dot-label">準備</span><div><strong>商品與收件地址</strong><p>實際重量、數量、電話、完整地址</p></div></div>
+  <div class="journey-row"><span class="dot-label">建單</span><div><strong>Order SF</strong><p>送往順豐，取得運單與列印連結</p></div></div>
+  <div class="journey-row"><span class="dot-label">交運</span><div><strong>貼面單，交給收件員</strong><p>建單成功後，仍要完成實際交貨</p></div></div>
+  <div class="journey-foot"><strong>兩個獨立動作</strong><p>「Order SF」建立順豐運單；<br>「驗證」完成 Odoo 的庫存出貨。</p></div>
+ </div>
+</section>
+
+<div class="status-strip" aria-label="營運狀態摘要">
+ <div><span class="mini-title">台灣國內</span><strong>建單流程已驗證</strong><small>已有正式 API 測試紀錄</small></div>
+ <div><span class="mini-title">香港・澳門・菲律賓</span><strong>產品開通待處理</strong><small>香港測試回覆 123296</small></div>
+ <div><span class="mini-title">日本與其他跨境</span><strong>稅費與路線待驗收</strong><small>日本寄方付稅回覆 123014</small></div>
+ <div><span class="mini-title">網站結帳</span><strong>尚未開放順豐</strong><small>運費與免運門檻仍待決定</small></div>
+</div>
+<div class="notice"><span class="icon-tile small" data-icon="information-outline"></span><p><strong>先認對版本。</strong>這次找到的本機舊恢復包，與後續對話中已部署的獨立模組是不同版本。正式站操作以後者為準；不要把舊 ZIP 直接覆蓋上線版。11 月 30 日已完成正式站升級，並從銷售訂單實測順豐建單與取消；本頁新增的地址編輯截圖來自隔離環境。<a href="#evidence">查看版本說明</a></p></div>
+
+
+
+
+<section class="section" id="full-flow"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>完整流程：從電商到庫存、發票與收退款</h2></div></div><p class="section-intro">先挑你的接單入口，再沿同一張訂單向下操作。每張圖都能點開放大，保留前後單號與數量，方便照著核對。</p><div class="callout"><h3>本章怎麼拍、能證明什麼</h3><p><strong>新增 37 張真實操作截圖</strong>，使用與正式站相同的 Odoo 映像、順豐 18.0.1.2.0 與綠界電子發票模組，新建隔離教學資料庫。所有商品、客戶、地址與銀行資料均為示範；未複製正式業務資料，未改正式庫存與帳務。</p><p>電商下單、報價、確認訂單、地址分流、入出庫、發票過帳、收退款與部分退貨均有實際紀錄。<strong>本組沒有送出順豐物流、綠界金流或電子發票請求</strong>；真實國內運單與面單驗收請看<a href="#production-acceptance">正式站紀錄</a>，跨境限制請看<a href="#crossborder-live-check">最新實測</a>。前台採 Odoo 原生教學版型，頁面的運送天數、退貨條款與 Logo 範本不代表正式商店政策。</p></div>
+<div class="flow-entry"><a class="btn" href="#flow-commerce">從電商下單開始</a><a class="btn secondary" href="#flow-manual">從業務報價開始</a><a class="btn secondary" href="#flow-preparation">先準備商品與庫存</a></div>
+<ol class="flow-journey" aria-label="完整訂單處理順序"><li><a href="#flow-commerce">1. 電商購物車／結帳</a></li><li><a href="#flow-order">2. 核對付款、確認訂單</a></li><li><a href="#flow-fulfillment">3. 選址、揀貨、順豐建單</a></li><li><a href="#flow-fulfillment">4. 核實出貨、扣庫存</a></li><li><a href="#flow-invoicing">5. 發票過帳、電子發票</a></li><li><a href="#flow-invoicing">6. 收款與帳務核對</a></li><li><a href="#flow-returns">7. 退貨、折讓與退款</a></li></ol>
+<p>實際營運的收款、出貨與開票先後取決於付款條件、商品開票政策與公司流程。本例採<strong>電匯、人工確認訂單、依已交付數量開票</strong>，並在隔離帳務登記收款；沒有真實銀行匯款。</p>
+<div class="table-wrap"><table><caption>用同一筆教學訂單對帳：S00001 → WH/OUT/00001 → INV/2026/00001</caption><thead><tr><th>節點</th><th>庫存現有量／可用量</th><th>訂單與帳務</th></tr></thead><tbody>
+<tr><td>教學入庫完成</td><td>10／10</td><td>商品每件未稅 1,000</td></tr><tr><td>電商送出電匯</td><td>10／10</td><td>報價單送出，交易 pending，沒有交貨單</td></tr><tr><td>後台確認銷售訂單</td><td>10／8</td><td>保留 2 件，產生交貨單</td></tr><tr><td>核實送貨 2 件</td><td>8／8</td><td>已交付數量變 2，可依交付開票</td></tr><tr><td>發票過帳</td><td>8／8</td><td>商品 2,000＋運費 100＋稅 105＝2,205 應收</td></tr><tr><td>教學收款登記</td><td>8／8</td><td>已付款，剩餘應收 0；電子發票仍未開立</td></tr><tr><td>退回 1 件並核實</td><td>9／9</td><td>只變更庫存，尚未退錢</td></tr><tr><td>部分貸記單與退款</td><td>9／9</td><td>折讓及退款 1,050，運費不退；淨保留 1,155</td></tr>
+</tbody></table></div><p class="caption">金額、5% 稅率、運費與不退運費均為本次教學條件，實際單據依公司設定與交易條件處理。</p></section>
+<section class="section" id="flow-preparation"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>開始前：商品、庫存與開票設定</h2></div></div><p class="section-intro">倉庫必須先有正確的現有量。商品只設定「可銷售」並不代表有庫存；服務型品項也不會像庫存商品一樣扣帳。</p><article class="walkthrough"><h3>準備商品與數量</h3><ol><li>到「銷售／庫存 → 產品」，檢查售價、稅、計量單位及是否追蹤庫存。</li><li>在銷售設定選開票依據。本例是「已交付數量」；如果公司採「已訂購數量」，確認訂單後即可依訂購數量開票，流程會不同。</li><li>電商商品需上架，價格表、網站與可售數量也要正確。順豐跨境商品另準備重量、英文申報名稱、原產地、HS Code 與實際包裝資料。</li></ol><figure class="real-shot"><a class="shot-link" href="screenshots/44-flow-product-stock.jpg" data-lightbox aria-label="放大實拍：商品、庫存追蹤與開票依據"><img src="screenshots/44-flow-product-stock.jpg" alt="隔離 Odoo 18 真實操作：商品、庫存追蹤與開票依據；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>商品、庫存追蹤與開票依據</strong><span>教學商品追蹤庫存，現有量 10 件；採已交付數量開票，單價未稅 1,000。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/45-flow-product-sales.jpg" data-lightbox aria-label="放大實拍：電商上架與銷售設定"><img src="screenshots/45-flow-product-sales.jpg" alt="隔離 Odoo 18 真實操作：電商上架與銷售設定；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>電商上架與銷售設定</strong><span>這個商品可銷售且已上架；正式出貨另須補齊真實物流與申報資料。</span></figcaption></figure></article><article class="walkthrough"><h3>入庫後再確認可用量</h3><p>到「庫存 → 作業 → 收貨」，核對產品、本次實收數量與目的庫位，再按「核實」。本例期初教學入庫 10 件；正式採購應從採購收貨流程追溯，不要為了讓出貨成功而任意調高庫存。</p><figure class="real-shot"><a class="shot-link" href="screenshots/42-flow-receipt-before.jpg" data-lightbox aria-label="放大實拍：先準備可出貨的庫存"><img src="screenshots/42-flow-receipt-before.jpg" alt="隔離 Odoo 18 真實操作：先準備可出貨的庫存；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>先準備可出貨的庫存</strong><span>隔離環境的入庫單：需求與本次入庫數量都是 10 件，尚未核實。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/43-flow-receipt-done.jpg" data-lightbox aria-label="放大實拍：核實入庫後才增加現有量"><img src="screenshots/43-flow-receipt-done.jpg" alt="隔離 Odoo 18 真實操作：核實入庫後才增加現有量；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>核實入庫後才增加現有量</strong><span>WH/IN 已完成，教學商品現有庫存由 0 增加到 10。</span></figcaption></figure></article></section>
+<section class="section" id="flow-manual"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>業務入口：手動報價與客戶確認</h2></div></div><p class="section-intro">電話、Email 或業務接單，可以直接在銷售建立報價，不必經過購物車。這個入口與電商會匯入同一套銷售、交貨與發票流程。</p><article class="walkthrough"><h3>建立報價單</h3><ol><li>「銷售 → 訂單 → 報價單 → 新增」，選客戶。</li><li>分別核對「發票地址」與「收貨地址」。同客戶固定案場可以選既有送貨聯絡人；臨時改址留到送貨單處理。</li><li>加入產品、數量、單價、稅與付款條件，儲存後使用「預覽」核對。</li><li>需要時才寄送報價或讓客戶線上簽核；達成交易條件後按「確認」。</li></ol><p>以下 S00002 是另一筆手動報價示範，維持草稿，沒有扣庫存。後面的完整出貨與會計流程全部接續電商的 S00001。</p><figure class="real-shot"><a class="shot-link" href="screenshots/46-flow-manual-quote.jpg" data-lightbox aria-label="放大實拍：業務入口：手動建立報價單"><img src="screenshots/46-flow-manual-quote.jpg" alt="隔離 Odoo 18 真實操作：業務入口：手動建立報價單；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>業務入口：手動建立報價單</strong><span>銷售 → 報價單 → 新增，選客戶、商品與數量；發票寄總公司，收貨為固定案場。此單留在報價草稿。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/47-flow-quote-preview.jpg" data-lightbox aria-label="放大實拍：報價預覽：先核對再交給客戶"><img src="screenshots/47-flow-quote-preview.jpg" alt="隔離 Odoo 18 真實操作：報價預覽：先核對再交給客戶；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>報價預覽：先核對再交給客戶</strong><span>報價預覽可確認商品、稅額及帳單與送貨資訊；本次未寄送 Email，也未確認此報價。</span></figcaption></figure></article></section>
+<section class="section" id="flow-commerce"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>電商入口：商品、購物車、地址與付款</h2></div></div><p class="section-intro">正式站已安裝 Odoo 原生電商，並啟用電匯及綠界付款。本組實拍走電匯，沒有操作綠界扣款或假造付款成功畫面。</p><article class="walkthrough"><h3>1. 商品加入購物車</h3><p>客戶在商品頁選數量，按「加入購物車」。購物車先核對品項、數量與價格；此時仍是購物中的報價資料，不能把購物車當作已收款訂單。</p><figure class="real-shot"><a class="shot-link" href="screenshots/48-flow-shop-product.jpg" data-lightbox aria-label="放大實拍：電商：客戶選商品與數量"><img src="screenshots/48-flow-shop-product.jpg" alt="隔離 Odoo 18 真實操作：電商：客戶選商品與數量；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>電商：客戶選商品與數量</strong><span>教學商店前台選擇智慧感測器 2 件，每件未稅 1,000；商品頁與付款政策文字為 Odoo 教學範本。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/49-flow-cart.jpg" data-lightbox aria-label="放大實拍：購物車：核對數量與金額"><img src="screenshots/49-flow-cart.jpg" alt="隔離 Odoo 18 真實操作：購物車：核對數量與金額；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>購物車：核對數量與金額</strong><span>購物車尚未等於已確認銷售單，也尚未扣庫存。</span></figcaption></figure></article><article class="walkthrough"><h3>2. 送貨寄案場，帳單寄總公司</h3><ol><li>填送貨收件人的 Email、姓名、電話、國家、縣市、城市、街道、樓層及郵遞區號。</li><li>在結帳頁取消勾選「與送貨地址相同」。</li><li>於「賬單地址」按「加入地址」，填另一個帳單收件地點，按「儲存地址」。</li><li>回到結帳頁核對兩張地址卡、運送方式與合計金額，再按「確認」。</li></ol><div class="callout"><h3>這裡新增地址會成為客戶聯絡資料</h3><p>電商結帳的帳單／送貨地址會存為 Odoo 客戶或相關地址。若只想臨時送工地、不新增聯絡人，後台使用送貨單的「本張送貨單自訂地址」，操作在<a href="#flow-fulfillment">出貨章節</a>。</p></div><p>本例的順豐教學運費為未稅 100，是 Odoo 收費設定。套件的購物車報價不等於順豐實際物流帳單；跨境費用與稅金仍需另外核對。</p><figure class="real-shot"><a class="shot-link" href="screenshots/50-flow-web-address.jpg" data-lightbox aria-label="放大實拍：結帳：填實際送貨地址"><img src="screenshots/50-flow-web-address.jpg" alt="隔離 Odoo 18 真實操作：結帳：填實際送貨地址；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>結帳：填實際送貨地址</strong><span>電商前台填收件人、電話與固定案場地址；這是客戶送貨聯絡資料，與後台單次自訂地址不同。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/51-flow-web-billing.jpg" data-lightbox aria-label="放大實拍：另外新增帳單地址"><img src="screenshots/51-flow-web-billing.jpg" alt="隔離 Odoo 18 真實操作：另外新增帳單地址；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>另外新增帳單地址</strong><span>送貨寄案場，帳單資料留總公司；正式企業發票須填寫正確抬頭與統編。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/52-flow-checkout-review.jpg" data-lightbox aria-label="放大實拍：核對兩種地址、運送方式與總額"><img src="screenshots/52-flow-checkout-review.jpg" alt="隔離 Odoo 18 真實操作：核對兩種地址、運送方式與總額；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>核對兩種地址、運送方式與總額</strong><span>兩件商品 2,000，加教學運費 100、稅 105，合計 2,205；順豐報價為套件設定的收費，不是實際帳單。</span></figcaption></figure></article><article class="walkthrough"><h3>3. 電匯提交後，付款仍待確認</h3><p>選「電匯」，按「立即付款」後看到電匯說明。本次交易狀態實際為 pending，銷售單是「報價單送出」，沒有交貨單，庫存仍 10／10。實際營運要先核實銀行入帳，再由後台確認訂單；只看到訂購完成頁不能當成已收款。</p><p>綠界是另一條付款分支：需檢查金流交易與回呼結果。這次只確認正式站已啟用該提供者，未實測綠界扣款、退款或回呼。</p><figure class="real-shot"><a class="shot-link" href="screenshots/53-flow-payment-choice.jpg" data-lightbox aria-label="放大實拍：選擇電匯付款"><img src="screenshots/53-flow-payment-choice.jpg" alt="隔離 Odoo 18 真實操作：選擇電匯付款；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>選擇電匯付款</strong><span>電匯需另外核對銀行入帳。正式站也啟用綠界；本次隔離流程未送出綠界付款。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/54-flow-wire-pending.jpg" data-lightbox aria-label="放大實拍：電匯訂單成立，付款仍待確認"><img src="screenshots/54-flow-wire-pending.jpg" alt="隔離 Odoo 18 真實操作：電匯訂單成立，付款仍待確認；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>電匯訂單成立，付款仍待確認</strong><span>顧客送出電匯付款方式，只建立待確認的交易；這張圖不表示銀行已入帳。</span></figcaption></figure></article></section>
+<section class="section" id="flow-order"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>後台接單：銷售訂單是各單據的起點</h2></div></div><p class="section-intro">電商訂單可從網站的訂單清單或銷售報價單找到。利用單號及網站來源追蹤，避免把同一筆電商交易手動再開成另一張銷售單。</p><article class="walkthrough"><h3>核對付款與訂單，再確認</h3><ol><li>開啟電商單 S00001，核對客戶、兩種地址、數量、稅、運費與付款條件。</li><li>核實銀行或金流結果，按公司作業條件確認訂單。</li><li>按「確認」後，訂單變為「銷售訂單」，右上出現「送貨」。</li><li>本例有足夠庫存，確認時保留 2 件：現有量仍 10，可用量變 8。</li></ol><p>教學中的付款核對是示範情境，沒有真實銀行入帳。銷售訂單、電商付款交易與會計付款狀態是不同紀錄，要分別核對。</p><figure class="real-shot"><a class="shot-link" href="screenshots/55-flow-backoffice-pending.jpg" data-lightbox aria-label="放大實拍：後台接單：電匯仍是報價單送出"><img src="screenshots/55-flow-backoffice-pending.jpg" alt="隔離 Odoo 18 真實操作：後台接單：電匯仍是報價單送出；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>後台接單：電匯仍是報價單送出</strong><span>由電商建立的同一張訂單，付款待確認、尚無交貨作業。實際營運先核對銀行入帳。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/56-flow-sale-confirmed.jpg" data-lightbox aria-label="放大實拍：確認訂單：產生交貨並保留 2 件"><img src="screenshots/56-flow-sale-confirmed.jpg" alt="隔離 Odoo 18 真實操作：確認訂單：產生交貨並保留 2 件；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>確認訂單：產生交貨並保留 2 件</strong><span>教學情境中由後台確認訂單，出現交貨按鈕；現有量仍 10，可自由使用量變 8。</span></figcaption></figure></article><article class="walkthrough"><h3>把電子發票資料留在訂單上</h3><p>到「綠界電商資料」核對抬頭、統編、紙本、捐贈與載具資訊。這組資料會隨原銷售單建立發票時帶入；本例實測教學抬頭與發票寄送地址有傳入會計發票。電匯示範的資料由後台補填，不能據此宣稱綠界結帳頁的載具驗證已通過。</p><figure class="real-shot"><a class="shot-link" href="screenshots/57-flow-sale-einvoice-data.jpg" data-lightbox aria-label="放大實拍：開票前核對綠界電商資料"><img src="screenshots/57-flow-sale-einvoice-data.jpg" alt="隔離 Odoo 18 真實操作：開票前核對綠界電商資料；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>開票前核對綠界電商資料</strong><span>核對抬頭、統編、捐贈、紙本與載具；本例補填教學抬頭及紙本地址，未填真實統編或送出電子發票。</span></figcaption></figure></article></section>
+<section class="section" id="flow-fulfillment"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>出貨：臨時案場、順豐運單與庫存扣帳</h2></div></div><p class="section-intro">從銷售單右上的「送貨」開啟對應交貨作業。本例 WH/OUT/00001 的產品數量與訂單一致。</p><article class="walkthrough"><h3>1. 本張單改送臨時案場</h3><ol><li>開啟「順豐出貨」頁籤，核對承運商為 SF Express (IUOP)。</li><li>選「本張送貨單自訂地址」，需要時按「帶入原收貨地址再修改」。</li><li>填本次姓名、電話、完整地址，再核對下方「建單前核對」並儲存。</li></ol><p>本例從電商固定案場改成台中林小姐的臨時案場。實測原客戶、銷售單發票地址、銷售單送貨地址及聯絡人數量都沒有被這個改址動作更動。</p><figure class="real-shot"><a class="shot-link" href="screenshots/58-flow-temporary-site.jpg" data-lightbox aria-label="放大實拍：倉庫改送臨時案場，只改本張單"><img src="screenshots/58-flow-temporary-site.jpg" alt="隔離 Odoo 18 真實操作：倉庫改送臨時案場，只改本張單；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>倉庫改送臨時案場，只改本張單</strong><span>原電商送貨地址與總公司帳單地址保留。本張順豐送貨單改成台中臨時案場；隔離環境不呼叫物流。</span></figcaption></figure></article><article class="walkthrough"><h3>2. 建運單與核實庫存是兩個動作</h3><p>正式順序：核對實物與本次收件資料 → 按 <strong>Order SF</strong> → 成功取得運單 → 下載並核對面單 → 核對揀貨數量 → 按「核實」完成出庫。已有運單要改址，須先確認物流取消成功再重新建單。</p><p>本組隔離教學不連順豐，運單號留空；真實建單、面單下載與取消的截圖沿用<a href="#production-acceptance">正式站驗收</a>。不能用這組庫存成功結果推論海外寄送已成功。</p><p>在本版介面，產品明細頁籤顯示「製程」。核對需求與數量為實際交出的 2 件，再按「核實」。如有簡訊確認視窗，依實際通知需求選擇；本次選「不使用簡訊」。</p><figure class="real-shot"><a class="shot-link" href="screenshots/59-flow-delivery-quantity.jpg" data-lightbox aria-label="放大實拍：出貨前核對實際揀貨數量"><img src="screenshots/59-flow-delivery-quantity.jpg" alt="隔離 Odoo 18 真實操作：出貨前核對實際揀貨數量；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>出貨前核對實際揀貨數量</strong><span>檢查本次實際交付 2 件。正式出貨需先完成順豐建單與面單核對；本例只操作 Odoo 庫存。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/60-flow-delivery-done.jpg" data-lightbox aria-label="放大實拍：核實送貨：庫存作業完成"><img src="screenshots/60-flow-delivery-done.jpg" alt="隔離 Odoo 18 真實操作：核實送貨：庫存作業完成；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>核實送貨：庫存作業完成</strong><span>送貨單變成完成，實際庫存減少 2 件；完成庫存出貨不等於順豐已送達。</span></figcaption></figure></article><article class="walkthrough"><h3>3. 出貨後核對庫存與列印地址</h3><p>現有量由 10 減到 8，訂單已交付數量變 2。送貨單「完成」代表 Odoo 庫存作業完成，實際簽收仍看順豐追蹤。送貨單報表使用臨時案場資料；它與貼在包裹上的順豐面單是不同文件。</p><figure class="real-shot"><a class="shot-link" href="screenshots/61-flow-stock-eight.jpg" data-lightbox aria-label="放大實拍：出貨後核對剩餘庫存 8 件"><img src="screenshots/61-flow-stock-eight.jpg" alt="隔離 Odoo 18 真實操作：出貨後核對剩餘庫存 8 件；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>出貨後核對剩餘庫存 8 件</strong><span>10 件入庫，2 件出貨，現有量與可用量均為 8；報價草稿不扣庫存。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/78-flow-delivery-print.jpg" data-lightbox aria-label="放大實拍：送貨單列印使用臨時案場"><img src="screenshots/78-flow-delivery-print.jpg" alt="隔離 Odoo 18 真實操作：送貨單列印使用臨時案場；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>送貨單列印使用臨時案場</strong><span>同一張送貨單的列印報表使用林小姐、台中臨時案場及本次電話；原銷售單地址保留。這是送貨單，不是順豐面單。</span></figcaption></figure></article></section>
+<section class="section" id="flow-invoicing"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>發票、電子發票、收款與會計分錄</h2></div></div><p class="section-intro">本例商品採已交付數量開票，因此在交貨完成後，由原銷售訂單建立發票。不要另開一張無來源關聯的發票，以免重複開票或無法對帳。</p><article class="walkthrough"><h3>1. 建立草稿，核對後過帳</h3><ol><li>回到原銷售單，按「建立發票」。</li><li>選「一般發票」，按「建立草稿」。訂金／首期款是另一種情境，勿在此誤選。</li><li>核對帳單客戶、商品 2 件、運費、稅、合計 2,205 及發票日期。</li><li>按「確認」過帳，產生會計發票號與應收款。</li></ol><p>本例已驗證帳單地址仍為總公司；送貨單上的台中臨時案場沒有覆蓋它。</p><figure class="real-shot"><a class="shot-link" href="screenshots/62-flow-create-invoice.jpg" data-lightbox aria-label="放大實拍：由銷售訂單建立發票"><img src="screenshots/62-flow-create-invoice.jpg" alt="隔離 Odoo 18 真實操作：由銷售訂單建立發票；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>由銷售訂單建立發票</strong><span>從原銷售單建立正常發票，讓來源、已交付數量與開票數量保持關聯。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/63-flow-invoice-draft.jpg" data-lightbox aria-label="放大實拍：發票草稿：檢查客戶、數量、稅與運費"><img src="screenshots/63-flow-invoice-draft.jpg" alt="隔離 Odoo 18 真實操作：發票草稿：檢查客戶、數量、稅與運費；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>發票草稿：檢查客戶、數量、稅與運費</strong><span>來源為同一張電商訂單，合計 2,205；帳單仍使用總公司地址，沒有被送貨單的臨時案場覆蓋。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/64-flow-invoice-posted.jpg" data-lightbox aria-label="放大實拍：過帳：產生應收款，尚未收款"><img src="screenshots/64-flow-invoice-posted.jpg" alt="隔離 Odoo 18 真實操作：過帳：產生應收款，尚未收款；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>過帳：產生應收款，尚未收款</strong><span>發票已過帳，待收餘額 2,205；帳務發票號碼與綠界統一發票號碼是不同資料。</span></figcaption></figure></article><article class="walkthrough"><h3>2. 綠界電子發票另核對、另開立</h3><p>2026-12-01 只讀確認正式站為<strong>手動開立、綠界正式模式</strong>。開啟「綠界電子發票」頁籤，核對抬頭、統編、紙本寄送、捐贈或載具，以及金額與商品資料。</p><p>正式要開立時才按「開立電子發票」，成功後核對電子發票狀態與統一發票號碼。Odoo 的 INV/2026/00001 是會計單號，不能當作綠界統一發票號碼。本組只拍入口與欄位，未按開立，因此狀態清楚保留「未開電子發票」。</p><figure class="real-shot"><a class="shot-link" href="screenshots/65-flow-ecpay-invoice.jpg" data-lightbox aria-label="放大實拍：綠界電子發票：核對後另外開立"><img src="screenshots/65-flow-ecpay-invoice.jpg" alt="隔離 Odoo 18 真實操作：綠界電子發票：核對後另外開立；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>綠界電子發票：核對後另外開立</strong><span>正式站為手動開立模式。此圖仍為未開電子發票，統一發票號碼空白；本次未按開立電子發票。</span></figcaption></figure></article><article class="walkthrough"><h3>3. 登記已核實的款項</h3><ol><li>在已過帳發票按「付款」。</li><li>核對日記帳、付款方法、實際收款金額、日期及備忘錄，按「建立付款」。</li><li>回到發票核對付款紀錄、剩餘應收與付款狀態；部分收款要保留未收餘額。</li></ol><p>這不會替你從客戶銀行扣款。本次隔離示範記錄 2,205，餘額歸零、狀態已付款；綠界電子發票依然未開立。</p><figure class="real-shot"><a class="shot-link" href="screenshots/66-flow-register-payment.jpg" data-lightbox aria-label="放大實拍：登記收款：核對日記帳、金額與日期"><img src="screenshots/66-flow-register-payment.jpg" alt="隔離 Odoo 18 真實操作：登記收款：核對日記帳、金額與日期；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>登記收款：核對日記帳、金額與日期</strong><span>只有核實收到款項才登記；本例為隔離教學，沒有實際銀行入帳。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/67-flow-invoice-payment-state.jpg" data-lightbox aria-label="放大實拍：收款後核對餘額與付款狀態"><img src="screenshots/67-flow-invoice-payment-state.jpg" alt="隔離 Odoo 18 真實操作：收款後核對餘額與付款狀態；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>收款後核對餘額與付款狀態</strong><span>核對已登記款項與剩餘應收；銀行日記帳若使用暫收款項，還須依銀行對帳完成核銷。</span></figcaption></figure></article><article class="walkthrough"><h3>4. 為什麼你的畫面可能是付款中</h3><p>本例教學銀行日記帳的收付款方法直接使用銀行科目，登記完整款項後即顯示已付款。正式若使用暫收／暫付款項，還要核對銀行交易並完成對帳；不要為了變成已付款就任意改公司科目。沒有設定收付款科目時，也可能只留下付款紀錄而未產生預期分錄。</p><p>會計人員可到「配置 → 日記賬」核對方法與科目，再到發票「日記賬項目」核對借貸及應收沖銷。看不到分錄頁籤時，先檢查會計檢視權限。</p><figure class="real-shot"><a class="shot-link" href="screenshots/76-flow-bank-configuration.jpg" data-lightbox aria-label="放大實拍：收款狀態取決於日記帳設定"><img src="screenshots/76-flow-bank-configuration.jpg" alt="隔離 Odoo 18 真實操作：收款狀態取決於日記帳設定；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>收款狀態取決於日記帳設定</strong><span>本隔離示範把收款與付款方法科目直接設定為銀行科目，所以記錄款項後直接已付款；正式使用暫收科目時仍須銀行對帳。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/68-flow-journal-items.jpg" data-lightbox aria-label="放大實拍：核對會計分錄"><img src="screenshots/68-flow-journal-items.jpg" alt="隔離 Odoo 18 真實操作：核對會計分錄；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>核對會計分錄</strong><span>發票分錄的借貸合計均為 2,205；商品收入 2,000、運費 100、稅 105 對回原訂單。需有會計檢視權限；本圖已用原生欄寬拖曳展開金額。</span></figcaption></figure></article><article class="walkthrough"><h3>5. 列印會計文件</h3><p>用發票的「列印」取得 Odoo 發票文件，核對單號、帳單地址、金額及付款資訊。以下為原生報表的 HTML 列印預覽；同時已下載核對教學 PDF。這不是綠界電子發票證明聯。</p><figure class="real-shot"><a class="shot-link" href="screenshots/77-flow-invoice-print.jpg" data-lightbox aria-label="放大實拍：會計發票列印預覽"><img src="screenshots/77-flow-invoice-print.jpg" alt="隔離 Odoo 18 真實操作：會計發票列印預覽；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>會計發票列印預覽</strong><span>Odoo 原生報表，帳單仍為總公司地址，顯示 2,205 與已收款；不是綠界統一發票證明聯。</span></figcaption></figure></article></section>
+<section class="section" id="flow-returns"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>出貨後有異動：退貨、折讓與退款</h2></div></div><p class="section-intro">這三件事各自有紀錄：倉庫收回實物、會計減少交易金額、銀行或金流退還款項。只完成其中一件，其他兩件不會自動全部完成。</p><article class="walkthrough"><h3>1. 從原送貨單退回實際數量</h3><p>在已完成送貨單按「退回」，改成實際退回的 1 件，再按「退回」建立反向調撥。確認貨物已收回並檢查後核實退貨入庫。本例 WH/IN/00002 完成後，庫存由 8 回到 9；原出貨紀錄保留。</p><figure class="real-shot"><a class="shot-link" href="screenshots/69-flow-return-wizard.jpg" data-lightbox aria-label="放大實拍：部分退貨：只退 1 件"><img src="screenshots/69-flow-return-wizard.jpg" alt="隔離 Odoo 18 真實操作：部分退貨：只退 1 件；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>部分退貨：只退 1 件</strong><span>從原已完成送貨單按退回，將退貨數量改成實際收到的 1 件；不直接改原出貨數量。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/70-flow-return-done.jpg" data-lightbox aria-label="放大實拍：退貨入庫完成：庫存回到 9 件"><img src="screenshots/70-flow-return-done.jpg" alt="隔離 Odoo 18 真實操作：退貨入庫完成：庫存回到 9 件；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>退貨入庫完成：庫存回到 9 件</strong><span>倉庫實際收到並核實 1 件後，現有量從 8 回到 9；退貨本身尚未完成退款。</span></figcaption></figure></article><article class="walkthrough"><h3>2. 從原發票建立部分貸記單</h3><p>回到原發票按「貸記單」，填原因後執行撤銷，先建立草稿。原發票的明細會複製過來，必須改成實際折讓範圍：本例把感測器改為 1 件、刪除不退的運費，合計 1,050，再確認過帳。</p><p>本例選擇不退運費只是教學情境。若原單已開電子發票，還須依正確程序處理綠界折讓或作廢並核對回覆；此隔離範例從未開出電子發票，因此沒有綠界折讓號碼。</p><figure class="real-shot"><a class="shot-link" href="screenshots/71-flow-credit-wizard.jpg" data-lightbox aria-label="放大實拍：由原發票建立貸項通知單"><img src="screenshots/71-flow-credit-wizard.jpg" alt="隔離 Odoo 18 真實操作：由原發票建立貸項通知單；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>由原發票建立貸項通知單</strong><span>已過帳發票有退貨金額時，從原發票建立貸記單並記錄原因；不是刪除原發票。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/72-flow-partial-credit.jpg" data-lightbox aria-label="放大實拍：部分折讓：只保留退回的 1 件"><img src="screenshots/72-flow-partial-credit.jpg" alt="隔離 Odoo 18 真實操作：部分折讓：只保留退回的 1 件；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>部分折讓：只保留退回的 1 件</strong><span>把複製的貸記單改成商品 1 件，刪除不退的運費；教學折讓金額 1,050，避免整張 2,205 全退。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/73-flow-credit-posted.jpg" data-lightbox aria-label="放大實拍：貸記單過帳：帳務上待退款 1,050"><img src="screenshots/73-flow-credit-posted.jpg" alt="隔離 Odoo 18 真實操作：貸記單過帳：帳務上待退款 1,050；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>貸記單過帳：帳務上待退款 1,050</strong><span>這是 Odoo 會計貸記單；若原單已開綠界電子發票，仍要另外確認綠界折讓結果。</span></figcaption></figure></article><article class="walkthrough"><h3>3. 核實退款，再記錄退款款項</h3><p>在貸記單按「付款」，核對退款方法、金額與日期，記錄退還 1,050。此操作是 Odoo 帳務登記，不代表已向銀行或綠界送出退款。實際退款完成後要與貸記單及銀行／金流結果對帳，避免重複退款。</p><p>最終教學結果：庫存 9 件；原發票收款 2,205；部分貸記單及退款記錄 1,050，剩餘退款餘額 0。全程沒有真實匯款或扣款。</p><figure class="real-shot"><a class="shot-link" href="screenshots/74-flow-refund-payment.jpg" data-lightbox aria-label="放大實拍：記錄退款：核對金額與退款日記帳"><img src="screenshots/74-flow-refund-payment.jpg" alt="隔離 Odoo 18 真實操作：記錄退款：核對金額與退款日記帳；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>記錄退款：核對金額與退款日記帳</strong><span>本例在隔離銀行日記帳記錄退還 1,050。實際營運先完成或核實銀行／金流退款，避免重複退還。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/75-flow-refund-recorded.jpg" data-lightbox aria-label="放大實拍：退貨、折讓與退款各自完成記錄"><img src="screenshots/75-flow-refund-recorded.jpg" alt="隔離 Odoo 18 真實操作：退貨、折讓與退款各自完成記錄；全部為教學資料" width="1500" height="1150" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>退貨、折讓與退款各自完成記錄</strong><span>庫存 9 件；原發票 2,205 已收款；退貨 1 件的貸記單 1,050 已記錄退款。沒有真實銀行或綠界交易。</span></figcaption></figure></article></section>
+<section class="section" id="flow-troubleshooting"><div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Full order flow · Odoo 18</p><h2>全流程常見問題與下載</h2></div></div><p class="section-intro">遇到狀態對不起來，先確認自己查看的是銷售、物流、庫存、會計還是金流紀錄。</p><div class="table-wrap"><table><thead><tr><th>遇到的情況</th><th>先核對哪裡</th></tr></thead><tbody>
+<tr><td>電商完成結帳卻沒出貨單</td><td>先看付款交易與銷售單狀態；電匯待確認仍可能是報價單送出，尚未保留庫存。</td></tr><tr><td>確定訂單卻沒有可用庫存</td><td>查商品是否追蹤庫存、倉庫、現有量與已被其他單保留的量，必要時走正常補貨流程。</td></tr><tr><td>只到貨／出貨一部分</td><td>填本次實際數量，依需求建立欠單；依已交付數量開票時只開實際交付的部分，勿把未出貨數量當成已交付。</td></tr><tr><td>「建立發票」沒有可開票明細</td><td>查商品開票政策、已交付數量、已開票數量與出貨是否已核實。</td></tr><tr><td>發票地址跟案場不同</td><td>確認是否原本就分開帳單與送貨；本單順豐自訂地址只影響出貨，不會改發票客戶與地址。</td></tr><tr><td>已付款卻沒有電子發票號碼</td><td>看綠界電子發票狀態；手動模式下要另外開立並收到成功回覆。</td></tr><tr><td>已取消順豐，庫存／發票沒復原</td><td>物流取消、銷售取消、庫存退貨與會計貸記單是不同動作，按實際出貨與過帳狀態分別處理。</td></tr><tr><td>已退貨但客戶還沒收到錢</td><td>退貨單只處理實物；另核對貸記單、退款付款記錄及銀行／金流實際退款。</td></tr>
+</tbody></table></div>
+<div class="flow-entry"><a class="btn secondary" href="fullflow-evidence.json" target="_blank" rel="noopener">查看全流程驗收證據</a><a class="btn secondary" href="demo-invoice.pdf" target="_blank" rel="noopener">下載教學會計發票 PDF</a><a class="btn secondary" href="demo-delivery-note.pdf" target="_blank" rel="noopener">下載教學送貨單 PDF</a></div>
+<p class="caption">下載檔全為隔離教學資料，不能用於實際出貨、報帳或申報；送貨單不是順豐面單，會計發票不是統一發票證明聯。</p>
+<p>原生功能參考：<a href="https://www.odoo.com/documentation/18.0/applications/websites/ecommerce/order_handling.html" target="_blank" rel="noopener">電商訂單處理</a>、<a href="https://www.odoo.com/documentation/18.0/applications/finance/payment_providers/wire_transfer.html" target="_blank" rel="noopener">電匯付款</a>、<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/invoicing/invoicing_policy.html" target="_blank" rel="noopener">開票政策</a>、<a href="https://www.odoo.com/documentation/18.0/applications/finance/accounting/payments/forecast.html" target="_blank" rel="noopener">付款與暫收款項</a>、<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/returns.html" target="_blank" rel="noopener">退貨與退款</a>。實際按鈕與欄位以本次原生介面實拍及正式站權限為準。</p></section>
+
+<section class="section" id="shipping-buttons">
+<div class="section-heading"><p class="eyebrow">Shipping Controls</p><h2>找不到 Order SF、核實、取消時，先看這裡</h2></div>
+<p><strong>按鈕會隨送貨單狀態與承運商改變。</strong>電商或銷售訂單確認後，從右上的「送貨」開啟庫存送貨單。在完成出庫前，打開「順豐出貨」頁籤選擇 SF Express 或 SF Express 標快+，再填寫本次收件資料。</p>
+<div class="callout"><strong>先確認是不是已完成的單</strong><p>已完成且未選順豐的送貨單，沒有 Order SF、核實或取消庫存單，是正常狀態規則。不要再核實、強改狀態或建立重複出貨。若實際需要撤銷出庫，請按事實處理退貨。</p></div>
+<div class="table-wrap"><table><thead><tr><th>按鈕</th><th>處理什麼</th><th>何時顯示</th></tr></thead><tbody>
+<tr><td>Order SF</td><td>向順豐建立物流運單</td><td>已選順豐、沒有單號，且不是草稿或取消單。</td></tr>
+<tr><td>核實／驗證</td><td>完成庫存出貨</td><td>依 Odoo 原生狀態規則；已完成或取消的單不再顯示。</td></tr>
+<tr><td>取消</td><td>取消尚未完成的庫存送貨作業</td><td>草稿、等待或備貨中的單；不等於順豐已取消。</td></tr>
+<tr><td>取消順豐運單</td><td>向順豐申請取消該物流運單</td><td>順豐出貨單已有單號時，包括尚未核實出庫；不還原庫存。</td></tr>
+</tbody></table></div>
+<ol class="steps"><li>開啟尚未完成的送貨單，選擇順豐承運商，核對品項、數量與實際地址。</li><li>手動草稿先加入品項並按「標記為待辦」；銷售訂單確認產生的送貨單通常已進入待出貨流程。</li><li>按 Order SF 建運單。成功後保存單號並核對面單；Order SF 會隱藏。</li><li>需要改址時，先按「取消順豐運單」。順豐確認成功後，修改尚未完成單的地址，再按 Order SF 建立新運單及換貼面單。</li><li>依實際揀貨、出庫情況核實庫存。已完成單的地址仍鎖定，取消物流運單不會把庫存變回未出庫。</li></ol>
+<p><strong>正式站已於 2026-12-01 15:56（台灣時間）完成升級至 18.0.1.3.1。</strong>16:02 以一般庫存使用者完成正式瀏覽器唯讀驗收：已完成、未選順豐的單據正確顯示原因，原生核實與取消維持隱藏。Web 與排程服務健康，沒有待升級模組；本次未操作真實物流或庫存。<a href="production-buttons-evidence.json" download>正式站按鈕驗收證據</a></p>
+<p>套件 18.0.1.3.1 補上頂部「取消順豐運單」，修正先建單、尚未核實時原生畫面缺少取消入口的問題。下方五張為隔離環境實拍，示範單號不是實際順豐運單。</p>
+<figure class="real-shot"><a class="shot-link" href="screenshots/85-buttons-completed-no-carrier.jpg" data-lightbox aria-label="放大：已完成、未選順豐：三種按鈕都不會顯示"><img src="screenshots/85-buttons-completed-no-carrier.jpg" alt="已完成、未選順豐：三種按鈕都不會顯示" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>已完成、未選順豐：三種按鈕都不會顯示</strong><span>這和最近正式單的狀態相同。庫存已出庫，不能為了找按鈕而再核實或重複出貨。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/86-buttons-ready-sf.jpg" data-lightbox aria-label="放大：待出貨、已選順豐：Order SF 與核實可見"><img src="screenshots/86-buttons-ready-sf.jpg" alt="待出貨、已選順豐：Order SF 與核實可見" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>待出貨、已選順豐：Order SF 與核實可見</strong><span>先核對本次地址與商品，再按 Order SF 建立物流運單；核實是另一個庫存出庫動作。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/87-buttons-booked-cancel.jpg" data-lightbox aria-label="放大：已有順豐單號：顯示取消順豐運單"><img src="screenshots/87-buttons-booked-cancel.jpg" alt="已有順豐單號：顯示取消順豐運單" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>已有順豐單號：顯示取消順豐運單</strong><span>示範單號為虛構。建單後 Order SF 隱藏；改址前先取消順豐運單，確認成功再修改未完成單的地址與重新建單。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/88-buttons-draft.jpg" data-lightbox aria-label="放大：手動新增草稿：先加入品項並標記為待辦"><img src="screenshots/88-buttons-draft.jpg" alt="手動新增草稿：先加入品項並標記為待辦" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>手動新增草稿：先加入品項並標記為待辦</strong><span>草稿可先填地址，Order SF 尚未出現。選定順豐承運商，填妥品項並標記為待辦後，再進行物流建單。</span></figcaption></figure><figure class="real-shot"><a class="shot-link" href="screenshots/89-buttons-cancelled.jpg" data-lightbox aria-label="放大：庫存送貨單已取消：不再提供建單或核實"><img src="screenshots/89-buttons-cancelled.jpg" alt="庫存送貨單已取消：不再提供建單或核實" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>庫存送貨單已取消：不再提供建單或核實</strong><span>若仍有真實順豐單號，另按取消順豐運單確認物流取消；取消庫存單並不代表物流已取消。</span></figcaption></figure><p><a href="buttons-browser-evidence.json" download>下載按鈕瀏覽器驗收證據</a>。完整回歸 174 項通過；五種畫面、取消確認提示已實測，本次沒有新增真實派送。</p>
+</section>
+<section class="section" id="waybill-documents"><div class="section-heading"><p class="eyebrow">SF Waybill</p><h2>查看順豐運單、面單貼紙與商家平台</h2></div><p>送貨單選擇順豐並成功按 Order SF 建單後，打開「順豐出貨 → 順豐運單資訊」：順豐運單號是順豐回傳的追蹤號；「開啟／列印順豐面單」可開啟順豐回傳的貨單貼紙；「開啟順豐商家平台」會前往商家登入入口。</p><p>如果順豐沒有回傳面單連結，畫面會提示到商家平台查詢。面單連結可能需要登入或會過期；Odoo 商品送貨單不是順豐貨單貼紙。</p><figure class="real-shot"><a class="shot-link" href="screenshots/90-sf-waybill-information.png" data-lightbox aria-label="放大：順豐運單資訊示範"><img src="screenshots/90-sf-waybill-information.png" alt="順豐運單資訊示範，單號為虛構資料" width="1500" height="1350" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>已建單後的三項資訊</strong><span>隔離環境實拍，示範單號及面單網址均為虛構資料。</span></figcaption></figure><p>客戶在訂單的「順豐出貨與貨況」複製運單號，點查件按鈕到<a href="https://htm.sf-express.com/tw/tc/dynamic_function/waybill/" target="_blank" rel="noopener noreferrer">順豐台灣官方查件頁</a>貼上，依順豐要求完成驗證。查件頁不保證自動帶入單號。</p></section>
+<section class="section" id="customer-tracking">
+<div class="section-heading"><p class="eyebrow">Customer Portal</p><h2>客戶自己查看訂單、送貨單與順豐貨況</h2></div>
+<p>電商或業務建立的銷售訂單，都使用同一個客戶入口。套件 18.0.1.3.0 列出全部分批出貨，逐張顯示實際案場地址。</p>
+<p><strong>正式站已上線：</strong>2026-12-01 11:52（台灣時間）確認套件已升級至 18.0.1.3.0。以既有已取消測試訂單完成正式瀏覽器的訂單卡片、送貨詳情、PDF、手機版與無權限拒絕驗收。下方六張操作圖來自隔離環境；本站真實貨況同步仍受順豐接口權限限制。<a href="production-portal-evidence.json" download>正式站驗收證據</a></p>
+<div class="callout"><strong>目前正式帳號的能力</strong><p>可查看送貨資料、順豐單號及官方查件連結。2026-12-01 正式路由查詢回覆 <code>1004 / No permission</code>，本站尚未能同步真實物流節點；最新貨況請按「到順豐官網查最新貨況」。下方時間軸展示使用明確標示的模擬資料。</p></div>
+<ol class="steps"><li><strong>登入網站。</strong>前往 <a href="https://aiot.woowtech.io/my" target="_blank" rel="noopener noreferrer">WoowTech 我的帳戶</a>，使用該訂單客戶的帳號。</li><li><strong>選擇銷售訂單。</strong>點開自己的訂單；已有有效訂單分享連結者，也可從該連結進入。</li><li><strong>找到「順豐出貨與貨況」。</strong>同一張訂單分批送往 A、B 案場時，每張送貨單各自列出收件人、地址與單號。</li><li><strong>查看送貨明細。</strong>點「查看送貨明細與貨況」，核對本次商品數量，下載 Odoo 送貨單 PDF。</li><li><strong>查最新貨況。</strong>點「到順豐官網查最新貨況」，複製單號貼入台灣順豐查件頁，依順豐指示輸入電話末四碼或登入驗證。尚無單號時顯示等待出貨安排。</li></ol>
+<div class="table-wrap"><table><thead><tr><th>畫面資訊</th><th>代表什麼</th></tr></thead><tbody><tr><td>備貨中</td><td>倉庫正在處理這張送貨單。</td></tr><tr><td>倉庫已出貨</td><td>Odoo 出庫完成，不等於順豐已收件或客戶已簽收。</td></tr><tr><td>已有單號、尚無貨況</td><td>可拿單號到順豐查件，不能據此推定包裹已在運送途中。</td></tr><tr><td>最近貨況／時間軸</td><td>取得順豐資料後才顯示，附物流節點當地時間與本站最後成功同步時間。</td></tr><tr><td>無法同步／上次紀錄</td><td>查詢失敗時保留舊紀錄並提示可能不是最新，請查順豐官網。</td></tr><tr><td>已取消</td><td>不顯示有效查件單號；重建運單時不沿用舊貨況。</td></tr></tbody></table></div>
+<h3>實拍：同一訂單分送兩個案場</h3><p>以下六張均在隔離 Odoo 使用虛構客戶及示範單號操作。A 案場已出庫 1 件，B 案場備貨 2 件；商店範本電話、幣別與稅率不是你們正式營運設定。</p>
+<figure class="real-shot"><a class="shot-link" href="screenshots/79-portal-account.jpg" data-lightbox aria-label="放大：客戶登入後進入我的帳戶"><img src="screenshots/79-portal-account.jpg" alt="客戶登入後進入我的帳戶" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>客戶登入後進入我的帳戶</strong><span>使用教學客戶帳號實際登入，從銷售訂單入口查看自己的訂單。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/80-portal-orders.jpg" data-lightbox aria-label="放大：我的銷售訂單"><img src="screenshots/80-portal-orders.jpg" alt="我的銷售訂單" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>我的銷售訂單</strong><span>訂單清單由原生客戶權限篩選，不能只輸入他人的訂單編號查件。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/81-portal-split-deliveries.jpg" data-lightbox aria-label="放大：同一訂單分兩次送到不同案場"><img src="screenshots/81-portal-split-deliveries.jpg" alt="同一訂單分兩次送到不同案場" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>同一訂單分兩次送到不同案場</strong><span>A 案場已出庫 1 件且有示範單號；B 案場仍在備貨 2 件。地址分別屬於各張送貨單。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/82-portal-delivery-detail.jpg" data-lightbox aria-label="放大：送貨明細、實際地址與順豐查件"><img src="screenshots/82-portal-delivery-detail.jpg" alt="送貨明細、實際地址與順豐查件" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>送貨明細、實際地址與順豐查件</strong><span>尚無接口貨況時清楚提示，仍可查看示範單號、下載 Odoo 送貨單並前往順豐官網。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/83-portal-mobile.jpg" data-lightbox aria-label="放大：手機也能查看本次出貨"><img src="screenshots/83-portal-mobile.jpg" alt="手機也能查看本次出貨" width="390" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>手機也能查看本次出貨</strong><span>客戶手機上的送貨明細、地址與查件按鈕；示範資料不是真實物流。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/84-portal-tracking-example.jpg" data-lightbox aria-label="放大：接口開通後的貨況呈現（模擬資料）"><img src="screenshots/84-portal-tracking-example.jpg" alt="接口開通後的貨況呈現（模擬資料）" width="1440" height="1464" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>接口開通後的貨況呈現（模擬資料）</strong><span>這張是注入明確標示「模擬貨況」的隔離資料，驗證時間軸畫面；正式帳號目前仍回 No permission，不能當作真實簽收證據。</span></figcaption></figure>
+<h3>客戶看不到訂單時</h3><p>先確認登入帳號與銷售訂單上的客戶聯絡人一致。內部人員可在「聯絡人」選取客戶，核對 Email，再使用「授予入口網站存取權」；此操作會寄邀請信，請由負責人執行。訪客結帳依網站設定使用訂單確認信或後續建立帳號。訂單編號本身不能取代登入或有效分享權限。</p>
+<p>客戶頁提供查詢；改址由出貨人員在後台處理，已有順豐運單時仍須先確認取消成功，才能改址重建。此頁不提供內部託運面單網址、清關證號或接口金鑰。</p>
+<details><summary>管理員：開通貨況同步與驗收範圍</summary><p>向順豐申請應用的 <code>GTS_QUERY_TRACK</code> 權限，並確認路由推送與補充查詢的使用方式。本版實作查詢快取，尚未實作接收順豐主動推送的 webhook。開通後可在送貨單「順豐出貨」按「同步順豐貨況」。承運商補充排程預設關閉；啟用後補查近 90 天運單，每張最多每 12 小時一次，客戶開網頁不呼叫順豐。</p><p>本次通過 170 項 Odoo 測試：兩名客戶隔離、匿名與分享連結、送貨單／PDF 權限、分批單、取消／換單及文字跳脫。瀏覽器登入、導覽、PDF 與手機版已實測。正式帳號僅使用歷史自有運單做只讀接口探測，未新增派送。</p></details>
+<p><a href="portal-browser-evidence.json" download>下載客戶入口驗收證據</a> · <a href="https://www.odoo.com/documentation/18.0/applications/general/users/portal.html" target="_blank" rel="noopener noreferrer">Odoo 18 入口網站權限</a> · <a href="https://openapi-portal.sf.global/document?firstMenu=API&amp;secondMenu=145" target="_blank" rel="noopener noreferrer">順豐官方路由接口</a></p>
+</section>
+
+<section class="section" id="inline-receiver">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Module 18.0.1.2.0 · Per-delivery Address</p><h2>新版：送貨單直接填本次順豐地址</h2></div></div>
+ <p class="section-intro">客戶臨時指定案場，不想把每個地點建成聯絡人時，使用「本張送貨單自訂地址」。收件人、電話與地址直接存這張送貨單，順豐建單讀取這些資料，原客戶與帳務資料保留。</p>
+ <p><a href="#address-edit-screens">查看新增實拍：改電話、街道、縣市與國家，儲存後重開</a></p>
+ <div class="capture-note"><span class="text-status">正式站已升級 · 18.0.1.2.0 · 本張單直接填地址</span><p><strong>新功能直接包含在 delivery_sf_iuop 18.0.1.2.0。</strong>WoowTech 正式站已於 2026 年 11 月 30 日 22:13（台灣時間）完成升級。重新整理瀏覽器，再進入「庫存 → 出貨 → 送貨單 → 順豐出貨」即可使用。下方三張實拍仍是隔離 Odoo 18 的虛構教學資料，並非正式站客戶畫面。</p></div>
+ <div class="grid2"><article class="card"><h3>沿用原收貨地址</h3><p>預設保留原本的送貨單聯絡人地址。適合已維護好的門市、倉庫或固定案場；原有單據升級後不會自動改成自訂地址。</p></article><article class="card"><h3>本張單直接填</h3><p>這一票臨時送案場，就切到「本張送貨單自訂地址」。不建立聯絡人，也不覆寫既有公司、門市或案場資料。</p></article></div>
+ <article class="walkthrough"><h3>操作順序</h3><ol class="instruction-list"><li>開啟出貨／交貨類型的送貨單，切到 <strong>順豐出貨</strong> 頁籤。新建草稿也可以先填；如果作業類型還沒選，先選出貨類型。</li><li>在本頁選正確的 <strong>SF Express (IUOP) 承運商</strong>；「順豐收件地址來源」改選 <strong>本張送貨單自訂地址</strong>。</li><li>填實際收件人、電話、國家、縣市／州／省、城市／區、街道門牌及郵遞區號。選「公司收件」時，另填實際收件公司；跨境依目的地補 Email、證件與韓國道路資料。</li><li>若要從現有地址稍作修改，可按 <strong>帶入原收貨地址再修改</strong>，複製到本張單的欄位後再改；它不會修改原聯絡人。</li><li>儲存後查看 <strong>本次順豐收件資料</strong>。本區是這次組單的地址來源；送貨單原本的收貨地址欄位可以保留交易關聯，與自訂地址不同。</li><li>手動新增的草稿，先加入出貨商品與數量，再按 <strong>標記為待辦</strong>；已有確認作業的單據可直接核對狀態。之後才使用上方 <strong>Order SF</strong>。</li><li>正式環境取得運單後，核對新面單上的收件人、電話、地址再交運。正式站已成功建單、下載並核對真實面單，驗收運單已取消；下方三張仍是隔離環境的介面教學。</li></ol>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/20-sf-draft-workspace.jpg" data-lightbox aria-label="放大實拍：草稿也能看到「順豐出貨」頁籤"><img src="screenshots/20-sf-draft-workspace.jpg" alt="Odoo 18 實拍：草稿也能看到「順豐出貨」頁籤" width="1500" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>草稿也能看到「順豐出貨」頁籤</strong><span>這張是尚未選承運商、沒有聯絡人的新出貨草稿；本頁顯示下一步說明，Order SF 仍依狀態隱藏。</span></figcaption></figure> <figure class="real-shot"><a class="shot-link" href="screenshots/21-sf-inline-receiver.jpg" data-lightbox aria-label="放大實拍：本張單直接填收件人、電話與地址"><img src="screenshots/21-sf-inline-receiver.jpg" alt="Odoo 18 實拍：本張單直接填收件人、電話與地址" width="1500" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>本張單直接填收件人、電話與地址</strong><span>已實際儲存為自訂模式，檢查沒有新增聯絡人。圖中公司、姓名、電話、地址都是虛構教學資料。</span></figcaption></figure> <figure class="real-shot"><a class="shot-link" href="screenshots/22-sf-ready-to-book.jpg" data-lightbox aria-label="放大實拍：標記為待辦後，使用 Order SF"><img src="screenshots/22-sf-ready-to-book.jpg" alt="Odoo 18 實拍：標記為待辦後，使用 Order SF" width="1500" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>標記為待辦後，使用 Order SF</strong><span>承運商為 SF Express、單據已確認，建單按鈕才顯示。本次未按下向順豐送單，也沒有運單號。</span></figcaption></figure>
+ </article>
+ <div class="table-wrap"><table><caption>新功能對資料與文件的影響</caption><thead><tr><th scope="col">項目</th><th scope="col">本張單自訂模式的行為</th></tr></thead><tbody><tr><th scope="row">客戶聯絡人</th><td>不新增、不修改。地址只儲存在本張送貨單。</td></tr><tr><th scope="row">銷售單與發票</th><td>客戶、發票與原收貨地址保留；若這些文件也需要改址，仍另走業務／財務流程。</td></tr><tr><th scope="row">順豐收件資料</th><td>姓名、電話、地址、個人／公司身分及清關資料，使用本張單的自訂值；缺項會在建單前提示。</td></tr><tr><th scope="row">國內／跨境與承運商</th><td>以自訂國家判斷國內／跨境；實際國家、地區或郵遞區號不符合承運商範圍時，建單前會阻擋。</td></tr><tr><th scope="row">Odoo 送貨單列印</th><td>標準送貨單的 Delivery Address 區塊同步使用本次實際地址；其他報表和其他承運商不會自動使用此欄位。</td></tr><tr><th scope="row">切回沿用原地址</th><td>組單恢復使用原收貨地址。自訂欄位暫存但不送出，切換前請再確認本次要用哪一組。</td></tr></tbody></table></div>
+ <div class="callout"><h3>為什麼新建單以前看不到順豐？</h3><p>舊版的 Order SF 在未選 SF 承運商、草稿／取消或已有追蹤號碼時隱藏；面單連結也要成功建單才出現。新版把「順豐出貨」頁籤放在出貨單，草稿也可準備地址，並顯示下一步提示。<strong>不需要為了讓按鈕出現就先按核實完成庫存出貨。</strong></p></div>
+ <div class="callout"><h3>已經有運單時，先取消確認再改地址</h3><p>已知順豐運單存在時，收件來源、地址與承運商會鎖定，後端寫入也會檢查。未完成的送貨作業在順豐確認取消成功後，才可改址重訂、重印面單。已完成／取消的庫存作業不能直接改本區資料。建單逾時或取消結果不明，保留原單號，先查明物流狀態。</p></div>
+ <details class="card"><summary>我安裝過順豐，怎麼取得這個新頁籤？</summary><div class="details-body"><p><strong>WoowTech 正式站已完成升級。</strong>先重新整理瀏覽器，開啟「出貨」類型的送貨單，再切到「順豐出貨」；草稿也能看到。若仍未出現，先核對作業類型與登入站點。</p><p>其他尚未升級的站點：請管理員將模組程式更新到 <strong>18.0.1.2.0</strong>，重啟 Odoo 載入欄位，更新應用程式清單，並對 <code>delivery_sf_iuop</code> 按 <strong>升級</strong>。只重新整理瀏覽器不會新增資料庫欄位。新站安裝同一個模組即可，不需另外安裝地址套件。</p><p>既有承運商的金鑰、產品碼與 Integration Level 不會被模組預設資料覆寫。升級前先備份，升級後核對版本、舊單預設地址來源及本次地址，再安排正式物流驗收。</p></div></details>
+ <p class="caption">驗證範圍：開發環境全新安裝與升級各 157 項通過；本次部署前另以正式 Odoo runtime 在隔離環境重跑 157 項，全部通過。正式資料庫已驗證本次地址組單、送貨單 HTML 與運單鎖定，測試交易已回滾。模組升級驗收沒有留下測試單。後續另從正式銷售單完成真實順豐建單與取消，並核對 Odoo 送貨單 PDF；該筆訂單與出貨單均已取消。12 月 1 日已另完成正式瀏覽器 16 欄、20 次儲存重開驗收，請見<a href="#production-browser">正式站操作實拍</a>。本節畫面仍保留隔離環境來源標示。原有順豐承運商設定已核對保留。</p>
+</section>
+
+<section class="section" id="address-edit-screens">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Edit · Save · Reopen</p><h2>地址怎麼反覆修改？逐步實拍</h2></div></div>
+ <p class="section-intro">這張單臨時改送另一個案場，可以直接改收件人、電話、街道與地區。以下在同一張送貨單實際編輯，每次按儲存，再重新載入核對。</p>
+ <div class="capture-note"><span class="text-status">新增 9 張真實介面截圖 · 隔離環境</span><p>使用與本次正式發布相同的 Odoo 映像及 <strong>delivery_sf_iuop 18.0.1.2.0</strong>。畫面中的客戶、姓名、電話、街道與 Email 均為虛構教學資料；網路隔離，沒有順豐憑證，也沒有送出物流請求。這些圖不是正式站客戶畫面。</p><p>正式站另已完成「銷售訂單 → 出貨單 → 自訂地址 → 真實順豐建單 → 取消」的 API 驗收，並核對 Odoo 送貨單 PDF。本節保留先前隔離環境的瀏覽器操作紀錄；後續已在正式站逐欄實測，請看<a href="#production-browser">新增 9 張正式站截圖</a>。</p></div>
+ <div class="callout"><h3>可以編輯的時間點</h3><p>尚未建立運單、庫存作業也未完成或取消時，可以反覆修改。已有順豐運單時會鎖定；必須先確認物流取消成功，再改址重訂。已完成或取消的庫存單據不能直接修改本區。</p><p><strong>儲存地址不會建立運單。</strong>確認送貨資料及商品後，按 Order SF 才會向順豐送單；不要為了編輯地址先按「核實」完成庫存出貨。</p></div>
+
+<article class="walkthrough"><h3>從原訂單開始</h3><p>在銷售單確認客戶與原收貨地址，再開啟其交貨作業。後面的改址只針對這張送貨單。</p><figure class="real-shot"><a class="shot-link" href="screenshots/23-address-sale-origin.jpg" data-lightbox aria-label="放大實拍：從銷售訂單產生送貨單"><img src="screenshots/23-address-sale-origin.jpg" alt="Odoo 18 隔離環境實拍：從銷售訂單產生送貨單" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>從銷售訂單產生送貨單</strong><span>已確認銷售單；原客戶與收貨地址作為對照。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>先換一個台灣案場</h3><p>選「本張送貨單自訂地址」，填收件人、電話、縣市、城市／區、街道、樓層及郵遞區號。按左上方儲存圖示，再重新開啟；下圖是重新載入後的結果。</p><figure class="real-shot"><a class="shot-link" href="screenshots/24-address-tw-reopened.jpg" data-lightbox aria-label="放大實拍：改電話、街道與縣市，儲存後重開"><img src="screenshots/24-address-tw-reopened.jpg" alt="Odoo 18 隔離環境實拍：改電話、街道與縣市，儲存後重開" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>改電話、街道與縣市，儲存後重開</strong><span>台中案場的電話、縣市、街道、樓層與郵遞區號均已保存。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>同一張單可以再修改</h3><p>第二次改電話、門牌與樓層，再儲存與重新載入。這一步確認第二次修改確實寫回這張單。</p><figure class="real-shot"><a class="shot-link" href="screenshots/25-address-edit-again.jpg" data-lightbox aria-label="放大實拍：同一張單再改一次，再儲存重開"><img src="screenshots/25-address-edit-again.jpg" alt="Odoo 18 隔離環境實拍：同一張單再改一次，再儲存重開" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>同一張單再改一次，再儲存重開</strong><span>同一張單改成另一門牌與電話，重新載入後仍保留第二次輸入。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>換國家時先看縣市</h3><p>選日本後，原本的台中市會自動清空。此時其他欄位仍保留台灣資料，必須逐項改好；這張是尚未完成的編輯過程。</p><figure class="real-shot"><a class="shot-link" href="screenshots/26-address-country-clears-state.jpg" data-lightbox aria-label="放大實拍：換國家時，原台灣縣市自動清空"><img src="screenshots/26-address-country-clears-state.jpg" alt="Odoo 18 隔離環境實拍：換國家時，原台灣縣市自動清空" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>換國家時，原台灣縣市自動清空</strong><span>日本已選取，原台中市清空；電話、城市與街道仍須自行改成目的地資料。此圖尚未儲存。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>填完新國家的完整地址</h3><p>補好日本的實際收件人、電話、地區、街道與郵遞區號，再儲存重開。畫面只是虛構示範，儲存成功不代表日本路線已開通。</p><figure class="real-shot"><a class="shot-link" href="screenshots/27-address-jp-saved.jpg" data-lightbox aria-label="放大實拍：日本示範地址已儲存並重開"><img src="screenshots/27-address-jp-saved.jpg" alt="Odoo 18 隔離環境實拍：日本示範地址已儲存並重開" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>日本示範地址已儲存並重開</strong><span>日本電話、地址與 Email 已保存；示範資料不可用於真實寄件，亦未測日本物流建單。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>韓國另有道路與清關欄位</h3><p>國家改為韓國後，下方會顯示清關證件類型、證件號碼、道路與建築號碼。這次驗證道路與建築欄位可儲存重開；圖中沒有填清關證件，不能用來真實建單。</p><figure class="real-shot"><a class="shot-link" href="screenshots/28-address-kr-fields.jpg" data-lightbox aria-label="放大實拍：切換韓國，顯示道路與清關欄位"><img src="screenshots/28-address-kr-fields.jpg" alt="Odoo 18 隔離環境實拍：切換韓國，顯示道路與清關欄位" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>切換韓國，顯示道路與清關欄位</strong><span>已保存韓國道路及建築號碼。清關證件留空；這是畫面驗收，尚不具備實際建單資料。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>實際收件人是另一家公司</h3><p>收件身分選「公司收件」，填「實際收件公司」。這個公司名稱只屬於本張單的收件資料，不會換掉銷售客戶或發票抬頭。</p><figure class="real-shot"><a class="shot-link" href="screenshots/29-address-company-receiver.jpg" data-lightbox aria-label="放大實拍：公司收件：另填實際收件公司"><img src="screenshots/29-address-company-receiver.jpg" alt="Odoo 18 隔離環境實拍：公司收件：另填實際收件公司" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>公司收件：另填實際收件公司</strong><span>本張單的公司收件名稱、電話與地址已保存，與銷售客戶分開。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>切回原收貨地址</h3><p>選「沿用送貨單的收貨地址」後儲存。下方「建單前核對」會恢復原聯絡人；先前自訂的值仍暫存，切回自訂模式可以再看到。</p><figure class="real-shot"><a class="shot-link" href="screenshots/30-address-use-original.jpg" data-lightbox aria-label="放大實拍：切回沿用原地址，核對區恢復原客戶"><img src="screenshots/30-address-use-original.jpg" alt="Odoo 18 隔離環境實拍：切回沿用原地址，核對區恢復原客戶" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>切回沿用原地址，核對區恢復原客戶</strong><span>原客戶地址重新生效；自訂欄位值仍暫存，不會送出。</span></figcaption></figure></article>
+<article class="walkthrough"><h3>需要重填時先帶入原地址</h3><p>在自訂模式按「帶入原收貨地址再修改」，會用原聯絡人的資料覆蓋本張單的自訂欄位，再由你修改。這不是復原上一步；按之前先確認是否要保留目前自訂內容。</p><figure class="real-shot"><a class="shot-link" href="screenshots/31-address-copy-original.jpg" data-lightbox aria-label="放大實拍：按「帶入原收貨地址再修改」"><img src="screenshots/31-address-copy-original.jpg" alt="Odoo 18 隔離環境實拍：按「帶入原收貨地址再修改」" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>按「帶入原收貨地址再修改」</strong><span>按鈕將原聯絡人的姓名、電話與地址複製到本張單；原聯絡人仍未改寫。</span></figcaption></figure></article>
+<div class="callout"><h3>這組操作已核對的結果</h3><p>電話、街道、樓層、縣市、國家、公司名稱、Email，以及韓國道路／建築號碼，都透過真實瀏覽器編輯與儲存，重新載入後核對。換國家時原縣市正確清空；切換原地址與自訂模式會保留自訂值；帶入原地址按鈕也已實測。</p><p>整個過程沒有新增聯絡人、改寫原客戶地址或改動銷售單的客戶、發票地址、收貨地址。畫面中的「建單前核對」是這張單實際會使用的收件資料，送出前請逐項檢查。</p><p><a href="address-edit-evidence.json" target="_blank" rel="noopener">查看本組截圖與驗證紀錄</a></p></div>
+</section>
+
+<section class="section" id="crossborder-live-check">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Cross-border API · 2026.12.01</p><h2>跨境接口實測：目前卡在哪裡？</h2></div></div>
+ <p class="section-intro">已於台灣時間 <strong>2026 年 12 月 1 日 08:18</strong>，使用正式 Odoo 內的順豐帳號，向順豐正式閘道實際呼叫三個接口。三者都回覆 <strong>1004／No permission</strong>，表示目前應用無權使用這三個接口。</p>
+ <div class="table-wrap"><table><caption>本次是真實順豐 API 回覆，沒有建立物流訂單</caption><thead><tr><th>檢查方式</th><th>API</th><th>正式回覆</th></tr></thead><tbody>
+ <tr><th>國際產品查詢</th><td><code>IPE_QUERY_PRODUCT_LIST</code></td><td>1004／No permission</td></tr>
+ <tr><th>台灣寄日本運費試算</th><td><code>IUOP_QUERY_FREIGHT</code></td><td>1004／No permission</td></tr>
+ <tr><th>預建單校驗</th><td><code>IUOP_PRE_ORDER</code></td><td>1004／No permission</td></tr>
+ </tbody></table></div>
+ <div class="callout"><h3>這個結果能證明什麼？</h3><p>能確認目前 API 應用缺少上述查詢與校驗權限。<strong>不能把 1004 解讀成國際路線一定不可寄，也不能證明 DDP 已開通或未開通。</strong>既有 <code>IUOP_CREATE_ORDER</code> 曾完成台灣境內建單；各 API 權限分開，國際建單仍需用選定的真實資料驗收。</p><p>運費查詢使用假設的 0.5 kg 台灣寄日本情境；預建單僅送必要帳號識別與不完整測試內容，以確認接口權限。這輪沒有送出建立運單請求、沒有預約攬件，也沒有修改正式單據或承運商設定。</p></div>
+ <article class="walkthrough"><h3>讓順豐窗口核對的明確項目</h3><ol class="instruction-list"><li>登入順豐開放平台，在<strong>應用列表 → 既有應用 → 詳情</strong>檢查已關聯 API。依<a href="https://openapi-portal.sf.global/document?firstMenu=GUIDE&amp;secondMenu=181" target="_blank" rel="noopener">官方關聯 API 指引</a>，確認上表三項是否可申請與已審批。</li><li>提供測試時間、API 名稱與 <strong>1004／No permission</strong>，請窗口確認要在應用端關聯，還是需要業務另外開通。不要傳送 App Secret 或 AES Key。</li><li>另核對台灣出口的 <strong>INT0008</strong>、港澳菲 <strong>INT0139</strong> 是否開通，以及寄方付稅的 DDP／稅金月結資格。歷史香港 <strong>123296</strong>、日本 <strong>123014</strong> 是 11 月 27 日的回覆，本輪沒有重新確認解除與否。</li></ol></article>
+ <article class="walkthrough"><h3>下一筆跨境實單還缺的資料</h3><p>本次盤點沒有找到待出貨海外銷售單，也沒有找到已填妥英文申報品名、重量、原產地、HS Code 與套件尺寸的可銷售實體商品。先選一筆確定可供驗收的收件資料與商品，填入真實值，才能做正常建單及面單核對。</p><ul><li>收件：國家、收件人、電話、完整地址、郵遞區號與必要 Email；依目的地補清關資料。</li><li>商品：正確英文品名、原產地、重量、包裝尺寸、實際申報價值及適用 HS Code。</li><li>驗收：選正確承運商，確認寄方付稅設定，取得國際運單後核對面單，再確認取消測試運單。</li></ul><p>這些資料不可用虛構姓名、電話、證件或任意申報值代替。港澳郵遞區號留空被本套件擋下的問題，也仍需確認正確處理方式。</p></article>
+ <p class="caption"><a href="crossborder-api-evidence.json" target="_blank" rel="noopener">查看三次正式接口回覆與驗收範圍</a> · <a href="#production-browser">查看已完成的正式站地址畫面驗收</a></p>
+</section>
+
+<section class="section" id="production-browser">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Production Browser · 2026.12.01</p><h2>正式站逐欄操作：儲存、重開、再修改</h2></div></div>
+ <p class="section-intro"><strong>正式站瀏覽器驗收已完成。</strong>從銷售單 <strong>S00979</strong> 在介面按確認，開啟 <strong>WH/OUT/00835</strong>，完成 16 個收件欄位、20 次儲存與重新開啟檢查。以下 9 張圖直接拍自 aiot.woowtech.io。</p>
+ <div class="capture-note"><span class="text-status">正式站實拍 · 16 欄 · 20 次儲存重開通過</span><p>以僅有銷售與庫存使用者權限的短期帳號，經正常登入畫面進入。每次在表單輸入、選取或按按鈕後，按儲存、重新載入，再比對畫面與後端讀取值。自訂地址沒有新增聯絡人，原客戶、發票地址與原收貨地址維持原值。</p><p>收件人、電話、地址與證件都是虛構驗收資料，不可用於寄件。測試完成已取消銷售單與送貨單、封存測試客戶與商品、停用短期帳號；本輪沒有建立順豐運單、沒有核實庫存出貨或開票。</p></div>
+ <div class="table-wrap"><table><caption>正式表單已實際修改並儲存的 16 個欄位</caption><thead><tr><th>類別</th><th>完成項目</th></tr></thead><tbody>
+ <tr><th>來源與身分</th><td>收件地址來源、個人／公司收件、實際收件公司</td></tr>
+ <tr><th>聯絡方式</th><td>收件人、電話、Email</td></tr>
+ <tr><th>完整地點</th><td>國家、縣市／州／省、城市／區、街道／門牌、樓層／棟別、郵遞區號</td></tr>
+ <tr><th>跨境附加資料</th><td>證件類型、證件號碼、韓國道路名稱、韓國建築號碼</td></tr>
+ </tbody></table></div>
+ <p>日常操作從「銷售 → 訂單 → 確認 → 送貨／交貨」進入，或直接打開庫存中的出貨送貨單。先選「順豐出貨 → 本張送貨單自訂地址」，填妥後按左上方儲存圖示，再確認下方「建單前核對」內容。</p>
+ <article class="walkthrough"><h3>從銷售單開始</h3><p>在銷售訂單按「確認」，再按右上角的送貨／交貨按鈕進入本張送貨單。此圖為確認後的正式介面。</p><figure class="real-shot"><a class="shot-link" href="screenshots/33-prod-sales-confirmed.jpg" data-lightbox aria-label="放大正式站實拍：從銷售單開始"><img src="screenshots/33-prod-sales-confirmed.jpg" alt="正式 Odoo 18 瀏覽器實拍：從銷售單開始；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>從銷售單開始</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>完整台灣案場地址</h3><p>選本單自訂，逐欄填收件人、電話、台灣、台中、城市／區、街道、樓層、郵遞區號與 Email。每一欄均已儲存並重新載入核對。</p><figure class="real-shot"><a class="shot-link" href="screenshots/34-prod-tw-fields-reopened.jpg" data-lightbox aria-label="放大正式站實拍：完整台灣案場地址"><img src="screenshots/34-prod-tw-fields-reopened.jpg" alt="正式 Odoo 18 瀏覽器實拍：完整台灣案場地址；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>完整台灣案場地址</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>同張單再改電話與門牌</h3><p>同張單第二次改電話、街道與樓層，再儲存重開。圖中是第二次修改後保留的值；本輪沒有運單，所以地址可修改。</p><figure class="real-shot"><a class="shot-link" href="screenshots/35-prod-repeated-edit.jpg" data-lightbox aria-label="放大正式站實拍：同張單再改電話與門牌"><img src="screenshots/35-prod-repeated-edit.jpg" alt="正式 Odoo 18 瀏覽器實拍：同張單再改電話與門牌；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>同張單再改電話與門牌</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>改國家後重新核對完整地址</h3><p>選日本時，原台中縣市自動清空；其他欄位須自行改成新收件地。圖中為補填後的保存結果，不代表日本服務或實際地址已驗證。</p><figure class="real-shot"><a class="shot-link" href="screenshots/36-prod-jp-country-change.jpg" data-lightbox aria-label="放大正式站實拍：改國家後重新核對完整地址"><img src="screenshots/36-prod-jp-country-change.jpg" alt="正式 Odoo 18 瀏覽器實拍：改國家後重新核對完整地址；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>改國家後重新核對完整地址</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>韓國道路與清關資料</h3><p>改韓國，選 016 個人清關編碼，填測試證件號、道路及建築號，儲存重開都保留。本圖只驗收欄位，證件與其他地址均為虛構，不可直接寄件。</p><figure class="real-shot"><a class="shot-link" href="screenshots/37-prod-kr-customs-fields.jpg" data-lightbox aria-label="放大正式站實拍：韓國道路與清關資料"><img src="screenshots/37-prod-kr-customs-fields.jpg" alt="正式 Odoo 18 瀏覽器實拍：韓國道路與清關資料；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>韓國道路與清關資料</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>印尼證件與條件顯示</h3><p>改印尼，選 034 印尼稅號並填測試號碼。重新載入後類型與號碼保留，韓國專用道路、建築號欄位已隱藏。</p><figure class="real-shot"><a class="shot-link" href="screenshots/38-prod-id-customs-fields.jpg" data-lightbox aria-label="放大正式站實拍：印尼證件與條件顯示"><img src="screenshots/38-prod-id-customs-fields.jpg" alt="正式 Odoo 18 瀏覽器實拍：印尼證件與條件顯示；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>印尼證件與條件顯示</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>公司收件不改銷售客戶</h3><p>切回台灣，身分選公司收件，再填實際收件公司及本次收件資料。儲存重開後公司名稱與地址保留，銷售客戶及發票地址不變。</p><figure class="real-shot"><a class="shot-link" href="screenshots/39-prod-company-receiver.jpg" data-lightbox aria-label="放大正式站實拍：公司收件不改銷售客戶"><img src="screenshots/39-prod-company-receiver.jpg" alt="正式 Odoo 18 瀏覽器實拍：公司收件不改銷售客戶；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>公司收件不改銷售客戶</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>切回沿用原地址</h3><p>選「沿用送貨單的收貨地址」並儲存，下方核對區恢復原聯絡人。再次切回自訂模式，先前輸入的自訂地址仍保留。</p><figure class="real-shot"><a class="shot-link" href="screenshots/40-prod-original-mode.jpg" data-lightbox aria-label="放大正式站實拍：切回沿用原地址"><img src="screenshots/40-prod-original-mode.jpg" alt="正式 Odoo 18 瀏覽器實拍：切回沿用原地址；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>切回沿用原地址</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <article class="walkthrough"><h3>帶入原地址再修改</h3><p>在自訂模式按「帶入原收貨地址再修改」，重開後本張單帶入原電話與街道。這個按鈕會覆蓋目前自訂資料；不會把自訂值寫回原聯絡人。</p><figure class="real-shot"><a class="shot-link" href="screenshots/41-prod-copy-original.jpg" data-lightbox aria-label="放大正式站實拍：帶入原地址再修改"><img src="screenshots/41-prod-copy-original.jpg" alt="正式 Odoo 18 瀏覽器實拍：帶入原地址再修改；虛構驗收資料" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>帶入原地址再修改</strong><span>S00979／WH/OUT/00835 · 正式站瀏覽器 · 測試單已取消</span></figcaption></figure></article>
+ <div class="callout"><h3>改地址後，仍要核對實際收件資料</h3><p>換國家會清除不相符的縣市，其他姓名、電話、城市、地址與證件不會自動變成新目的地資料，需自行補齊。儲存成功只代表資料保留；建立順豐運單前仍要核對真實地址與清關資料。已有運單的改址鎖定、取消後解鎖及面單下載，見<a href="#production-acceptance">另一輪正式物流驗收</a>。</p></div>
+ <p class="caption"><a href="production-browser-evidence.json" target="_blank" rel="noopener">查看正式瀏覽器逐步結果、截圖來源與清理證據</a></p>
+</section>
+
+<section class="section" id="production-acceptance">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Production Acceptance · 2026.12.01</p><h2>正式站補測：面單下載與地址儲存</h2></div></div>
+ <p class="section-intro">這次從正式銷售單 <strong>S00975</strong> 產生 <strong>WH/OUT/00832</strong>，使用公司自有地址建立順豐運單，在取消前下載面單 PDF，核對本張單的收件資料後確認取消成功。</p>
+ <div class="table-wrap"><table><caption>實測到哪裡，就記錄到哪裡</caption><thead><tr><th>項目</th><th>這次結果</th><th>驗收範圍</th></tr></thead><tbody>
+ <tr><th>順豐面單 PDF</th><td>下載成功；一頁，約 100 × 150 mm。</td><td>核對收件人、電話、地址、地址補充、出貨單號與運單號，並實際呈現 PDF。尚未送至實體印表機。</td></tr>
+ <tr><th>地址欄位儲存</th><td>16 個欄位、22 次儲存與重新讀取通過。</td><td>正式 Odoo API：姓名、電話、個人／公司、公司名、國家、縣市、城市、郵遞區號、街道、樓層、Email、證件、韓國道路與建築號；不是正式瀏覽器操作。</td></tr>
+ <tr><th>取消與改址</th><td>已有運單時阻擋改址；順豐確認取消後可修改。</td><td>取消庫存作業後再改址，也會被擋下。</td></tr>
+ <tr><th>客戶與帳務</th><td>編輯地址沒有新增聯絡人，也沒有改動原客戶、發票或收貨地址。</td><td>測試客戶與商品另行建立，結束後已封存；銷售單與送貨單已取消，未開票、未完成庫存出貨，沒有待寄通知郵件。</td></tr>
+ <tr><th>14 個目的地組單</th><td>以測試資料完成正式站的欄位與組單檢查。</td><td>沒有向順豐送出這些國際件；不代表地址格式、真實證件、帳號路線、稅費協議或清關已通過。</td></tr>
+ </tbody></table></div>
+ <article class="walkthrough"><h3>正確下載面單的順序</h3><ol class="instruction-list"><li>建單前核對「順豐出貨」頁籤的實際收件資料與商品。</li><li>按 <strong>Order SF</strong>；成功取得運單號後，到送貨單的額外資訊找 <strong>Print Label</strong> 面單連結。</li><li><strong>在運單仍有效時下載 PDF。</strong>開啟後核對姓名、電話、地址與運單號；列印前確認紙張尺寸與印表機設定。</li><li>需要改址時，先確認順豐取消成功，再修改、重新建單並下載新的面單。舊面單不可再貼件。</li></ol><p>第一次測試在取消後才下載，順豐回覆 302007。這次在取消前下載即取得 PDF，因此「建單回傳連結」和「已成功下載可呈現的 PDF」分開記錄。</p>
+ <figure class="card"><a href="screenshots/32-sf-production-label-redacted.jpg" target="_blank" rel="noopener"><img src="screenshots/32-sf-production-label-redacted.jpg" alt="正式順豐面單 PDF 的實際呈現：收件人與地址核對成功，帳號識別及運單條碼已遮蔽，這張測試運單已取消" width="1500" height="1400" loading="lazy" style="display:block;width:100%;height:auto"></a><figcaption><strong>真實面單預覽，已遮蔽識別資料</strong><p>這是順豐實際回傳的 PDF，不是 Odoo 介面截圖。僅供教學，測試運單已取消，不可列印貼件。點圖可開啟大圖。</p></figcaption></figure></article>
+ <article class="walkthrough"><h3>各目的地目前能確認的部分</h3><p>台灣、中國大陸、香港、澳門、日本、韓國、新加坡、馬來西亞、泰國、越南、印尼、菲律賓、柬埔寨、緬甸：已在正式模組檢查國家、承運商與組單資料。跨境測試使用明確標示的虛構資料，交易最後回滾，且封鎖所有順豐 API 呼叫。</p>
+ <ul><li>香港、澳門、菲律賓選 <strong>SF Express 標快+</strong>；其他本次目的地依現有設定選 <strong>SF Express</strong>。選錯範圍會在建單前擋下。</li><li>韓國缺證件類型／號碼、道路名稱或建築號時會提示；印尼缺證件類型／號碼時會提示。填入測試字串只驗證欄位傳遞，不是證件驗真。</li><li>缺電話、街道，或公司收件缺公司名稱時會提示；切換國家的後端 onchange 會清除不相符的縣市。</li><li><strong>香港、澳門郵遞區號：</strong>現行模組留空會擋下。請先向順豐確認正確處理方式，不要為了通過檢查自行填任意號碼。</li></ul></article>
+ <div class="callout"><h3>瀏覽器已補測，實體物流仍待驗收</h3><p>正式站逐欄瀏覽器操作已補完，16 個欄位、20 次儲存重開通過；<a href="#production-browser">查看實際畫面與操作步驟</a>。</p><p>各國實際建單須有可用的真實收件地址、清關資料與開通服務；實體列印、攬件、清關、簽收仍需實際貨件與現場流程。</p></div>
+ <p class="caption"><a href="production-acceptance.json" target="_blank" rel="noopener">查看本次正式站驗收證據（不含金鑰及面單授權網址）</a></p>
+</section>
+
+<section class="section" id="site-delivery">
+ <div class="section-heading"><span class="icon-tile" data-icon="account-group"></span><div><p class="eyebrow">Native Odoo · Site Delivery</p><h2>直接送案場、客戶指定地點，原生怎麼用？</h2></div></div>
+ <p class="section-intro"><strong>做法：建立實際收貨地址，再在本次訂單或送貨單選用。</strong>交易客戶可以維持同一家公司，發票寄財務部，貨直接送案場。以下以「青禾設計有限公司（教學）」與「內湖安居案場｜陳先生（教學）」示範。</p>
+ <div class="capture-note"><span class="text-status">本章 4 張原生選址實拍 · 全站 40 張 Odoo 介面圖，另有正式面單預覽</span><p>操作使用本機隔離 Odoo 18 與虛構教學資料，未向順豐建單。畫面中的「收貨地址／交貨地址」都是本文所說的送貨地址；本次沿用 Odoo 原生聯絡人與送貨單欄位。</p></div>
+ <div class="site-roles"><div class="card"><span class="mini-title">交易與對帳</span><h3>客戶：青禾設計有限公司</h3><p>銷售訂單仍歸這個客戶。</p></div><div class="card"><span class="mini-title">發票與帳務</span><h3>發票地址：財務部</h3><p>本次改送案場，不需要改發票地址。</p></div><div class="card"><span class="mini-title">本票收件</span><h3>收貨地址：內湖安居案場</h3><p>陳先生的電話與案場實際地址。</p></div></div>
+ <p class="caption">原生功能支援不同的發票與收貨地址，也可選其他聯絡人的地址。<a href="https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/customer_addresses.html" target="_blank" rel="noopener">Odoo 18 官方說明</a></p>
+ <nav class="site-choices" aria-label="依案場送貨情境選操作"><a href="#site-create"><strong>固定或重複的案場</strong><span>先建立客戶的收貨子地址</span></a><a href="#site-on-order"><strong>下單時已確定地點</strong><span>在銷售單先選好收貨地址</span></a><a href="#site-on-picking"><strong>只有這張送貨單改地點</strong><span>直接改本張送貨單</span></a><a href="#site-new-place"><strong>今天臨時出現新地點</strong><span>用建立並編輯，填完整資料</span></a><a href="#site-booked"><strong>已經有順豐運單</strong><span>先確認取消，再改址重訂</span></a></nav>
+ <div class="callout"><h3>先理解原生功能的範圍</h3><p>送貨地址是「選用一筆聯絡人／地址」，所以新地點會保留一筆資料。客戶的案場可以作為子地址管理，不必另建一個獨立對帳的客戶；原生沒有在每張送貨單直接填寫、完全不留聯絡人紀錄的一次性地址欄位。若要直接填本次地址，本套件新版已加入 <a href="#inline-receiver">本單自訂收件資料</a>，WoowTech 正式站已升級，可直接使用。</p><p>這裡的「直送」指從你的倉庫送到指定地點。若要供應商直接寄客戶，則是另外的直運（Dropshipping）流程。</p></div>
+
+ <article class="walkthrough" id="site-create"><div class="walkthrough-heading"><span class="walkthrough-number">A</span><div><p class="eyebrow">Create A Site Address</p><h3>先建立案場收貨地址，以後可以重複選</h3></div></div>
+ <p>若銷售單尚未顯示「發票地址」與「收貨地址」，管理員先到 <strong>會計 → 配置／設定 → 設定 → 客戶發票</strong>，啟用 <strong>客戶地址（Customer Addresses）</strong> 並儲存。已能看到兩個欄位的人可直接操作。選單翻譯可能略有差異。</p>
+ <ol class="instruction-list"><li>開啟 <strong>聯絡人 → 青禾設計有限公司（教學）</strong>。也可以從「銷售 → 訂單 → 客戶」找到這家公司。</li><li>在 <strong>聯絡人及地址</strong> 頁籤按 <strong>加入</strong>。在這裡建立，地址就掛在這個客戶下面。</li><li>類型選 <strong>收貨地址（Delivery Address）</strong>，再填下表資料。聯絡人姓名可用「案場名稱｜收件人」辨認；順豐會使用這個名稱作收件聯絡人，請讓收件人能被辨識。</li><li>按 <strong>儲存並關閉</strong>。回到公司表單若仍有未儲存狀態，再按儲存圖示。</li><li>下一個案場另外新增一筆，例如「桃園工地｜林先生」。不要把既有內湖案場覆寫成桃園地址。</li></ol>
+ <div class="table-wrap"><table><caption>建立案場時逐欄確認；範例均為虛構資料</caption><thead><tr><th scope="col">欄位</th><th scope="col">教學例子</th><th scope="col">怎麼使用</th></tr></thead><tbody>
+ <tr><th scope="row">類型</th><td>收貨地址</td><td>供出貨選址使用，與財務的發票地址分開。</td></tr>
+ <tr><th scope="row">聯絡人姓名</th><td>內湖安居案場｜陳先生（教學）</td><td>正式使用填可辨認地點與收件人的名稱，不要只填「工地」。</td></tr>
+ <tr><th scope="row">街道、街道 2</th><td>案場示範路 999 號（虛構）</td><td>填案場真實門牌；棟別、樓層等放適當欄位，不能只填專案名稱。</td></tr>
+ <tr><th scope="row">城市／區、縣市、國家</th><td>內湖區、台北市、台灣</td><td>每個新地點各自核對，不要直接接受母公司自動帶入的地址。</td></tr>
+ <tr><th scope="row">郵遞區號</th><td>114（教學值）</td><td>正式寄件依實際地址填正確格式。</td></tr>
+ <tr><th scope="row">電話／行動電話</th><td>圖中為示範電話</td><td>填案場收件人可接聽的電話。模組先取電話，沒有才取行動電話；兩欄都填時，電話欄不要留舊號碼。</td></tr>
+ <tr><th scope="row">Email</th><td>site-chen@example.invalid</td><td>圖中信箱不可使用；正式填實際聯絡信箱，跨境按目的地要求補齊。</td></tr>
+ </tbody></table></div>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/16-site-address-create.jpg" data-lightbox aria-label="放大實拍：案場資料：在客戶下加入「收貨地址」"><img src="screenshots/16-site-address-create.jpg" alt="Odoo 18 實拍：案場資料：在客戶下加入「收貨地址」" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>案場資料：在客戶下加入「收貨地址」</strong><span>實際已填入並儲存一筆虛構的內湖安居案場。請逐欄換成真實收件資料，尤其不要沿用總公司地址與電話。</span></figcaption></figure>
+ <p class="caption">想先看母公司與各子地址的關係，可看 <a href="#address-master">聯絡人及地址實拍</a>。新增收貨地址可能影響新訂單帶入的預設值，所以每次開單都要核對本次要送哪裡。</p>
+ </article>
+
+ <article class="walkthrough" id="site-on-order"><div class="walkthrough-heading"><span class="walkthrough-number">B</span><div><p class="eyebrow">Choose Before Confirmation</p><h3>下單時就知道要送案場：在銷售單先選</h3></div></div>
+ <ol class="instruction-list"><li>新增報價單，<strong>客戶</strong>選青禾設計有限公司，<strong>發票地址</strong>選財務部。</li><li>在 <strong>收貨地址</strong> 搜尋「安居」或公司名，選「青禾設計有限公司（教學）, 內湖安居案場｜陳先生（教學）」。清單可能也有公司與發票地址，要選完整地點名稱。</li><li>商品、數量與承運商確認後，儲存並按 <strong>確認</strong>。</li><li>按右上 <strong>送貨／交貨</strong> 開啟交貨作業；核對本張送貨單收件人確實是內湖安居案場，再進行 Order SF。</li></ol>
+ <p>這適合整張訂單的預定收貨地。若訂單已確認才改地址，Odoo 可能提醒你更新交貨作業；<strong>儲存銷售單不代表舊送貨單一定同步</strong>，依 <a href="#address-change">已確認訂單改址實拍</a> 再核對。</p>
+ <a class="btn secondary" href="#address-sale">查看客戶、發票與收貨三欄實拍</a>
+ </article>
+
+ <article class="walkthrough" id="site-on-picking"><div class="walkthrough-heading"><span class="walkthrough-number">C</span><div><p class="eyebrow">Choose On This Delivery</p><h3>只有這一票改送案場：直接選這張送貨單的地址</h3></div></div>
+ <p>適用條件：這張送貨單尚未完成或取消，而且還沒有順豐運單；其他狀態看 <a href="#site-booked">已建單的改址順序</a>。</p>
+ <ol class="instruction-list"><li>從銷售單右上的 <strong>送貨／交貨</strong>，或 <strong>庫存 → 作業 → 交貨／送貨單</strong> 清單，開啟這次真正要出的那一張。若清單名稱不同，用單號搜尋。</li><li>先看送貨單號、<strong>來源單據</strong>、商品及數量，避免改錯同一客戶的另一張單。</li><li>點左側 <strong>收貨地址／交貨地址</strong> 欄位，搜尋「安居」，選對應案場聯絡人。找不到可用「搜尋更多」。</li><li>按儲存圖示，或依畫面完成儲存。再確認欄位顯示完整的「公司＋案場＋收件人」。</li><li>若欄位只顯示名稱，用右側開啟聯絡人的圖示查看完整地址與電話，核對後返回送貨單。這個檢查動作不需要修改聯絡人。</li><li>在 <strong>額外資訊</strong> 核對 SF Express 承運商、重量、追蹤號碼，再核對本次商品數量。確認沒有既存運單才按 <strong>Order SF</strong>。</li><li>正式環境成功取得運單後，核對面單上的實際收件人、地址與電話，再貼單交運；庫存的 <strong>核實／驗證</strong> 依倉庫作業另行完成。</li></ol>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/17-picking-site-select.jpg" data-lightbox aria-label="放大實拍：在本張送貨單搜尋案場"><img src="screenshots/17-picking-site-select.jpg" alt="Odoo 18 實拍：在本張送貨單搜尋案場" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>在本張送貨單搜尋案場</strong><span>這張 WH/OUT/00002 原本送台中倉庫；本次只把它改送內湖安居案場。</span></figcaption></figure>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/18-picking-site-saved.jpg" data-lightbox aria-label="放大實拍：儲存後，本張送貨單已改送案場"><img src="screenshots/18-picking-site-saved.jpg" alt="Odoo 18 實拍：儲存後，本張送貨單已改送案場" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>儲存後，本張送貨單已改送案場</strong><span>來源單據仍是 S00004；已核對來源銷售單及另一張送貨單沒有跟著改。尚未建立順豐運單。</span></figcaption></figure>
+ <div class="site-result card"><h3>本次實測改了什麼？</h3><p>教學送貨單 <strong>WH/OUT/00002</strong> 原本送台中倉庫，後來在介面改選內湖安居案場並儲存。檢查結果：</p><ul><li>這張送貨單的收件人已切換到內湖安居案場。</li><li>來源銷售單 <strong>S00004</strong> 的客戶、發票地址及原收貨地址都維持原值。</li><li>另一張送貨單的收件人也維持原值。</li><li>沒有取得順豐運單號，沒有發送物流請求。</li></ul><p><strong>所以這個操作適合本張單的例外收件地。</strong>若整張訂單後續都要改送新案場，另更新銷售單並逐張檢查相關未完成送貨單。</p></div>
+ <div class="callout"><h3>對外文件的收貨地址，也要核對</h3><p>只改送貨單時，銷售單仍保留原收貨地址；Odoo 從銷售單建立發票時，也會帶入銷售單的收貨地址。若客戶要求報價、發票及本次交貨文件都顯示新案場，請業務與財務確認來源訂單及相關文件，不要把送貨單選址當作所有文件都已改好。已過帳發票另依財務更正流程處理。</p></div><p class="caption">前面的多地址實拍仍保留原教學畫面；本章是同一教學單後續改送案場的步驟，各圖依當時狀態拍攝。</p>
+ </article>
+
+ <article class="walkthrough" id="site-new-place"><div class="walkthrough-heading"><span class="walkthrough-number">D</span><div><p class="eyebrow">An Ad Hoc Destination</p><h3>客戶今天臨時指定新地點，清單裡還沒有</h3></div></div>
+ <p>有建立聯絡人權限時，可以直接從送貨地址的下拉選單開新資料。若是客戶自己的案場，也可以回到 <a href="#site-create">A：客戶下面加入收貨地址</a>，建立好後再選，所屬關係更容易確認。</p>
+ <ol class="instruction-list"><li>點本張送貨單的地址欄位，輸入可辨識的新名稱，例如「臨時指定地點｜林先生」。</li><li>選 <strong>建立並編輯⋯（Create and Edit）</strong>，開完整表單。只有「建立名稱」的快捷選項，還不能讓你一次填齊地址與電話。</li><li>填姓名、國家、縣市／省、城市／區、街道、郵遞區號與電話；按目的地補 Email 與其他收件資料。</li><li><strong>確認所屬公司與地址類型。</strong>從送貨單開的表單不一定自動帶入銷售客戶。屬於客戶的案場，指定正確母公司並確認收貨地址類型；如果操作不熟，改用 A 的方式建立。</li><li>若是客戶指定的另一家公司或個人，依實際收件主體選用／建立獨立聯絡人，核對公司或個人身分。銷售交易客戶仍由來源訂單決定。</li><li>按 <strong>儲存並關閉</strong>，回送貨單再儲存，重新核對地址後依 C 完成出貨。</li></ol>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/19-direct-create-dialog.jpg" data-lightbox aria-label="放大實拍：從送貨單開啟「建立並編輯」的原生視窗"><img src="screenshots/19-direct-create-dialog.jpg" alt="Odoo 18 實拍：從送貨單開啟「建立並編輯」的原生視窗" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>從送貨單開啟「建立並編輯」的原生視窗</strong><span>這張圖尚未填完整、未儲存。預設是個人，所屬公司與地址為空；要依實際收件身分填妥，不能只存名稱就出貨。</span></figcaption></figure>
+ <div class="grid2 compact"><div class="card"><h3>看不到「建立並編輯」？</h3><p>可能是聯絡人建立權限或畫面限制。請業務／聯絡人維護人員先建立收貨資料，再由倉管搜尋選用；不需要為了選地址給每位倉管管理員權限。</p></div><div class="card"><h3>臨時地址仍會留下一筆資料</h3><p>這是原生聯絡人紀錄，之後可再選用。不要為了一次性送貨，覆寫共用總公司或既有案場的主檔地址；其他引用同一聯絡人的單據也可能受影響。</p></div></div>
+ </article>
+
+ <article class="walkthrough" id="site-booked"><div class="walkthrough-heading"><span class="walkthrough-number">E</span><div><p class="eyebrow">After Booking</p><h3>已經有順豐運單，再改址的順序</h3></div></div>
+ <div class="table-wrap"><table><caption>按送貨單與順豐運單狀態決定下一步</caption><thead><tr><th scope="col">目前狀態</th><th scope="col">應該怎麼做</th></tr></thead><tbody>
+ <tr><th scope="row">未完成送貨，還沒有運單</th><td>可以在本張送貨單切換收件聯絡人，儲存核對後再建單。</td></tr>
+ <tr><th scope="row">已有順豐運單</th><td>先使用追蹤區的物流取消流程，確認順豐取消成功，再更新地址、重新 Order SF、列印並換貼新面單。不是按最上方取消庫存作業。</td></tr>
+ <tr><th scope="row">取消結果不明、建單逾時</th><td>保留原送貨單及 SF 訂單號，先查單確認，避免換單號重建。交管理員處理無法確認的狀態。</td></tr>
+ <tr><th scope="row">貨物已攬收</th><td>向順豐確認改址、攔截或退回，Odoo 改聯絡人不會讓已在途貨物自動改送。</td></tr>
+ <tr><th scope="row">Odoo 送貨單已完成或取消</th><td>標準表單限制修改收貨地址。由負責人依實際庫存及物流狀況處理更正，不能當成一般未出貨單直接改。</td></tr>
+ </tbody></table></div>
+ <a class="btn secondary" href="#cancel">查看取消、重下單及重印說明</a>
+ </article>
+
+ <article class="walkthrough" id="site-company"><div class="walkthrough-heading"><span class="walkthrough-number">F</span><div><p class="eyebrow">Recipient Identity & Handoff</p><h3>案場、另一家公司、個人收件，分別怎麼掛資料？</h3></div></div>
+ <div class="table-wrap"><table><caption>維護所屬關係時，以實際收件主體為準</caption><thead><tr><th scope="col">情境</th><th scope="col">建議建法</th><th scope="col">送順豐前確認</th></tr></thead><tbody>
+ <tr><th scope="row">同一客戶自己的案場、分店</th><td>客戶下面的收貨子地址，案場各一筆。</td><td>客戶公司名稱、案場聯絡人與地址符合這次收件安排。</td></tr>
+ <tr><th scope="row">甲公司買，指定乙公司收</th><td>銷售客戶仍是甲；收貨地址選乙公司或乙公司的收件子聯絡人。</td><td>收件公司確實是乙，不要為了歸類方便把乙掛成甲的子地址。</td></tr>
+ <tr><th scope="row">甲公司買，指定終端個人收</th><td>依實際身分建立／選用該個人收件聯絡人。</td><td>姓名、電話、個人／公司件身分及目的地清關資料。</td></tr>
+ </tbody></table></div>
+ <p>目前順豐模組讀取本張送貨單選定的收件人；公司名稱與公司／個人件類型，會參考該聯絡人的所屬商業主體。<strong>地址選得對，仍要核對公司／個人身分，跨境尤其如此。</strong>國別、Email、證件與路線條件另見 <a href="#routes">目的地條件</a> 及 <a href="#data">收件資料</a>。</p>
+ <div class="callout"><h3>同批要送兩地，必須有各自的送貨作業</h3><p>一張送貨單只有一個收貨地址。3 件送內湖、2 件送桃園時，需要分成兩張送貨作業並正確分配數量，各自選地址、建運單；不能在同一張單寫兩個地址，也不能兩張都填 5 件。拆分交貨的數量與庫存流程需另外規劃，新增地址不會自動完成拆單。</p></div>
+ <div class="card"><div class="row-between"><div><p class="eyebrow">Ready To Use</p><h3>業務交給倉管的案場出貨資料</h3></div><button class="btn secondary" type="button" data-copy="site-handoff">複製交接範本</button></div><p class="muted">填好後貼到送貨單聊天區的「記錄備註」或內部工作交接；Odoo 的實際收貨地址欄位仍要另外選正確。這個按鈕只複製文字。</p><pre id="site-handoff">來源銷售單：
+本次送貨單：
+交易客戶／發票對象：
+本次收件公司或個人：
+收貨地址紀錄名稱／案場：
+收件人：
+電話（請核對電話欄優先值）：
+國家／縣市或省／城市或區：
+街道／門牌／樓層／郵遞區號：
+商品與本次數量：
+是否只改本張送貨單，或整張訂單都改：
+原有順豐運單號及處理狀態：
+現場收貨時段／入口等補充說明：
+業務確認人／日期：</pre></div>
+ <p class="caption">說明依據：<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/different_addresses.html" target="_blank" rel="noopener">Odoo 18 多地址官方文件</a>、<a href="https://github.com/odoo/odoo/blob/18.0/addons/stock/views/stock_picking_views.xml" target="_blank" rel="noopener">原生送貨單表單</a>、本機順豐模組的收件組單程式，以及本次隔離介面實測。固定案場新增與選址已實際儲存；「臨時建立」截圖停在未填完、未儲存的視窗，之後已取消。</p>
+ </article>
+</section>
+
+<section class="section" id="practice">
+ <div class="section-heading"><span class="icon-tile" data-icon="account-group"></span><div><p class="eyebrow">Real Screens · Real Workflow</p><h2>同一個客戶，不同送貨地點怎麼做？</h2></div></div>
+ <p class="section-intro">以「青禾設計有限公司（教學）」示範：發票固定給財務部，今天送台北門市，下次送台中倉庫。你只要維護一個公司客戶，在每張銷售單選擇當次的收貨地址。</p>
+ <div class="capture-note"><span class="text-status">31 張實際操作截圖</span><p><strong>拍攝來源：2026-11-30，隔離的 Odoo 18；前 19 張使用模組 18.0.1.1.0，其餘 12 張使用 18.0.1.2.0。</strong>圖片是實際操作介面的截圖；公司、姓名、地址、電話與訂單均為虛構教學資料。藍框及底部標籤是教學標記。教學環境未設定順豐憑證，也未向順豐建立運單；正式站的選單、翻譯及權限可能略有差異。</p><p>點選每張圖片可以放大；鍵盤可用 Esc 關閉，左右方向鍵切換。</p></div>
+ <nav class="practice-jumps" aria-label="實拍教學步驟"><a href="#address-master">1 建立地址</a><a href="#address-sale">2 訂單選地址</a><a href="#address-picking">3 出貨前核對</a><a href="#address-change">4 確認後改地址</a><a href="#address-cases">5 實際情境</a><a href="#product-shot">商品申報實拍</a></nav>
+ <div class="address-map" aria-label="同一公司下的三個子地址"><div class="address-company"><span class="mini-title">同一個公司客戶</span><strong>青禾設計有限公司（教學）</strong><p>報價與訂單選這個客戶</p></div><div class="address-children"><div><span class="mini-title">發票地址 · invoice</span><strong>財務部</strong><p>帳務聯絡、發票寄送</p></div><div><span class="mini-title">收貨地址 · delivery</span><strong>台北門市｜王小姐</strong><p>今天這一張單送這裡</p></div><div><span class="mini-title">收貨地址 · delivery</span><strong>台中倉庫｜李先生</strong><p>下一張單可以改選這裡</p></div></div></div>
+
+ <article class="walkthrough" id="address-master"><div class="walkthrough-heading"><span class="walkthrough-number">01</span><div><p class="eyebrow">Contacts</p><h3>在公司客戶下面，建立各地點的收貨地址</h3></div></div>
+ <ol class="instruction-list"><li>開啟 <strong>聯絡人</strong>，找到公司客戶。在「聯絡人及地址」區塊管理這家公司的子聯絡人。</li><li>按 <strong>加入</strong>，地址類型選 <strong>收貨地址</strong>。名稱建議用「地點｜收件人」，例如「台中倉庫｜李先生」，下拉選單與運單都容易辨認。</li><li>填這個地點的姓名、電話、國家、縣市／省、城市／區、詳細街道及郵遞區號。跨境資料依目的地補 Email、證件及道路欄位。</li><li>按 <strong>儲存並關閉</strong>。若主表單仍顯示未儲存，再儲存公司客戶。另一個送貨地點重複上述動作。</li><li>需要獨立發票地址時，再加入一筆類型為 <strong>發票地址</strong> 的財務聯絡人。</li></ol>
+ <div class="callout"><h3>新增地點，要填自己的地址與電話</h3><p>新增子地址時，Odoo 可能先帶入公司的地址。只改名字仍可能送到總公司，必須逐欄改成實際收貨地。每個地點也要有自己的收件電話，不能只把電話放在母公司。</p></div>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/01-company-addresses.jpg" data-lightbox aria-label="放大實拍：公司與三個子地址放在一起"><img src="screenshots/01-company-addresses.jpg" alt="Odoo 18 實拍：公司與三個子地址放在一起" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>公司與三個子地址放在一起</strong><span>「聯絡人及地址」可以看到財務部、台北門市與台中倉庫；母公司維持同一筆。</span></figcaption></figure>
+ <div class="shot-pair"><figure class="real-shot"><a class="shot-link" href="screenshots/02-add-address.jpg" data-lightbox aria-label="放大實拍：按「加入」開啟子地址視窗"><img src="screenshots/02-add-address.jpg" alt="Odoo 18 實拍：按「加入」開啟子地址視窗" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>按「加入」開啟子地址視窗</strong><span>從公司客戶的聯絡人及地址區塊新增；接下來要指定地址類型。</span></figcaption></figure> <figure class="real-shot"><a class="shot-link" href="screenshots/03-delivery-type.jpg" data-lightbox aria-label="放大實拍：類型選「收貨地址」"><img src="screenshots/03-delivery-type.jpg" alt="Odoo 18 實拍：類型選「收貨地址」" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>類型選「收貨地址」</strong><span>這張圖是尚未填完的新增畫面。收件人、電話及地點填完整後才能儲存。</span></figcaption></figure></div>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/04-warehouse-address.jpg" data-lightbox aria-label="放大實拍：台中倉庫的完整收件資料"><img src="screenshots/04-warehouse-address.jpg" alt="Odoo 18 實拍：台中倉庫的完整收件資料" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>台中倉庫的完整收件資料</strong><span>實拍中是虛構地址與示範電話；實際使用要換成該倉庫能收貨的地址與聯絡方式。</span></figcaption></figure>
+ </article>
+
+ <article class="walkthrough" id="address-sale"><div class="walkthrough-heading"><span class="walkthrough-number">02</span><div><p class="eyebrow">Sales Order</p><h3>客戶維持同一家公司，只切換這張單的收貨地址</h3></div></div>
+ <ol class="instruction-list"><li>到 <strong>銷售 → 報價單 → 新增</strong>，客戶選「青禾設計有限公司（教學）」。</li><li>核對三個欄位：<strong>客戶</strong>是公司；<strong>發票地址</strong>是財務部；<strong>收貨地址</strong>才是這次送貨地。</li><li>點收貨地址欄位，搜尋公司名或地點名，選完整名稱，例如「青禾設計有限公司（教學）, 台中倉庫｜李先生」。</li><li>核對選到的地址，填商品、數量及運送方式，儲存。需要確定出貨時，再按 <strong>確認</strong>，產生交貨作業。</li></ol>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/05-sale-three-addresses.jpg" data-lightbox aria-label="放大實拍：同一張報價單上的三個地址欄位"><img src="screenshots/05-sale-three-addresses.jpg" alt="Odoo 18 實拍：同一張報價單上的三個地址欄位" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>同一張報價單上的三個地址欄位</strong><span>客戶是公司；發票地址是財務部；本次收貨地址是台北門市。</span></figcaption></figure>
+ <div class="shot-pair"><figure class="real-shot"><a class="shot-link" href="screenshots/06-select-delivery.jpg" data-lightbox aria-label="放大實拍：在收貨欄位搜尋並選地點"><img src="screenshots/06-select-delivery.jpg" alt="Odoo 18 實拍：在收貨欄位搜尋並選地點" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>在收貨欄位搜尋並選地點</strong><span>清單也可能有母公司及發票地址，請選完整的地點與收件人名稱。</span></figcaption></figure> <figure class="real-shot"><a class="shot-link" href="screenshots/07-sale-warehouse.jpg" data-lightbox aria-label="放大實拍：這張單改送台中，發票仍給財務部"><img src="screenshots/07-sale-warehouse.jpg" alt="Odoo 18 實拍：這張單改送台中，發票仍給財務部" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>這張單改送台中，發票仍給財務部</strong><span>已實際在介面選取並儲存；驗證客戶、發票地址未變，收貨地址切換為台中倉庫。</span></figcaption></figure></div>
+ <div class="grid2 compact"><div class="card"><h3>下拉選單不是只有收貨地址</h3><p>實拍中也列出母公司和財務部。請辨認「地點｜收件人」，不要直接選搜尋結果第一筆。找不到時用「搜尋更多」，或回聯絡人確認子地址是否掛在正確公司。</p></div><div class="card"><h3>看不到發票／收貨欄位？</h3><p>請管理員在設定搜尋 <strong>客戶地址（Customer Addresses）</strong>，啟用不同發票與送貨地址功能並儲存，再重新載入表單。一般在「會計 → 配置 → 設定 → 客戶發票」可找到此選項。若仍看不到，核對帳號權限與客製畫面。</p><p class="caption"><a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/different_addresses.html" target="_blank" rel="noopener">Odoo 18 官方：不同發票與送貨地址</a>。本機亦已核對此設定與使用者群組。</p></div></div>
+ </article>
+
+ <article class="walkthrough" id="address-picking"><div class="walkthrough-heading"><span class="walkthrough-number">03</span><div><p class="eyebrow">Delivery → SF Express</p><h3>從交貨打開出貨單，再核對順豐實際收到的收件人</h3></div></div>
+ <ol class="instruction-list"><li>訂單確認後，按右上方 <strong>送貨／交貨</strong>。若有多張作業，打開這次要交給順豐的那一張。</li><li>查看出貨單左上方的 <strong>交貨地址</strong>，確認地點、收件人及電話。順豐模組以這張出貨單的收件聯絡人組單。</li><li>在 <strong>額外資訊</strong> 頁籤核對承運商是正式使用的 SF Express、重量與追蹤欄位，再確認製程中的商品和數量。</li><li>所有資料正確、出貨單沒有既存運單時，按 <strong>Order SF</strong>。正式環境成功後，依 <a href="#daily">國內出貨步驟</a> 列印與核對面單，再依倉庫作業完成 <strong>核實／驗證（Validate）</strong>。</li></ol>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/08-confirmed-sale.jpg" data-lightbox aria-label="放大實拍：從已確認訂單按「送貨」"><img src="screenshots/08-confirmed-sale.jpg" alt="Odoo 18 實拍：從已確認訂單按「送貨」" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>從已確認訂單按「送貨」</strong><span>右上方送貨按鈕會開啟這張訂單的交貨作業。此示例訂單原本送台北門市。</span></figcaption></figure>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/09-picking-recipient.jpg" data-lightbox aria-label="放大實拍：出貨單上的交貨地址，才是這票的收件地"><img src="screenshots/09-picking-recipient.jpg" alt="Odoo 18 實拍：出貨單上的交貨地址，才是這票的收件地" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>出貨單上的交貨地址，才是這票的收件地</strong><span>先核對左側交貨地址，再使用 Order SF。上方的「核實」是完成庫存作業。</span></figcaption></figure>
+ <div class="shot-pair"><figure class="real-shot"><a class="shot-link" href="screenshots/10-picking-carrier.jpg" data-lightbox aria-label="放大實拍：額外資訊：承運商、追蹤與重量"><img src="screenshots/10-picking-carrier.jpg" alt="Odoo 18 實拍：額外資訊：承運商、追蹤與重量" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>額外資訊：承運商、追蹤與重量</strong><span>教學承運商名稱標示「教學沙箱」，追蹤號碼為空。正式操作請選已配置的正式承運商。</span></figcaption></figure> <figure class="real-shot"><a class="shot-link" href="screenshots/12-picking-warehouse.jpg" data-lightbox aria-label="放大實拍：另一張出貨單，實際收件人是台中倉庫"><img src="screenshots/12-picking-warehouse.jpg" alt="Odoo 18 實拍：另一張出貨單，實際收件人是台中倉庫" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>另一張出貨單，實際收件人是台中倉庫</strong><span>公司相同，但交貨地址是另一個子聯絡人。兩張交貨作業各自核對與建運單。</span></figcaption></figure></div>
+ <p class="caption">圖中台北件與台中件來自兩張獨立訂單。這是同一公司按不同地點出貨，不是新增兩個重複的公司客戶。</p>
+ <details class="card"><summary>實拍的 Order SF 為什麼出現「缺少設定」？</summary><div class="details-body"><p>教學承運商故意沒有 App Key、Secret、AES Key 與 Customer Code，按下後會在本地擋下。下圖是實際的缺項提示，用來說明按鈕位置與前置檢查；<strong>沒有取得運單，也不是正式站故障畫面</strong>。正式站若出現同類提示，交由庫存管理員檢查承運商設定。</p><figure class="real-shot"><a class="shot-link" href="screenshots/11-booking-not-connected.jpg" data-lightbox aria-label="放大實拍：未配置憑證時的本地檢查提示"><img src="screenshots/11-booking-not-connected.jpg" alt="Odoo 18 實拍：未配置憑證時的本地檢查提示" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>未配置憑證時的本地檢查提示</strong><span>這是教學環境點擊 Order SF 的真實結果，物流請求沒有送出，沒有產生運單。</span></figcaption></figure></div></details>
+ </article>
+
+ <article class="walkthrough" id="address-change"><div class="walkthrough-heading"><span class="walkthrough-number">04</span><div><p class="eyebrow">Change After Confirmation</p><h3>訂單確認後改地址，要再改出貨單</h3></div></div>
+ <p>實際測試：把已確認的 <strong>S00003</strong> 從台北門市改選台中倉庫，Odoo 出現警告，提醒更改 <strong>WH/OUT/00001</strong> 的合作夥伴。儲存訂單後，這張出貨單仍是原來的台北收件人，沒有自動跟著切換。</p>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/14-confirmed-address-warning.jpg" data-lightbox aria-label="放大實拍：Odoo 提醒：別忘記改交貨單"><img src="screenshots/14-confirmed-address-warning.jpg" alt="Odoo 18 實拍：Odoo 提醒：別忘記改交貨單" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>Odoo 提醒：別忘記改交貨單</strong><span>實際警告指出 WH/OUT/00001。按「關閉」只是關掉提醒，不會自動完成所有交貨地址更正。</span></figcaption></figure>
+ <ol class="instruction-list"><li><strong>尚未建立順豐運單：</strong>先儲存銷售單的新收貨地址，再開啟對應的交貨作業。</li><li>在未完成的出貨單，把 <strong>交貨地址</strong> 改成新的子地址，例如台中倉庫，儲存。若有數張未完成交貨作業，逐張核對應該送哪裡。</li><li>重新核對地址、收件人、電話、商品與承運商，才按 Order SF。</li><li><strong>已經建立順豐運單：</strong>先依 <a href="#cancel">取消與重新下單</a> 確認物流端取消成功，再更新資料、重訂及重印新面單。舊面單立即撤換。</li></ol>
+ <figure class="real-shot"><a class="shot-link" href="screenshots/15-correct-picking-address.jpg" data-lightbox aria-label="放大實拍：回到出貨單，另行改選台中倉庫並儲存"><img src="screenshots/15-correct-picking-address.jpg" alt="Odoo 18 實拍：回到出貨單，另行改選台中倉庫並儲存" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>回到出貨單，另行改選台中倉庫並儲存</strong><span>此圖在尚未建立運單、尚未完成出貨的教學單操作；已驗證出貨單的收件人切換成功。</span></figcaption></figure>
+ <div class="callout"><h3>改聯絡人主檔，和切換這張單的地點，是兩件事</h3><p>臨時送其他地方，新增另一個子地址並在本次訂單／出貨單選它。不要為了一票貨，把共用的台北門市地址直接覆寫成台中；其他使用同一聯絡人的作業也可能受影響。已完成出貨或已攬件的改址，需另走更正或順豐處理流程。</p></div>
+ </article>
+
+ <article class="walkthrough" id="address-cases"><div class="walkthrough-heading"><span class="walkthrough-number">05</span><div><p class="eyebrow">Everyday Cases</p><h3>把真實業務情境，對到正確作法</h3></div></div>
+ <div class="table-wrap"><table><caption>同一客戶多地點：建議操作與檢查</caption><thead><tr><th scope="col">實際需求</th><th scope="col">怎麼操作</th><th scope="col">送出前核對</th></tr></thead><tbody>
+ <tr><th scope="row">這次送台北，下次送台中</th><td>同一公司下建兩個收貨子地址；每張新訂單選對應地點。</td><td>新訂單的預設值不一定是本次要用的地點，每次都看收貨地址。</td></tr>
+ <tr><th scope="row">發票給總公司，貨送分店</th><td>客戶選公司，發票地址選財務部，收貨地址選分店。</td><td>發票與收貨欄位分開；面單核對分店實際收件人。</td></tr>
+ <tr><th scope="row">同一批需求，3 件送台北、2 件送台中</th><td>建兩張銷售單，客戶相同，各選一個地點並填各自數量。客戶參考可用相同專案編號追溯。</td><td>兩張訂單合計 5 件；各自出貨、各自建順豐運單，不能在兩張單各填 5 件。</td></tr>
+ <tr><th scope="row">客戶要求一張訂單，分送兩地</th><td>一張銷售單通常只有一個收貨地址。先由倉管規劃拆分交貨及數量，再逐張指定收件人；這屬額外作業，這次沒有驗收自動分送功能。</td><td>新增子地址不會自動把一張單分送所有地點。發票合併或分開，另與財務確認。</td></tr>
+ <tr><th scope="row">同一公司有香港分店與日本倉</th><td>各建一個收貨子地址，國家與當地欄位各填自己的資料，每張單選當次目的地。</td><td>地址能選不代表帳號已開通路線；先查 <a href="#routes">目的地條件</a>，再完成跨境驗收。</td></tr>
+ <tr><th scope="row">臨時直送客戶的終端買家</th><td>依實際收件主體建立／選用終端買家聯絡人，再套到本次訂單或送貨單；客戶自己的案場才掛在該客戶下面。</td><td>交易客戶與帳務對象仍依約定。順豐公司名稱與件別會參考收件聯絡人的所屬關係，詳見案場直送說明。</td></tr>
+ <tr><th scope="row">訂單已確認，客戶臨時改址</th><td>更新銷售單後，另外開出貨單更正交貨地址；若已建運單，先取消確認再重訂。</td><td>核對本次交貨單與新面單，不能只看銷售單已改成功。</td></tr>
+ </tbody></table></div>
+ <div class="case-summary"><strong>每次建單前，只問三件事</strong><p>這張單賣給誰？發票給誰？這一票實際送給誰、送到哪裡？最後以出貨單與新列印面單再核對一次。</p></div>
+ </article>
+</section>
+
+<section class="section" id="daily">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Daily Operations</p><h2>國內出貨，照這個順序做</h2></div></div>
+ <p class="section-intro">適用台灣寄台灣、正式站 SF Express 運送方式。先整理收件資料，再在已確認的出貨單按 <strong>Order SF</strong>。以下步驟是操作指引，不會從這個網頁建立運單。</p>
+ <div class="steps-shell">
+  <div class="step-nav" role="tablist" aria-label="國內出貨步驟" aria-orientation="vertical">
+   <button id="tab-0" role="tab" aria-selected="true" aria-controls="step-panel" data-step="0"><span>01</span>準備資料</button>
+   <button id="tab-1" role="tab" aria-selected="false" aria-controls="step-panel" data-step="1" tabindex="-1"><span>02</span>開啟出貨單</button>
+   <button id="tab-2" role="tab" aria-selected="false" aria-controls="step-panel" data-step="2" tabindex="-1"><span>03</span>向順豐下單</button>
+   <button id="tab-3" role="tab" aria-selected="false" aria-controls="step-panel" data-step="3" tabindex="-1"><span>04</span>列印並核對</button>
+   <button id="tab-4" role="tab" aria-selected="false" aria-controls="step-panel" data-step="4" tabindex="-1"><span>05</span>完成庫存出貨</button>
+   <button id="tab-5" role="tab" aria-selected="false" aria-controls="step-panel" data-step="5" tabindex="-1"><span>06</span>等待取件與追蹤</button>
+  </div>
+  <div id="step-panel" class="step-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0"></div>
+ </div>
+ <div class="grid2 compact">
+  <article class="card"><h3>取件時間怎麼算？</h3><p>後續對話記錄的內湖取件設定為：<strong>14:00 前建單，預約當天 15:00；之後則預約下一個工作日 15:00</strong>，週一至週五。</p><p class="muted">這是當時的系統預約規則，不是順豐保證到場時間；假日、截單及實際收件情況仍要向窗口確認。</p></article>
+  <article class="card"><h3>Odoo 運費 0 元代表什麼？</h3><p>目前 IUOP 流程沒有提供即時運費報價。Odoo 顯示 0 元，仍會依順豐合約、實際計費重量和附加費結算。</p><p class="muted">要向客戶收運費，需另外設定 Odoo 運送價格；網站順豐選項尚未開放。</p></article>
+ </div>
+ <div class="card checklist-card">
+  <div class="row-between"><div><p class="eyebrow">Before You Book</p><h3>出貨前檢查表</h3></div><span id="check-count" class="counter">0 / 6 已核對</span></div>
+  <p class="muted">這份勾選記錄只存在你目前的瀏覽器，不會讀取或修改 Odoo。</p>
+  <div class="checklist">
+   <label><input type="checkbox" data-check="address">收件國家、縣市、城市／區、詳細地址與郵遞區號正確</label>
+   <label><input type="checkbox" data-check="phone">收件人姓名與電話可聯絡</label>
+   <label><input type="checkbox" data-check="goods">商品、實際重量、數量與包裝資料已核對</label>
+   <label><input type="checkbox" data-check="carrier">運送方式是這張訂單應使用的 SF Express</label>
+   <label><input type="checkbox" data-check="status">出貨單已確認，且沒有既存運單號</label>
+   <label><input type="checkbox" data-check="pickup">本次取件方式、預約時間與寄件地址正確</label>
+  </div>
+  <button class="btn secondary" id="reset-checks" type="button">清除本機勾選</button>
+ </div>
+</section>
+
+<section class="section" id="cancel">
+ <div class="section-heading"><span class="icon-tile" data-icon="connection"></span><div><p class="eyebrow">Cancel & Retry</p><h2>改地址、取消與重下單</h2></div></div>
+ <div class="grid2">
+  <article class="card"><div class="text-status">還沒有運單</div><h3>先修改，再建單</h3><p>若缺資料或填錯地址，先修改聯絡人、商品或出貨單，再按 Order SF。缺項提示會指出要補哪些內容。</p><p>下單前的本地資料驗證失敗，不代表順豐已經收到單。</p></article>
+  <article class="card"><div class="text-status">已取得運單</div><h3>先取消，再重新下單</h3><ol><li>在出貨單追蹤號碼旁，按<strong>「取消」</strong>並確認。</li><li>等順豐明確回覆取消成功；系統才清除運單號。</li><li>修改資料，重新按 Order SF。</li><li>新的客戶訂單號會加 <code>-R1</code>、<code>-R2</code>，再列印新面單。</li></ol><p class="muted">不要用出貨單最上方的「取消庫存作業」替代取消順豐運單，也不要手動刪掉追蹤號碼。</p></article>
+ </div>
+ <div class="callout"><h3>按下去斷線、超時，先保留原訂單</h3><p>後續正式站測試記錄已驗證：原建單請求失去回覆後，再以同一筆出貨單重試，會查回原本運單，避免再建一張。請先檢查出貨單的訊息與 SF Order No.；不要另開新的出貨單規避錯誤。</p><p>若畫面仍顯示「已有訂單但找不到運單」或「無法確認取消」，保留資料交由管理員到 IUOP 查詢。已攬收貨物能否取消、改址或攔截，需順豐處理。</p></div>
+ <p class="caption">示例：<code>WH/OUT/00123</code> 建立運單；取消成功後重訂，客戶訂單號成為 <code>WH/OUT/00123-R1</code>。這是 SF 客戶訂單號，與順豐運單號不同。</p>
+</section>
+
+<section class="section" id="routes">
+ <div class="section-heading"><span class="icon-tile" data-icon="link-variant"></span><div><p class="eyebrow">Destination Guide</p><h2>你這一票，要寄到哪裡？</h2></div></div>
+ <p class="section-intro">從台灣出貨，依目的地查看目前設定、驗證範圍與補件重點。產品碼來自後續對話的帳號設定，不代表所有順豐帳號都適用。</p>
+ <div class="route-tool card">
+  <div class="route-picker"><label for="destination">收件目的地</label><div class="select-wrap"><select id="destination"><option value="TW">台灣（國內）</option><option value="CN">中國大陸</option><option value="HK">香港</option><option value="MO">澳門</option><option value="JP">日本</option><option value="KR">韓國</option><option value="SG">新加坡</option><option value="MY">馬來西亞</option><option value="TH">泰國</option><option value="VN">越南</option><option value="ID">印尼</option><option value="PH">菲律賓</option><option value="OTHER">其他目的地</option></select></div></div>
+  <div id="route-detail" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <div class="table-wrap"><table><caption>台灣出貨路線總覽，依 2026-11-27 的後續紀錄</caption><thead><tr><th scope="col">目的地</th><th scope="col">當時設定產品碼</th><th scope="col">已有證據</th><th scope="col">下一步</th></tr></thead><tbody>
+  <tr><th scope="row">台灣本島</th><td><code>INT0005</code></td><td>正式建單、PDF、查單、取消與重試紀錄</td><td>可依國內流程操作；首次使用仍先核對帳號與地址</td></tr>
+  <tr><th scope="row">台灣離島</th><td><code>INT0005</code></td><td>澎湖測試曾接受建單，隨後已取消</td><td>服務範圍與加價有疑義，取得順豐確認後再交運</td></tr>
+  <tr><th scope="row">香港</th><td><code>INT0139</code></td><td>實測拒單 <code>123296</code></td><td>開通該路線產品，或由順豐指定替代碼</td></tr>
+  <tr><th scope="row">澳門、菲律賓</th><td><code>INT0139</code></td><td>同組產品設定；沒有逐地成功建單證據</td><td>分別確認產品權限並驗收</td></tr>
+  <tr><th scope="row">日本</th><td><code>INT0008</code></td><td>寄方付稅測試拒單 <code>123014</code></td><td>完成 DDP／稅金月結，再驗收路線與申報</td></tr>
+  <tr><th scope="row">中國大陸、韓國、其他所列東南亞</th><td><code>INT0008</code>（當時設定）</td><td>有規則與配置；沒有全部路線實寄成功證據</td><td>帳號開通、清關欄位、貨品限制逐一確認</td></tr>
+ </tbody></table></div>
+ <div class="notice"><span class="icon-tile small" data-icon="information-outline"></span><p><strong>跨境程式能組單，不等於路線已可寄。</strong>日本的 DDP 拒單只證明當時「寄方付稅」被擋。改成收方付稅能否使用，仍要確認合約、產品與路線，並告知客戶費用；不要把改設定視為已開通。</p></div>
+</section>
+
+<section class="section" id="data">
+ <div class="section-heading"><span class="icon-tile" data-icon="account-group"></span><div><p class="eyebrow">Data Preparation</p><h2>先把商品與收件資料填完整</h2></div></div>
+ <p class="section-intro">商品在「庫存／銷售 → 產品」維護；收件資料在聯絡人及對應送貨地址維護。要填的是這次實際送出的商品、價值和收件人。</p>
+ <div class="table-wrap"><table><caption>跨境商品準備表</caption><thead><tr><th scope="col">畫面欄位</th><th scope="col">怎麼填</th><th scope="col">使用提醒</th></tr></thead><tbody>
+  <tr><th scope="row">重量 Weight</th><td>每一件商品的實際重量，確認系統顯示單位</td><td>當時國內設定的缺重備援是 5 kg／件；跨境應填實重，不能拿備援值當完成申報</td></tr>
+  <tr><th scope="row">English Name for Customs</th><td>具體英文品名，例如 Smart Plug</td><td>使用後續模組欄位 <code>sf_iuop_ename</code>；避免含糊品名與底線</td></tr>
+  <tr><th scope="row">Origin of Goods</th><td>實際製造原產地</td><td>出貨地是台灣，不代表商品原產地一定是台灣</td></tr>
+  <tr><th scope="row">HS Code</th><td>與商品分類相符的海關編碼</td><td>API 欄位可選不代表目的地清關一定可省略；出口品優先補齊</td></tr>
+  <tr><th scope="row">申報價格</th><td>依銷售單未稅、折扣後價值與訂單幣別</td><td>零元贈品仍需合理申報值；先核對系統採用的商品參考價與順豐規則</td></tr>
+  <tr><th scope="row">Package Length / Width / Height (cm)</th><td>長、寬、高以公分填寫</td><td>後續獨立模組使用 <code>sf_iuop_length/width/height</code>；缺尺寸的備援不等於實際裝箱尺寸</td></tr>
+ </tbody></table></div>
+ <div id="product-shot" class="product-shot"><h3>實拍：產品 → 庫存頁籤</h3><p>選實際出貨商品，在庫存頁籤維護重量、原產地、HS Code、英文申報品名與尺寸。圖中的 Smart Plug、0.25 kg、853669 是教學值；正式填寫請依真實貨品與分類確認。</p><figure class="real-shot"><a class="shot-link" href="screenshots/13-product-customs.jpg" data-lightbox aria-label="放大實拍：商品的申報與尺寸欄位"><img src="screenshots/13-product-customs.jpg" alt="Odoo 18 實拍：商品的申報與尺寸欄位" width="1500" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>商品的申報與尺寸欄位</strong><span>這張圖從實際安裝 delivery_sf_iuop 的產品表單拍攝；不要直接複製示範重量、海關編碼或尺寸。</span></figcaption></figure></div>
+ <details class="card"><summary>我要一次整理很多商品，建議準備哪些欄位？</summary><div class="details-body"><p>先選出真的要出口的商品，以內部參考／SKU 唯一對應：SKU、品名、每件重量 kg、英文申報品名、原產地國碼、HS Code、長 cm、寬 cm、高 cm、品牌、型號、是否含電池及電池規格。</p><p>後續對話曾記錄約 1,500 個可販售商品的資料待補；這是當時盤點，這次沒有重新掃描正式資料庫。匯入前應再查缺項及 SKU 對應。</p><button class="btn secondary" type="button" data-copy="product-columns">複製欄位範本</button><pre id="product-columns">SKU,品名,每件重量_kg,英文申報品名,原產地國碼,HS_Code,包裝長_cm,包裝寬_cm,包裝高_cm,品牌,型號,是否含電池,電池規格</pre></div></details>
+ <div class="grid2">
+  <article class="card"><h3>所有收件地址都要核對</h3><ul><li>收件人姓名、電話、國家、州／省、城市／區、詳細地址。</li><li>郵遞區號依目的地規格填寫；港澳不要自行套用其他地區的代碼。</li><li>聯絡人的公司名稱與街道分開填，避免把公司名混入日本地址。</li><li>當時檢查規則會阻擋部分特殊字元與 PO Box；依提示更正，不要造資料通過檢查。</li></ul></article>
+  <article class="card"><h3>特定國家另外準備</h3><ul><li>日本、越南、印尼：依後續規格整理，需留意收件人 Email。</li><li>韓國：Customs ID Type／Number、Road Name (Korea)、Building Number (Korea)；個人／公司證件類型不同。</li><li>印尼：依收件人身分確認可用證件／稅號。</li><li>中國大陸：個人件實名或文件上傳需求，等順豐確認。</li></ul><p class="caption">以上是既有模組與規格整理的準備項，最新必填要求以順豐對你帳號和路線的確認為準。</p></article>
+ </div>
+ <div class="declaration-demo card">
+  <div><p class="eyebrow">Declaration Example</p><h3>申報單價與總價，別乘兩次</h3><p>示例以同一幣別、折扣後未稅單價計算。這是教學試算，不會送出報關資料，也不會替你決定應申報價值。</p></div>
+  <div class="calc-fields"><label>每件單價<input id="unit-price" type="number" min="0" step="0.01" value="100"></label><label>數量<input id="quantity" type="number" min="0.001" step="0.001" value="3"></label><div class="calc-total"><span>商品申報小計</span><output id="declared-total">300.00</output></div></div>
+  <p class="caption">舊版曾把 100 × 3 得到的 300 當成單價，再乘 3 變成 900；後續修正取單件價格，這個例子應為 300。</p>
+ </div>
+</section>
+
+<section class="section" id="settings">
+ <div class="section-heading"><span class="icon-tile" data-icon="cog-outline"></span><div><p class="eyebrow">Administrator Setup</p><h2>管理員需要知道的設定</h2></div></div>
+ <p class="section-intro">正式站以獨立模組 <strong>delivery_sf_iuop</strong> 為準。管理員從「庫存 → 設定／配置 → 運送方式」開啟承運商，檢查 <strong>SF Express (IUOP)</strong> 頁籤。畫面翻譯可能因語言不同而略有差異。</p>
+ <div class="grid2">
+  <article class="card"><h3>日常倉管</h3><p>補齊資料、確認出貨、Order SF、列印、查看追蹤、申請取消與重新下單。</p><p class="muted">不需要把 App Secret 或 AES Key 交給倉管。後續權限測試記錄顯示非管理員可操作出貨，且看不到金鑰。</p></article>
+  <article class="card"><h3>庫存管理員</h3><p>維護憑證與月結資料、路線／產品碼、寄件地址、付款與稅費方式、缺重備援、取件規則及客戶運費。</p><p class="muted">憑證只在正式系統的受保護設定中維護；本頁沒有保存任何實際金鑰或完整帳號。</p></article>
+ </div>
+ <div class="table-wrap"><table><caption>設定用途與目前採用方式</caption><thead><tr><th scope="col">設定項</th><th scope="col">用途與使用方式</th><th scope="col">核對重點</th></tr></thead><tbody>
+  <tr><th scope="row">App Key / App Secret / AES Key</th><td>IUOP 應用授權與加密</td><td>使用目前有效的新應用；舊對話金鑰不應直接再用。新應用 ID 或名稱可另由管理員核對。</td></tr>
+  <tr><th scope="row">Customer Code</th><td>建單、查單、取消時辨識順豐客戶</td><td>與申請授權的帳號及公司合約一致</td></tr>
+  <tr><th scope="row">運費月結帳號</th><td>向順豐支付運費</td><td>寄付月結與收方付費的資料不能混送；設定不等於網站客戶運費</td></tr>
+  <tr><th scope="row">路線與產品碼</th><td>國內 INT0005、港澳菲 INT0139、其他所列路線 INT0008 是當時配置</td><td>逐地開通與驗收，不可只改國家就推定支援</td></tr>
+  <tr><th scope="row">稅費由誰付</th><td>跨境目前希望寄方付稅；日本測試因此被 DDP 協議阻擋</td><td>稅金月結是否與運費同帳號尚需確認；不同帳號可能要新增設定</td></tr>
+  <tr><th scope="row">寄件地址與上門收件</th><td>當時使用內湖地址與工作日預約</td><td>換倉庫或寄件主體，先確認順豐服務範圍與合約</td></tr>
+  <tr><th scope="row">缺重備援</th><td>當時國內設定為每件 5 kg</td><td>這是特定承運商設定，不是固定產品重量；正式跨境先補實重</td></tr>
+  <tr><th scope="row">手動建單</th><td>目前正式站由 Order SF 觸發；Validate 不自動建立順豐運單</td><td>沿用這個可核對流程；不要照舊 mommy 手冊誤開自動建單</td></tr>
+  <tr><th scope="row">網站運費與免運</th><td>仍待決定價格後設定</td><td>目前尚未開放順豐結帳；設定好也要驗證目的地、運費與申報資料</td></tr>
+ </tbody></table></div>
+ <details class="card"><summary>需要安裝／移機時，工程人員要怎麼處理？</summary><div class="details-body">
+  <p>後續對話指出，正式使用的是 <code>Woow_odoo_delivery_sf/addons/delivery_sf_iuop</code>；本機找回的四個 Mommy 模組則是前一階段來源。移機應取得目前已驗收版本與其 manifest／依賴，不能拿舊恢復包替代。</p>
+  <ol><li>確認正式來源提交、Odoo 18 環境與模組依賴。</li><li>取得可還原的資料庫與附件備份，在隔離環境還原驗證。</li><li>安裝／升級正確模組，確認設定、憑證權限、資料欄位及手動建單行為。</li><li>先跑模組測試，再安排經授權的順豐路線驗收。</li><li>驗收包含建單、面單、查回、取消、重訂及不重複建單；完成後才切換正式站。</li></ol>
+  <p class="caption">本機的舊 PostgreSQL／附件留存與 9110 部署資料只能作復原線索，不代表現在的 aiot.woowtech.io 就由它提供服務。</p>
+ </div></details>
+</section>
+
+<section class="section" id="troubleshoot">
+ <div class="section-heading"><span class="icon-tile" data-icon="alert-circle-outline"></span><div><p class="eyebrow">Troubleshooting</p><h2>遇到提示，先辨認卡在哪一層</h2></div></div>
+ <div class="faq-list"><details class="card"><summary>新建立的送貨單，看不到 Order SF 或順豐地址區？</summary><div class="details-body"><p>Order SF 要選 SF Express (IUOP)、離開草稿／取消，且沒有既存追蹤號碼才顯示。手動新增先填商品與數量，再按「標記為待辦」。新版的順豐出貨頁籤在出貨草稿就可見；看不到此頁時，核對作業類型、模組版本及是否已升級。<a href="#inline-receiver">查看新版實拍與安裝說明</a></p></div></details>
+  <details class="card"><summary>找不到 Order SF 按鈕</summary><div class="details-body"><p>檢查運送方式是否為 SF Express（IUOP）；出貨單不能是草稿或已取消，且不能已有追蹤號碼。後續模組的按鈕顯示條件與這些狀態相關。若已有運單，先處理取消，不要再建一張。</p></div></details>
+  <details class="card"><summary>按下去列出缺地址、電話、重量或英文品名</summary><div class="details-body"><p>補出貨單對應的送貨聯絡人與商品資料，逐項依提示修正。這類本地驗證會在送出前擋下；不要用假值或任意電話填過。</p></div></details>
+  <details class="card"><summary>123296：該線路暫未開通此產品</summary><div class="details-body"><p>香港的 INT0139 測試實際遇過。請順豐確認你帳號的這條路線是否開通，或提供應使用的產品碼。僅更新商品欄位不能解決帳號產品權限。</p></div></details>
+  <details class="card"><summary>123014：稅金結算帳號未簽訂 DDP 協議</summary><div class="details-body"><p>日本 INT0008 寄方付稅測試實際遇過。請窗口辦理稅金結算協議與帳號。寄方付運費與寄方付關稅是兩個設定；運費能月結，不代表稅金已開通。</p></div></details>
+  <details class="card"><summary>申報顯示 0 元、商品是贈品，或數量不是整件</summary><div class="details-body"><p>檢查訂單折扣後未稅價與商品參考價，不要手動捏造申報值。後續版本曾測試零元贈品與小數數量的規則，但實際申報與包裝仍要與貨品一致；特殊商品先交由管理員核對。</p></div></details>
+  <details class="card"><summary>超時、重複客戶單號、順豐有訂單但 Odoo 沒運單</summary><div class="details-body"><p>保留原出貨單和 SF Order No.，查看訊息與查單結果。後續版本有查回原運單的流程；若不能確認，不要換一張新出貨單反覆送，請管理員到 IUOP 查證。</p></div></details>
+  <details class="card"><summary>取消沒有成功，或貨已經被取走</summary><div class="details-body"><p>取消明確成功前保留原運單。記錄客戶訂單號、運單號、時間與錯誤訊息，交順豐確認。不要把清除 Odoo 欄位當作順豐已取消；攬件後改址或退回需由物流端處理。</p></div></details>
+  <details class="card"><summary>面單有了，追蹤還是看不到貨在哪裡</summary><div class="details-body"><p>取得運單號代表順豐接單，不代表已攬件或送達。這版提供官網追蹤連結，沒有完成物流狀態回寫的證據。實際掃描、攬件、簽收與運費請以順豐系統確認。</p></div></details>
+ </div>
+</section>
+
+<section class="section" id="handoff">
+ <div class="section-heading"><span class="icon-tile" data-icon="account-group"></span><div><p class="eyebrow">Cross-border Handoff</p><h2>跨境要開通，先把這些交給窗口</h2></div></div>
+ <div class="grid2">
+  <article class="card"><h3>順豐窗口要回覆</h3><ul><li>DDP 協議、稅金月結開通方式及帳號。</li><li>INT0139 港澳菲產品權限或替代產品碼。</li><li>INT0008 各目的地可用性、重量尺寸及計費限制。</li><li>帶電池／無線智慧裝置的收寄條件與所需文件。</li><li>英文寄件地址、各地證件／稅號要求。</li><li>澎湖等離島是否實際收送與加價。</li></ul></article>
+  <article class="card"><h3>我們先完成</h3><ul><li>挑選第一批出口商品，填實重、英文品名、原產地與 HS Code。</li><li>整理合約寄件主體與中英文地址。</li><li>決定先開哪些目的地、客戶運費及免運門檻。</li><li>確認關稅負擔方式與成本。</li><li>順豐回覆後，逐路線驗收再開放結帳。</li></ul></article>
+ </div>
+ <div class="letter card">
+  <div class="row-between"><div><p class="eyebrow">Ready To Copy</p><h3>給順豐的確認信</h3></div><button class="btn secondary" type="button" data-copy="sf-letter">複製信件</button></div>
+  <p class="muted">填公司與聯絡人後自行寄送。此按鈕只複製文字，不會寄信。</p>
+  <pre id="sf-letter">順豐窗口您好：
+
+我們正在使用 Odoo 18 對接順豐 IUOP，從台灣出貨。台灣國內建單與取消流程已完成測試，接下來希望啟用中國大陸、香港、澳門、日本、韓國與東南亞路線，請協助確認：
+
+1. 跨境關稅希望由寄方支付，請提供 DDP／稅金結算協議的辦理方式，並確認稅金月結帳號是否與運費月結帳號相同。2026-11-27 日本 INT0008 測試回覆 123014。
+2. 香港 INT0139 測試回覆 123296「該線路暫未開通此產品」，請協助開通香港、澳門、菲律賓，或提供適用產品碼。
+3. 請提供 INT0008 各目的地對我們帳號的可用清單、重量／尺寸限制、運價與附加費。
+4. 智慧家居裝置如含鋰電池或無線模組，需具備哪些收寄文件與申報資料？
+5. 請確認英文寄件地址、各國收件人證件／稅號及韓國道路地址欄位要求。
+6. 請確認澎湖等離島是否實際提供收送，以及相關加價。
+7. 舊應用已由新應用替代，請協助確認舊應用停用狀態；應用識別資料另以安全方式提供。
+
+公司名稱：＿＿＿＿（請與月結合約一致）
+聯絡人：＿＿＿＿
+電話／Email：＿＿＿＿
+
+謝謝。</pre>
+ </div>
+ <div class="owner-grid"><article><span class="mini-title">商品負責人</span><h3>先補出口商品</h3><p>實重、英文品名、原產地、HS Code、包裝與電池資料。</p></article><article><span class="mini-title">業務／物流窗口</span><h3>取得路線確認</h3><p>向順豐申請產品、稅金帳號，留存書面回覆。</p></article><article><span class="mini-title">營運負責人</span><h3>決定價格與市場</h3><p>首批國家、運費、免運門檻及關稅負擔。</p></article><article><span class="mini-title">系統管理員</span><h3>設定並完成驗收</h3><p>依窗口回覆調整，查核文件後開放使用。</p></article></div>
+</section>
+
+<section class="section" id="evidence">
+ <div class="section-heading"><span class="icon-tile" data-icon="book-open-page-variant-outline"></span><div><p class="eyebrow">Version & Evidence</p><h2>這份說明依據哪個版本？</h2></div></div>
+ <div class="timeline"><article><span class="timeline-label">舊來源找回</span><h3>mommy_delivery_sf 與三個依賴</h3><p>本機舊部署與 Git 倉庫保留原始及修改版。最初離線檢查重現申報、尺寸、取消等問題，這是前一階段的發現。</p></article><article><span class="timeline-label">本機修正階段</span><h3>mommy_delivery_sf 18.0.1.1.0</h3><p>本機後續上線手冊記錄申報、付款、尺寸、查回、取消及權限修正。這批程式不應與舊 ZIP 混用。</p></article><article><span class="timeline-label">正式站後續紀錄</span><h3>delivery_sf_iuop 18.0.1.1.0</h3><p>你標記的另一對話使用獨立倉庫 Woow_odoo_delivery_sf，記錄已部署至 aiot.woowtech.io。這是原有物流功能的歷史紀錄；本張單收件地址請看 18.0.1.2.0 的新章節。</p></article></div>
+ <div class="table-wrap"><table><caption>後續對話記錄的 2026-11-27 驗證範圍，本次沒有重新執行</caption><thead><tr><th scope="col">驗證層級</th><th scope="col">紀錄數量</th><th scope="col">能證明什麼</th></tr></thead><tbody>
+  <tr><th scope="row">唯讀檢查</th><td>9 / 9</td><td>承運商設定、按鈕與憑證可見權限</td></tr>
+  <tr><th scope="row">模擬組單</th><td>17 / 17</td><td>國內多品項、折扣價、缺項提示、日韓資料規則、取件時間；不代表物流端承運</td></tr>
+  <tr><th scope="row">正式 API 驗收</th><td>14 項通過</td><td>含國內建單、PDF、取消、重訂、超時查回，以及香港／日本的預期拒單驗證；不代表 14 個路線寄送成功</td></tr>
+  <tr><th scope="row">隔離模組測試</th><td>133 / 133</td><td>使用正式映像的全新測試資料庫，涵蓋模組規則與整合接點</td></tr>
+ </tbody></table></div>
+ <div class="callout"><h3>這些測試的界線</h3><p>後續紀錄表示，測試建單成功的運單都已取消、測試資料已歸檔。建單與取消成功不等於實際攬件、清關或簽收成功；跨境各路線仍需帳號權限與實際驗收。早期 31 張教學截圖在隔離 Odoo 18 拍攝；新增 9 張來自正式站瀏覽器，兩組皆使用虛構測試資料。11 月 30 日正式模組升級後，另以後端驗收地址、報表 HTML 與鎖定規則；升級時原有承運商設定一致，沒有發送物流請求。之後另以一張正式測試銷售單取得運單並確認取消成功；Odoo 送貨單 PDF 已核對自訂地址，第一次因取消後才下載，順豐拒絕列印；12 月 1 日台灣時間已另以 S00975／WH/OUT/00832，在取消前成功下載真實順豐 PDF 並核對內容。<a href="#production-acceptance">查看補測結果</a>。</p></div>
+ <div class="card capture-evidence"><h3>實拍與部署驗證：2026-11-30</h3><p>新版 18.0.1.2.0 已新增本張送貨單自訂收件欄位、草稿工作區與送貨單報表收件地址。開發環境全新安裝及升級各 157 項測試通過（24 項為新增收件功能）；部署前另跑完整 157 項通過。正式站已完成升級與後端驗收，本段實拍沒有向順豐建單；另一次正式銷售流程驗收曾成功建單並取消。</p><p>已實際操作建立公司與地址、切換報價單收貨地址、打開交貨作業、確認後改址警告、手動更正出貨單、查看商品欄位與按鈕的缺項提示。本段歷史紀錄的 31 張圖來自隔離測試環境（前 19 張為 18.0.1.1.0，其餘 12 張為 18.0.1.2.0）；其中 9 張地址編輯圖使用當時正式發布相同的映像，沒有建立真實運單。另於 12 月 1 日新增的 9 張正式站截圖，列於<a href="#production-browser">正式站逐欄驗收</a>。</p><ul><li>確認改選收貨地址時，客戶與發票地址維持原值。</li><li>確認兩張教學出貨單可分別指定台北門市與台中倉庫。</li><li>確認已確認訂單改址後，原出貨單需要再檢查與更正；介面顯示實際警告。</li><li>確認所有教學出貨單都沒有產生順豐追蹤號碼。</li><li>新增案場收貨地址後，只在本張送貨單改選：來源銷售單的客戶、發票與收貨地址，以及另一張送貨單，皆維持原值。</li><li>直接從送貨單的「建立並編輯」開啟新聯絡人表單，確認所屬公司與地址不會自動帶好；未填完的示範已取消。</li></ul><p class="caption">模組原始碼核對：沿用原地址時收件人取自 <code>picking.partner_id</code>；新版自訂模式取自本張單的 <code>sf_iuop_receiver_*</code> 欄位。銷售訂單與交貨地址分開維護。<a href="screenshot-evidence.json" target="_blank" rel="noopener">查看截圖來源與驗證清單</a></p></div>
+ <div class="sources card"><h3>來源與延伸閱讀</h3><ul>
+  <li><a href="https://omnigent.woowtech.io/c/e74a448153db47c889d5cbdd09696c46" target="_blank" rel="noopener">你標記的對話：研究 WoowTech Odoo 順豐整合</a> — 後續正式站狀態、操作、測試摘要、跨境清單及模組欄位。</li>
+  <li><a href="https://claude.ai/artifact/Cau2H474AcwDL81mBwmBPa" target="_blank" rel="noopener">該對話原先發布的說明頁</a> — 需原平台存取權限。</li>
+  <li><a href="https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/customer_addresses.html" target="_blank" rel="noopener">Odoo 18 官方：Delivery and invoice addresses</a> — 標準客戶地址功能與發票／收貨分開使用。</li>
+  <li>本機文件：<code>work/odoo-sf-recovery-20261127/docs/上線手冊.md</code>、<code>SF_索取資料清單.md</code> — 用來核對修正階段與歷史差異。</li>
+  <li><a href="https://openapi-portal.sf.global/document?firstMenu=API&amp;secondMenu=77" target="_blank" rel="noopener">順豐官方 IUOP 建單規格（doc 77）</a>、<a href="https://openapi-portal.sf.global/document?firstMenu=API&amp;secondMenu=65" target="_blank" rel="noopener">證件類型附錄（doc 65）</a>、<a href="https://openapi-portal.sf.global/document?firstMenu=API&amp;secondMenu=169" target="_blank" rel="noopener">錯誤碼（doc 169）</a> — 官方頁面需 JavaScript；本次瀏覽未能取得完整條文，欄位摘要以標記對話當時擷取的內容為依據。</li>
+ </ul></div>
+</section>
+<footer><a class="wordmark" href="#overview">woowtech</a><p>讓每一張出貨單，都有清楚的下一步。<br><span>實拍與編整 2026.11.30 · 正式站升級 2026.11.30 · 物流驗收紀錄 2026.11.30 · 操作指南</span></p><button class="btn secondary" type="button" id="print-footer">列印／另存說明</button></footer>
+</main>
+</div>
+<dialog id="shot-viewer" class="shot-viewer" aria-labelledby="shot-title"><div class="viewer-toolbar"><div><span class="mini-title" id="shot-index"></span><h2 id="shot-title"></h2></div><div class="viewer-actions"><button class="btn secondary" id="shot-prev" type="button" aria-label="上一張截圖">上一張</button><button class="btn secondary" id="shot-next" type="button" aria-label="下一張截圖">下一張</button><a class="btn secondary" id="shot-original" target="_blank" rel="noopener">原尺寸</a><button class="btn primary" id="shot-close" type="button">關閉</button></div></div><div class="viewer-image"><img id="shot-full" alt=""></div><p id="shot-caption"></p></dialog>
+<div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+<noscript><div class="noscript">互動步驟需要 JavaScript；其他章節仍可閱讀。國內流程：核對資料、確認出貨單、選 SF Express、Order SF、列印面單、完成庫存出貨、等待取件。</div></noscript>
+</body>
+</html>

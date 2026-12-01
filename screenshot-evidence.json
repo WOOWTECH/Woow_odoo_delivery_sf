@@ -1,0 +1,361 @@
+{
+  "captured_at": "2026-11-30T07:08:23.031Z",
+  "screenshots": [
+    {
+      "name": "01-company-addresses.jpg",
+      "title": "同一公司下的發票與收貨地址",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/01-company-addresses.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "02-add-address.jpg",
+      "title": "點加入，建立這個客戶的子地址",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/02-add-address.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "03-delivery-type.jpg",
+      "title": "類型選收貨地址，填實際收件人與電話",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/03-delivery-type.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "04-warehouse-address.jpg",
+      "title": "台中倉庫自己的完整地址與電話",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/04-warehouse-address.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "05-sale-three-addresses.jpg",
+      "title": "客戶、發票地址、收貨地址是不同欄位",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/05-sale-three-addresses.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "06-select-delivery.jpg",
+      "title": "這一張單要送哪裡，就選哪個收貨地址",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/06-select-delivery.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "07-sale-warehouse.jpg",
+      "title": "改送台中倉庫，客戶與發票地址不變",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/07-sale-warehouse.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "08-confirmed-sale.jpg",
+      "title": "確認訂單後，從交貨按鈕開啟出貨單",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/08-confirmed-sale.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "09-picking-recipient.jpg",
+      "title": "順豐讀取這張出貨單上的收件人",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/09-picking-recipient.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "10-picking-carrier.jpg",
+      "title": "在出貨單核對運送方式與追蹤區",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/10-picking-carrier.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "11-booking-not-connected.jpg",
+      "title": "教學環境沒有順豐憑證，會擋下，不會建單",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/11-booking-not-connected.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "12-picking-warehouse.jpg",
+      "title": "另一張出貨單：同一公司，改送台中倉庫",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/12-picking-warehouse.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "13-product-customs.jpg",
+      "title": "商品庫存頁籤：申報與實際尺寸",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/13-product-customs.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "14-confirmed-address-warning.jpg",
+      "title": "已確認訂單改地址，Odoo 提醒同步檢查交貨單",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/14-confirmed-address-warning.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "15-correct-picking-address.jpg",
+      "title": "未建運單前，另外更正出貨單上的交貨地址",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/15-correct-picking-address.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "16-site-address-create.jpg",
+      "title": "固定案場：在原客戶下加入收貨地址",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/16-site-address-create.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "17-picking-site-select.jpg",
+      "title": "每張送貨單：搜尋這次實際要送的案場",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/17-picking-site-select.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "18-picking-site-saved.jpg",
+      "title": "已儲存：這張送貨單送案場，原銷售客戶仍不變",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/18-picking-site-saved.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "19-direct-create-dialog.jpg",
+      "title": "臨時指定地點：從送貨單開啟建立並編輯視窗",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.1.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "asset": "screenshots/19-direct-create-dialog.jpg",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "name": "20-sf-draft-workspace.jpg",
+      "title": "新建草稿也有順豐出貨頁籤",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1100,
+      "asset": "screenshots/20-sf-draft-workspace.jpg"
+    },
+    {
+      "name": "21-sf-inline-receiver.jpg",
+      "title": "本張單直接填姓名、電話與地址，不新增聯絡人",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1100,
+      "asset": "screenshots/21-sf-inline-receiver.jpg"
+    },
+    {
+      "name": "22-sf-ready-to-book.jpg",
+      "title": "標記為待辦後顯示 Order SF，建單前再核對實際地址",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1100,
+      "asset": "screenshots/22-sf-ready-to-book.jpg"
+    },
+    {
+      "name": "23-address-sale-origin.jpg",
+      "title": "從銷售訂單產生送貨單",
+      "detail": "已確認銷售單；原客戶與收貨地址作為對照。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/23-address-sale-origin.jpg"
+    },
+    {
+      "name": "24-address-tw-reopened.jpg",
+      "title": "改電話、街道與縣市，儲存後重開",
+      "detail": "台中案場的電話、縣市、街道、樓層與郵遞區號均已保存。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/24-address-tw-reopened.jpg"
+    },
+    {
+      "name": "25-address-edit-again.jpg",
+      "title": "同一張單再改一次，再儲存重開",
+      "detail": "同一張單改成另一門牌與電話，重新載入後仍保留第二次輸入。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/25-address-edit-again.jpg"
+    },
+    {
+      "name": "26-address-country-clears-state.jpg",
+      "title": "換國家時，原台灣縣市自動清空",
+      "detail": "日本已選取，原台中市清空；電話、城市與街道仍須自行改成目的地資料。此圖尚未儲存。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/26-address-country-clears-state.jpg"
+    },
+    {
+      "name": "27-address-jp-saved.jpg",
+      "title": "日本示範地址已儲存並重開",
+      "detail": "日本電話、地址與 Email 已保存；示範資料不可用於真實寄件，亦未測日本物流建單。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/27-address-jp-saved.jpg"
+    },
+    {
+      "name": "28-address-kr-fields.jpg",
+      "title": "切換韓國，顯示道路與清關欄位",
+      "detail": "已保存韓國道路及建築號碼。清關證件留空；這是畫面驗收，尚不具備實際建單資料。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/28-address-kr-fields.jpg"
+    },
+    {
+      "name": "29-address-company-receiver.jpg",
+      "title": "公司收件：另填實際收件公司",
+      "detail": "本張單的公司收件名稱、電話與地址已保存，與銷售客戶分開。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/29-address-company-receiver.jpg"
+    },
+    {
+      "name": "30-address-use-original.jpg",
+      "title": "切回沿用原地址，核對區恢復原客戶",
+      "detail": "原客戶地址重新生效；自訂欄位值仍暫存，不會送出。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/30-address-use-original.jpg"
+    },
+    {
+      "name": "31-address-copy-original.jpg",
+      "title": "按「帶入原收貨地址再修改」",
+      "detail": "按鈕將原聯絡人的姓名、電話與地址複製到本張單；原聯絡人仍未改寫。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/31-address-copy-original.jpg"
+    }
+  ],
+  "checks": {
+    "shippingAddressChangedInUI": true,
+    "customerUnchanged": true,
+    "invoiceUnchanged": true,
+    "pickingRecipientMatchesSale": true,
+    "noWaybillsCreated": true,
+    "addressTypesCorrect": true,
+    "confirmedOrderAddressWarningShown": true,
+    "confirmedOrderChangeDidNotSilentlyUpdatePicking": true,
+    "pickingAddressCorrectedInUI": true,
+    "siteCreatedInUI": true,
+    "siteSelectedOnPickingInUI": true,
+    "saleCustomerAndInvoiceUnchangedAfterPickingSiteChange": true,
+    "saleDeliveryUnchangedAfterPickingSiteChange": true,
+    "otherPickingUnchanged": true,
+    "inlineAddressSavedWithoutPartner": true,
+    "inlineAddressOnDeliveryReport": true,
+    "sfTabVisibleOnDraftWithoutCarrier": true,
+    "bookButtonOnlyAfterConfirmation": true,
+    "addressEditingBrowserChecks": {
+      "twAddressSavedAndReopened": true,
+      "repeatedEditsSavedAndReopened": true,
+      "countryChangeClearsWrongState": true,
+      "jpAddressSavedAndReopened": true,
+      "krFieldsShownSavedAndReopened": true,
+      "companyReceiverSavedAndReopened": true,
+      "switchBackUsesOriginalAndRetainsCustom": true,
+      "customValuesReturnAfterModeToggle": true,
+      "copyOriginalAddressSaved": true,
+      "noContactCreated": true,
+      "originalContactAndSaleUnchanged": true,
+      "noSFRequest": true,
+      "realBrowserActions": true
+    }
+  },
+  "updated_at": "2026-11-30T22:42:44.775Z",
+  "capture_note": "Actual isolated Odoo UI; fictional fixtures. Images 01–19: 18.0.1.1.0; images 20–31: 18.0.1.2.0. Images 23–31 from a separate network-isolated lab using the production SF release image. No live SF calls during screenshot capture."
+}

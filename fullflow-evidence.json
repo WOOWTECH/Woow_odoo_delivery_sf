@@ -1,0 +1,765 @@
+{
+  "environment": "isolated Odoo 18; production image; fictional fixtures",
+  "source_image": "20261130.2339",
+  "external_shipping_calls": 0,
+  "external_payment_calls": 0,
+  "external_einvoice_calls": 0,
+  "production_business_mutations": 0,
+  "screenshots": [
+    {
+      "filename": "42-flow-receipt-before.jpg",
+      "title": "先準備可出貨的庫存",
+      "detail": "隔離環境的入庫單：需求與本次入庫數量都是 10 件，尚未核實。",
+      "asset": "screenshots/42-flow-receipt-before.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:46:30.969Z",
+      "bytes": 73599,
+      "sha256": "a3bbdfddacb68e95be71d3db869d65783cdc5d77c4b8e7cc04b05d77688e2d0d"
+    },
+    {
+      "filename": "43-flow-receipt-done.jpg",
+      "title": "核實入庫後才增加現有量",
+      "detail": "WH/IN 已完成，教學商品現有庫存由 0 增加到 10。",
+      "asset": "screenshots/43-flow-receipt-done.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:46:32.161Z",
+      "bytes": 78551,
+      "sha256": "ddf615b3c3ece28d33494c74dfcc325db0fc9f40a41767a6d394f3122959243a"
+    },
+    {
+      "filename": "44-flow-product-stock.jpg",
+      "title": "商品、庫存追蹤與開票依據",
+      "detail": "教學商品追蹤庫存，現有量 10 件；採已交付數量開票，單價未稅 1,000。",
+      "asset": "screenshots/44-flow-product-stock.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:46:34.852Z",
+      "bytes": 84128,
+      "sha256": "d17f5a0df411fa96f84a6a30660e847255f3cdb845d6bcfe40b2a9d62132aa71"
+    },
+    {
+      "filename": "45-flow-product-sales.jpg",
+      "title": "電商上架與銷售設定",
+      "detail": "這個商品可銷售且已上架；正式出貨另須補齊真實物流與申報資料。",
+      "asset": "screenshots/45-flow-product-sales.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:46:35.948Z",
+      "bytes": 94670,
+      "sha256": "edabbcd7c71eb2ff1173267b36a6cd6d2c8523633af6258bf9a8a1b85def032e"
+    },
+    {
+      "filename": "48-flow-shop-product.jpg",
+      "title": "電商：客戶選商品與數量",
+      "detail": "教學商店前台選擇智慧感測器 2 件，每件未稅 1,000；商品頁與付款政策文字為 Odoo 教學範本。",
+      "asset": "screenshots/48-flow-shop-product.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:47:28.497Z",
+      "bytes": 103505,
+      "sha256": "4f8c51c06e820237a1805a302d85d4a249ec5490301f6f468f1286632b2279ec"
+    },
+    {
+      "filename": "49-flow-cart.jpg",
+      "title": "購物車：核對數量與金額",
+      "detail": "購物車尚未等於已確認銷售單，也尚未扣庫存。",
+      "asset": "screenshots/49-flow-cart.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:47:30.472Z",
+      "bytes": 99842,
+      "sha256": "2e41db9f2c6766c1c67abf54b742006eda8e451c0413d89bb5a948fc3bb18791"
+    },
+    {
+      "filename": "46-flow-manual-quote.jpg",
+      "title": "業務入口：手動建立報價單",
+      "detail": "銷售 → 報價單 → 新增，選客戶、商品與數量；發票寄總公司，收貨為固定案場。此單留在報價草稿。",
+      "asset": "screenshots/46-flow-manual-quote.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:49:58.046Z",
+      "bytes": 108379,
+      "sha256": "b041d56fc1fd53d74f473cfb2c3fc7306963c54cc4682a6e1248429e8da21252"
+    },
+    {
+      "filename": "47-flow-quote-preview.jpg",
+      "title": "報價預覽：先核對再交給客戶",
+      "detail": "報價預覽可確認商品、稅額及帳單與送貨資訊；本次未寄送 Email，也未確認此報價。",
+      "asset": "screenshots/47-flow-quote-preview.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:49:59.852Z",
+      "bytes": 130197,
+      "sha256": "4c22d3dcf398781786f5fef922a7deaa808ad6e82faac633bc85f6aa7bab090f"
+    },
+    {
+      "filename": "50-flow-web-address.jpg",
+      "title": "結帳：填實際送貨地址",
+      "detail": "電商前台填收件人、電話與固定案場地址；這是客戶送貨聯絡資料，與後台單次自訂地址不同。",
+      "asset": "screenshots/50-flow-web-address.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:52:33.867Z",
+      "bytes": 85037,
+      "sha256": "52fd51842a10e2c99d6ade3eefb608468909094f38b2abb68eb7ec2e5c8c0449"
+    },
+    {
+      "filename": "51-flow-web-billing.jpg",
+      "title": "另外新增帳單地址",
+      "detail": "送貨寄案場，帳單資料留總公司；正式企業發票須填寫正確抬頭與統編。",
+      "asset": "screenshots/51-flow-web-billing.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:56:18.111Z",
+      "bytes": 65783,
+      "sha256": "2b0818df2ebdf4e8143a9c32bf72f619f6152a217f6cb7514ecffdf7bcf715ab"
+    },
+    {
+      "filename": "52-flow-checkout-review.jpg",
+      "title": "核對兩種地址、運送方式與總額",
+      "detail": "兩件商品 2,000，加教學運費 100、稅 105，合計 2,205；順豐報價為套件設定的收費，不是實際帳單。",
+      "asset": "screenshots/52-flow-checkout-review.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:56:19.491Z",
+      "bytes": 93942,
+      "sha256": "34bfa3eef26f97def4d42c94c838031d9e27e0aa5c48b0e859517ff4a4c6bdfd"
+    },
+    {
+      "filename": "53-flow-payment-choice.jpg",
+      "title": "選擇電匯付款",
+      "detail": "電匯需另外核對銀行入帳。正式站也啟用綠界；本次隔離流程未送出綠界付款。",
+      "asset": "screenshots/53-flow-payment-choice.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:57:21.469Z",
+      "bytes": 70053,
+      "sha256": "e947e1a4b6365761b6556849d21b9cd30b3cd4e4c2c1be9a692a03c25edb33ae"
+    },
+    {
+      "filename": "54-flow-wire-pending.jpg",
+      "title": "電匯訂單成立，付款仍待確認",
+      "detail": "顧客送出電匯付款方式，只建立待確認的交易；這張圖不表示銀行已入帳。",
+      "asset": "screenshots/54-flow-wire-pending.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:57:26.819Z",
+      "bytes": 134013,
+      "sha256": "007214c2bb9edb02a48717a0094368683ab9282144a23880553ffa2254b850e3"
+    },
+    {
+      "filename": "55-flow-backoffice-pending.jpg",
+      "title": "後台接單：電匯仍是報價單送出",
+      "detail": "由電商建立的同一張訂單，付款待確認、尚無交貨作業。實際營運先核對銀行入帳。",
+      "asset": "screenshots/55-flow-backoffice-pending.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:57:46.762Z",
+      "bytes": 126410,
+      "sha256": "b3ecd9e5287adc8ca9fe0fa2a2ca3711c573890d9de2430853337d028a28dca9"
+    },
+    {
+      "filename": "56-flow-sale-confirmed.jpg",
+      "title": "確認訂單：產生交貨並保留 2 件",
+      "detail": "教學情境中由後台確認訂單，出現交貨按鈕；現有量仍 10，可自由使用量變 8。",
+      "asset": "screenshots/56-flow-sale-confirmed.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:57:47.936Z",
+      "bytes": 130486,
+      "sha256": "c25533e09474d09ec7a3ba581071826787f1b009bacae4b6596df1d1a3bdc608"
+    },
+    {
+      "filename": "57-flow-sale-einvoice-data.jpg",
+      "title": "開票前核對綠界電商資料",
+      "detail": "核對抬頭、統編、捐贈、紙本與載具；本例補填教學抬頭及紙本地址，未填真實統編或送出電子發票。",
+      "asset": "screenshots/57-flow-sale-einvoice-data.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:57:49.159Z",
+      "bytes": 108094,
+      "sha256": "2b95382bf2a6ceee386259a8cd6e90bf87bc5ad493cd1ac891b73b98ae2002e3"
+    },
+    {
+      "filename": "58-flow-temporary-site.jpg",
+      "title": "倉庫改送臨時案場，只改本張單",
+      "detail": "原電商送貨地址與總公司帳單地址保留。本張順豐送貨單改成台中臨時案場；隔離環境不呼叫物流。",
+      "asset": "screenshots/58-flow-temporary-site.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:57:54.255Z",
+      "bytes": 110696,
+      "sha256": "62bba7ef8b466640ad36cf729966d73db90bca74103f5d5badfc412b07fe6726"
+    },
+    {
+      "filename": "59-flow-delivery-quantity.jpg",
+      "title": "出貨前核對實際揀貨數量",
+      "detail": "檢查本次實際交付 2 件。正式出貨需先完成順豐建單與面單核對；本例只操作 Odoo 庫存。",
+      "asset": "screenshots/59-flow-delivery-quantity.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:59:19.522Z",
+      "bytes": 90154,
+      "sha256": "7a5c3c8f296e91a9aa2ba2e0853b242b172d26b199938ecee10d775af4d6b716"
+    },
+    {
+      "filename": "60-flow-delivery-done.jpg",
+      "title": "核實送貨：庫存作業完成",
+      "detail": "送貨單變成完成，實際庫存減少 2 件；完成庫存出貨不等於順豐已送達。",
+      "asset": "screenshots/60-flow-delivery-done.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:59:21.211Z",
+      "bytes": 94310,
+      "sha256": "00013b9b8fc9bec099205615e2318eb609b08709bd1071297b5f151190811294"
+    },
+    {
+      "filename": "61-flow-stock-eight.jpg",
+      "title": "出貨後核對剩餘庫存 8 件",
+      "detail": "10 件入庫，2 件出貨，現有量與可用量均為 8；報價草稿不扣庫存。",
+      "asset": "screenshots/61-flow-stock-eight.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:59:23.427Z",
+      "bytes": 83946,
+      "sha256": "102a7025a127edbd3c47065dfe4dbeb62755ae6f30e74374a491c7b92d7b8bf2"
+    },
+    {
+      "filename": "62-flow-create-invoice.jpg",
+      "title": "由銷售訂單建立發票",
+      "detail": "從原銷售單建立正常發票，讓來源、已交付數量與開票數量保持關聯。",
+      "asset": "screenshots/62-flow-create-invoice.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T01:59:33.557Z",
+      "bytes": 105027,
+      "sha256": "74b0ebdcad4cffe9bc23870be35b8f60ef98eeaf47daa3e0253e80d4e6d157c1"
+    },
+    {
+      "filename": "63-flow-invoice-draft.jpg",
+      "title": "發票草稿：檢查客戶、數量、稅與運費",
+      "detail": "來源為同一張電商訂單，合計 2,205；帳單仍使用總公司地址，沒有被送貨單的臨時案場覆蓋。",
+      "asset": "screenshots/63-flow-invoice-draft.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:01:06.093Z",
+      "bytes": 117357,
+      "sha256": "d79c033fabd984183003ec498862fb6509e8fbba19de84cb272fb3d615b4d6ad"
+    },
+    {
+      "filename": "64-flow-invoice-posted.jpg",
+      "title": "過帳：產生應收款，尚未收款",
+      "detail": "發票已過帳，待收餘額 2,205；帳務發票號碼與綠界統一發票號碼是不同資料。",
+      "asset": "screenshots/64-flow-invoice-posted.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:01:07.939Z",
+      "bytes": 122571,
+      "sha256": "fe402bb20d80568491587f0be780f8ebf6f38611594f4d5c1a6d04066ec85b0c"
+    },
+    {
+      "filename": "65-flow-ecpay-invoice.jpg",
+      "title": "綠界電子發票：核對後另外開立",
+      "detail": "正式站為手動開立模式。此圖仍為未開電子發票，統一發票號碼空白；本次未按開立電子發票。",
+      "asset": "screenshots/65-flow-ecpay-invoice.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:01:09.537Z",
+      "bytes": 106404,
+      "sha256": "3327e780ddd301236c498ba206866a0aca9c11490f794a579506dc7993a2cd43"
+    },
+    {
+      "filename": "66-flow-register-payment.jpg",
+      "title": "登記收款：核對日記帳、金額與日期",
+      "detail": "只有核實收到款項才登記；本例為隔離教學，沒有實際銀行入帳。",
+      "asset": "screenshots/66-flow-register-payment.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:01:12.067Z",
+      "bytes": 94360,
+      "sha256": "e269fa72a6b14d7cc10260d18be27c1371739534bdc8e7fcf64b02febc974dff"
+    },
+    {
+      "filename": "67-flow-invoice-payment-state.jpg",
+      "title": "收款後核對餘額與付款狀態",
+      "detail": "核對已登記款項與剩餘應收；銀行日記帳若使用暫收款項，還須依銀行對帳完成核銷。",
+      "asset": "screenshots/67-flow-invoice-payment-state.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:01:15.281Z",
+      "bytes": 129798,
+      "sha256": "e7a3fba0659a9c3d50bb2174e33c1f3871d5f8205c3e477438472d3fc4908de3"
+    },
+    {
+      "filename": "69-flow-return-wizard.jpg",
+      "title": "部分退貨：只退 1 件",
+      "detail": "從原已完成送貨單按退回，將退貨數量改成實際收到的 1 件；不直接改原出貨數量。",
+      "asset": "screenshots/69-flow-return-wizard.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:03:13.622Z",
+      "bytes": 91891,
+      "sha256": "71ae54e03f6c929008e691c7905ae61b949d35fad40022bf6a5f373208f8de8d"
+    },
+    {
+      "filename": "70-flow-return-done.jpg",
+      "title": "退貨入庫完成：庫存回到 9 件",
+      "detail": "倉庫實際收到並核實 1 件後，現有量從 8 回到 9；退貨本身尚未完成退款。",
+      "asset": "screenshots/70-flow-return-done.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:03:18.400Z",
+      "bytes": 90190,
+      "sha256": "330db391d6b0d2ae942edba0335ba06b58a5ab55003cd357f7ce4fc4cd15ec3d"
+    },
+    {
+      "filename": "71-flow-credit-wizard.jpg",
+      "title": "由原發票建立貸項通知單",
+      "detail": "已過帳發票有退貨金額時，從原發票建立貸記單並記錄原因；不是刪除原發票。",
+      "asset": "screenshots/71-flow-credit-wizard.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:03:21.953Z",
+      "bytes": 111921,
+      "sha256": "ef3644d1641996e88c3222cc8dbc6f157ef83bd0167bc13040943bec97e8cb44"
+    },
+    {
+      "filename": "72-flow-partial-credit.jpg",
+      "title": "部分折讓：只保留退回的 1 件",
+      "detail": "把複製的貸記單改成商品 1 件，刪除不退的運費；教學折讓金額 1,050，避免整張 2,205 全退。",
+      "asset": "screenshots/72-flow-partial-credit.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:07:16.136Z",
+      "bytes": 128658,
+      "sha256": "3be1b2484f359aa74296788137029c3852ce3757e81433b8a557562689f0d27e"
+    },
+    {
+      "filename": "73-flow-credit-posted.jpg",
+      "title": "貸記單過帳：帳務上待退款 1,050",
+      "detail": "這是 Odoo 會計貸記單；若原單已開綠界電子發票，仍要另外確認綠界折讓結果。",
+      "asset": "screenshots/73-flow-credit-posted.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:07:18.271Z",
+      "bytes": 124908,
+      "sha256": "cb906d29cdcd079db5df867e49475f7e88f9585335fa8fb12a53b2b8110e9b81"
+    },
+    {
+      "filename": "74-flow-refund-payment.jpg",
+      "title": "記錄退款：核對金額與退款日記帳",
+      "detail": "本例在隔離銀行日記帳記錄退還 1,050。實際營運先完成或核實銀行／金流退款，避免重複退還。",
+      "asset": "screenshots/74-flow-refund-payment.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:07:20.140Z",
+      "bytes": 110802,
+      "sha256": "3368de80c1e3075ca2789650096995c93f79d0750e639b1d55bd3915cdc9a037"
+    },
+    {
+      "filename": "75-flow-refund-recorded.jpg",
+      "title": "退貨、折讓與退款各自完成記錄",
+      "detail": "庫存 9 件；原發票 2,205 已收款；退貨 1 件的貸記單 1,050 已記錄退款。沒有真實銀行或綠界交易。",
+      "asset": "screenshots/75-flow-refund-recorded.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:07:22.326Z",
+      "bytes": 131744,
+      "sha256": "c02e24a08df0c91c1089fe028d031518126f5ffc9d98d85822cc5cf8e3786899"
+    },
+    {
+      "filename": "76-flow-bank-configuration.jpg",
+      "title": "收款狀態取決於日記帳設定",
+      "detail": "本隔離示範把收款與付款方法科目直接設定為銀行科目，所以記錄款項後直接已付款；正式使用暫收科目時仍須銀行對帳。",
+      "asset": "screenshots/76-flow-bank-configuration.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:08:03.179Z",
+      "bytes": 58823,
+      "sha256": "75ef7ee96818ef886612e767d236d620008d7054b263704ba1d50a36e9283330"
+    },
+    {
+      "filename": "77-flow-invoice-print.jpg",
+      "title": "會計發票列印預覽",
+      "detail": "Odoo 原生報表，帳單仍為總公司地址，顯示 2,205 與已收款；不是綠界統一發票證明聯。",
+      "asset": "screenshots/77-flow-invoice-print.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:08:06.075Z",
+      "bytes": 104253,
+      "sha256": "258e8585a8f3d67ef6a7191d5c467e1cef2dae56b37421abfab3114fd4afe420"
+    },
+    {
+      "filename": "78-flow-delivery-print.jpg",
+      "title": "送貨單列印使用臨時案場",
+      "detail": "同一張送貨單的列印報表使用林小姐、台中臨時案場及本次電話；原銷售單地址保留。這是送貨單，不是順豐面單。",
+      "asset": "screenshots/78-flow-delivery-print.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:08:09.966Z",
+      "bytes": 64052,
+      "sha256": "13a75a6f453c74a0e7c097dca5ddb290c61989543986e31eb67b3d58d435ff39"
+    },
+    {
+      "filename": "68-flow-journal-items.jpg",
+      "title": "核對會計分錄",
+      "detail": "發票分錄的借貸合計均為 2,205；商品收入 2,000、運費 100、稅 105 對回原訂單。需有會計檢視權限；本圖已用原生欄寬拖曳展開金額。",
+      "asset": "screenshots/68-flow-journal-items.jpg",
+      "environment": "isolated Odoo 18; fictional tutorial records",
+      "captured_at": "2026-12-01T02:17:26.921Z",
+      "width": 1500,
+      "height": 1150,
+      "bytes": 139644,
+      "sha256": "7c6ae27e49ddfed9b52ed20014d16e8e72ce997943f68d2120b04d2f75e9ff6d"
+    }
+  ],
+  "checks": {
+    "initial_receipt_10_done": true,
+    "manual_quote_created_with_browser": true,
+    "web_billing_and_shipping_separate": true,
+    "web_checkout_pending_not_paid": true,
+    "confirm_reserves_two_without_deducting_onhand": true,
+    "picking_override_preserves_web_addresses": true,
+    "delivery_deducts_two": true,
+    "sale_einvoice_data_copied": true,
+    "posting_does_not_issue_ecpay_in_manual_mode": true,
+    "register_payment_executed": true,
+    "return_restores_one": true,
+    "partial_credit_and_refund_1050": true,
+    "final_records_verified": true,
+    "invoice_pdf_uses_billing_address": true,
+    "delivery_pdf_uses_picking_override": true,
+    "isolated_egress_probe_rejected": true
+  },
+  "steps": [
+    {
+      "stage": "checkout_before_payment",
+      "sale": {
+        "id": 1,
+        "name": "S00001",
+        "partner_id": [
+          9,
+          "電商示範公司, 王先生（電商固定案場）"
+        ],
+        "partner_invoice_id": [
+          10,
+          "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+        ],
+        "partner_shipping_id": [
+          9,
+          "電商示範公司, 王先生（電商固定案場）"
+        ],
+        "state": "draft",
+        "amount_total": 2205,
+        "picking_ids": []
+      }
+    },
+    {
+      "stage": "wire_transfer_submitted",
+      "sale": {
+        "id": 1,
+        "name": "S00001",
+        "state": "sent",
+        "picking_ids": [],
+        "amount_total": 2205,
+        "partner_invoice_id": [
+          10,
+          "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+        ],
+        "partner_shipping_id": [
+          9,
+          "電商示範公司, 王先生（電商固定案場）"
+        ],
+        "transaction_ids": [
+          1
+        ]
+      },
+      "transactions": [
+        {
+          "id": 1,
+          "reference": "S00001",
+          "state": "pending",
+          "amount": 2205
+        }
+      ],
+      "stock": {
+        "id": 2,
+        "qty_available": 10,
+        "free_qty": 10
+      }
+    },
+    {
+      "stage": "sale_confirmed",
+      "sale": {
+        "id": 1,
+        "name": "S00001",
+        "state": "sale",
+        "picking_ids": [
+          2
+        ],
+        "partner_id": [
+          9,
+          "電商示範公司, 王先生（電商固定案場）"
+        ],
+        "partner_invoice_id": [
+          10,
+          "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+        ],
+        "partner_shipping_id": [
+          9,
+          "電商示範公司, 王先生（電商固定案場）"
+        ],
+        "invoice_status": "no",
+        "amount_total": 2205
+      },
+      "stock": {
+        "id": 2,
+        "qty_available": 10,
+        "free_qty": 8
+      }
+    },
+    {
+      "stage": "stock_delivery_done",
+      "picking": {
+        "id": 2,
+        "name": "WH/OUT/00001",
+        "state": "done",
+        "carrier_tracking_ref": false
+      },
+      "stock": {
+        "id": 2,
+        "qty_available": 8,
+        "free_qty": 8
+      }
+    },
+    {
+      "stage": "invoice_draft",
+      "invoice": {
+        "id": 1,
+        "state": "draft",
+        "amount_total": 2205,
+        "partner_id": [
+          10,
+          "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+        ],
+        "invoice_origin": "S00001",
+        "ec_ident_name": "電商示範公司（教學）",
+        "ec_print_address": "台北市中正區總公司教學路40號2樓會計部"
+      }
+    },
+    {
+      "stage": "invoice_posted",
+      "invoice": {
+        "id": 1,
+        "name": "INV/2026/00001",
+        "state": "posted",
+        "amount_total": 2205,
+        "amount_residual": 2205,
+        "payment_state": "not_paid",
+        "uniform_state": "to invoice",
+        "ecpay_invoice_id": false,
+        "partner_id": [
+          10,
+          "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+        ]
+      }
+    },
+    {
+      "stage": "payment_registered",
+      "invoice": {
+        "id": 1,
+        "name": "INV/2026/00001",
+        "state": "posted",
+        "payment_state": "paid",
+        "amount_residual": 0,
+        "amount_total": 2205,
+        "uniform_state": "to invoice"
+      }
+    },
+    {
+      "stage": "one_return_received",
+      "picking": {
+        "id": 3,
+        "name": "WH/IN/00002",
+        "state": "done"
+      },
+      "stock": {
+        "id": 2,
+        "qty_available": 9,
+        "free_qty": 9
+      }
+    },
+    {
+      "stage": "partial_credit_posted",
+      "refund": {
+        "id": 3,
+        "name": "RINV/2026/00001",
+        "state": "posted",
+        "amount_total": 1050,
+        "amount_residual": 1050,
+        "payment_state": "not_paid",
+        "reversed_entry_id": [
+          1,
+          "INV/2026/00001"
+        ],
+        "uniform_state": "to invoice",
+        "IA_Allow_No": false
+      }
+    },
+    {
+      "stage": "refund_registered",
+      "refund": {
+        "id": 3,
+        "name": "RINV/2026/00001",
+        "state": "posted",
+        "amount_total": 1050,
+        "amount_residual": 0,
+        "payment_state": "paid",
+        "uniform_state": "to invoice",
+        "IA_Allow_No": false
+      }
+    }
+  ],
+  "payment_configuration": {
+    "environment": "isolated only",
+    "journal": "銀行",
+    "payment_account": "111301 銀行",
+    "configured_direct_bank_account": true,
+    "external_bank_transaction": false,
+    "production_journals_changed": false
+  },
+  "reports": [
+    {
+      "file": "demo-invoice.pdf",
+      "report": "account.report_invoice_with_payments",
+      "bytes": 57501,
+      "sha256": "ac35c18f5fddcea1aaafc5f210e909d95ba092ea37fa9040598176b6157b4140",
+      "environment": "isolated fictional data"
+    },
+    {
+      "file": "demo-delivery-note.pdf",
+      "report": "stock.report_deliveryslip",
+      "bytes": 44771,
+      "sha256": "5175965b5e87601a3679266e78e59e84e23a9feaad2f24eee558c1901405d22f",
+      "environment": "isolated fictional data"
+    }
+  ],
+  "final": {
+    "sale": {
+      "id": 1,
+      "name": "S00001",
+      "state": "sale",
+      "partner_id": [
+        9,
+        "電商示範公司, 王先生（電商固定案場）"
+      ],
+      "partner_invoice_id": [
+        10,
+        "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+      ],
+      "partner_shipping_id": [
+        9,
+        "電商示範公司, 王先生（電商固定案場）"
+      ],
+      "invoice_ids": [
+        3,
+        1
+      ],
+      "order_line": [
+        1,
+        4
+      ],
+      "amount_total": 2205
+    },
+    "invoice": {
+      "id": 1,
+      "name": "INV/2026/00001",
+      "state": "posted",
+      "amount_total": 2205,
+      "amount_residual": 0,
+      "payment_state": "paid",
+      "uniform_state": "to invoice",
+      "ecpay_invoice_id": false,
+      "partner_id": [
+        10,
+        "王先生（電商固定案場）, 陳小姐（總公司帳單）"
+      ],
+      "line_ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "refund": {
+      "id": 3,
+      "name": "RINV/2026/00001",
+      "state": "posted",
+      "amount_total": 1050,
+      "amount_residual": 0,
+      "payment_state": "paid",
+      "uniform_state": "to invoice",
+      "IA_Allow_No": false,
+      "reversed_entry_id": [
+        1,
+        "INV/2026/00001"
+      ],
+      "line_ids": [
+        7,
+        10,
+        11
+      ]
+    },
+    "delivery": {
+      "id": 2,
+      "name": "WH/OUT/00001",
+      "state": "done",
+      "carrier_tracking_ref": false,
+      "sf_iuop_receiver_name": "林小姐（臨時案場）",
+      "sf_iuop_receiver_street": "臨時案場教學路50號",
+      "sf_iuop_receiver_preview": "林小姐（臨時案場）\n0400000050\n台灣\n台中市\n西屯區\n臨時案場教學路50號\nB棟3樓警衛室\n407\ntemporary-site@example.invalid"
+    },
+    "return_picking": {
+      "id": 3,
+      "name": "WH/IN/00002",
+      "state": "done"
+    },
+    "stock": {
+      "id": 2,
+      "qty_available": 9,
+      "free_qty": 9
+    },
+    "manual_quote": {
+      "id": 2,
+      "name": "S00002",
+      "state": "draft",
+      "picking_ids": [],
+      "invoice_ids": []
+    },
+    "payments": [
+      {
+        "id": 2,
+        "name": "PBNK1/2026/00002",
+        "payment_type": "outbound",
+        "amount": 1050,
+        "state": "paid",
+        "move_id": [
+          4,
+          "PBNK1/2026/00002 (撤銷對象： INV/2026/00001 ，原因： 教學：退回感測器1件，運費不退)"
+        ]
+      },
+      {
+        "id": 1,
+        "name": "PBNK1/2026/00001",
+        "payment_type": "inbound",
+        "amount": 2205,
+        "state": "paid",
+        "move_id": [
+          2,
+          "PBNK1/2026/00001 (S00001)"
+        ]
+      }
+    ],
+    "journal_checks": [
+      {
+        "move_id": 1,
+        "debit": 2205,
+        "credit": 2205,
+        "balanced": true
+      },
+      {
+        "move_id": 3,
+        "debit": 1050,
+        "credit": 1050,
+        "balanced": true
+      },
+      {
+        "move_id": 4,
+        "debit": 1050,
+        "credit": 1050,
+        "balanced": true
+      },
+      {
+        "move_id": 2,
+        "debit": 2205,
+        "credit": 2205,
+        "balanced": true
+      }
+    ],
+    "net_retained_amount": 1155
+  },
+  "verified_at": "2026-12-01T02:15:56.764Z",
+  "pdf_text_normalization": "NFKC for CJK compatibility glyphs, then whitespace removal",
+  "cleanup": {
+    "at": "2026-12-01T02:22:02.065578+00:00",
+    "isolated_job_removed": true,
+    "isolated_pods_removed": true,
+    "isolated_networkpolicy_removed": true
+  }
+}

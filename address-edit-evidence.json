@@ -1,0 +1,124 @@
+{
+  "captured_at": "2026-11-30T22:42:44.775Z",
+  "screenshots": [
+    {
+      "name": "23-address-sale-origin.jpg",
+      "title": "從銷售訂單產生送貨單",
+      "detail": "已確認銷售單；原客戶與收貨地址作為對照。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/23-address-sale-origin.jpg"
+    },
+    {
+      "name": "24-address-tw-reopened.jpg",
+      "title": "改電話、街道與縣市，儲存後重開",
+      "detail": "台中案場的電話、縣市、街道、樓層與郵遞區號均已保存。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/24-address-tw-reopened.jpg"
+    },
+    {
+      "name": "25-address-edit-again.jpg",
+      "title": "同一張單再改一次，再儲存重開",
+      "detail": "同一張單改成另一門牌與電話，重新載入後仍保留第二次輸入。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/25-address-edit-again.jpg"
+    },
+    {
+      "name": "26-address-country-clears-state.jpg",
+      "title": "換國家時，原台灣縣市自動清空",
+      "detail": "日本已選取，原台中市清空；電話、城市與街道仍須自行改成目的地資料。此圖尚未儲存。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/26-address-country-clears-state.jpg"
+    },
+    {
+      "name": "27-address-jp-saved.jpg",
+      "title": "日本示範地址已儲存並重開",
+      "detail": "日本電話、地址與 Email 已保存；示範資料不可用於真實寄件，亦未測日本物流建單。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/27-address-jp-saved.jpg"
+    },
+    {
+      "name": "28-address-kr-fields.jpg",
+      "title": "切換韓國，顯示道路與清關欄位",
+      "detail": "已保存韓國道路及建築號碼。清關證件留空；這是畫面驗收，尚不具備實際建單資料。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/28-address-kr-fields.jpg"
+    },
+    {
+      "name": "29-address-company-receiver.jpg",
+      "title": "公司收件：另填實際收件公司",
+      "detail": "本張單的公司收件名稱、電話與地址已保存，與銷售客戶分開。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/29-address-company-receiver.jpg"
+    },
+    {
+      "name": "30-address-use-original.jpg",
+      "title": "切回沿用原地址，核對區恢復原客戶",
+      "detail": "原客戶地址重新生效；自訂欄位值仍暫存，不會送出。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/30-address-use-original.jpg"
+    },
+    {
+      "name": "31-address-copy-original.jpg",
+      "title": "按「帶入原收貨地址再修改」",
+      "detail": "按鈕將原聯絡人的姓名、電話與地址複製到本張單；原聯絡人仍未改寫。",
+      "source": "isolated Odoo 18 + delivery_sf_iuop 18.0.1.2.0; same image as production SF release",
+      "data": "fictional tutorial fixtures",
+      "external_shipping_calls": 0,
+      "width": 1500,
+      "height": 1400,
+      "asset": "screenshots/31-address-copy-original.jpg"
+    }
+  ],
+  "checks": {
+    "twAddressSavedAndReopened": true,
+    "repeatedEditsSavedAndReopened": true,
+    "countryChangeClearsWrongState": true,
+    "jpAddressSavedAndReopened": true,
+    "krFieldsShownSavedAndReopened": true,
+    "companyReceiverSavedAndReopened": true,
+    "switchBackUsesOriginalAndRetainsCustom": true,
+    "customValuesReturnAfterModeToggle": true,
+    "copyOriginalAddressSaved": true,
+    "noContactCreated": true,
+    "originalContactAndSaleUnchanged": true,
+    "noSFRequest": true,
+    "realBrowserActions": true
+  },
+  "ui_errors": [],
+  "partner_count_before": 7,
+  "partner_count_after": 7,
+  "sale_id": 2,
+  "picking_id": 2
+}

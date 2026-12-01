@@ -1,0 +1,434 @@
+{
+  "tested_at_taipei": "2026-12-01 07:00–07:09",
+  "module_version": "18.0.1.2.0",
+  "sale": "S00975",
+  "picking": "WH/OUT/00832",
+  "label": {
+    "marker": "SF-ACCEPTANCE-20261130B",
+    "sale_id": 975,
+    "picking_id": 1293,
+    "booking_attempted": "2026-11-30T23:00:34.763956+00:00",
+    "label_attempts": [
+      {
+        "at": "2026-11-30T23:00:37.695465+00:00",
+        "attempt": 1,
+        "http": 200,
+        "content_type": "application/pdf",
+        "bytes": 151005,
+        "is_pdf": true,
+        "sha256": "57d6b2a365183046b036e7aef159aac5244bc396abdd7894efcfd1887f588582"
+      }
+    ],
+    "sf_label_pdf_obtained": true,
+    "locked_write_blocked": true,
+    "sf_cancellation_confirmed": true,
+    "cancel_completed_at": "2026-11-30T23:00:43.410519+00:00",
+    "edit_after_cancellation_passed": true
+  },
+  "pdf": {
+    "pdf_downloaded_before_cancel": true,
+    "page_count": 1,
+    "page_size_points": [
+      284,
+      426
+    ],
+    "approx_page_size_mm": [
+      100.2,
+      150.3
+    ],
+    "text_checks": {
+      "receiver_name": true,
+      "receiver_phone": true,
+      "receiver_street": true,
+      "receiver_address_extra": true,
+      "picking_reference": true,
+      "waybill_number": true
+    },
+    "rendered_and_visually_inspected": true,
+    "physical_printer_tested": false,
+    "waybill_cancelled": true
+  },
+  "fields": {
+    "at": "2026-11-30T23:04:56.283637+00:00",
+    "environment": "woow_prod",
+    "sale": "S00975",
+    "picking": "WH/OUT/00832",
+    "method": "authenticated Odoo API, separate write/read requests",
+    "browser_ui_tested": false,
+    "field_count": 16,
+    "fields": [
+      "mode",
+      "name",
+      "phone",
+      "kind",
+      "company",
+      "country_id",
+      "state_id",
+      "city",
+      "zip",
+      "street",
+      "street2",
+      "email",
+      "cert_type",
+      "cert_no",
+      "road",
+      "building"
+    ],
+    "steps": [
+      {
+        "fields": [
+          "mode"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "name"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "phone"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "kind"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "company"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "country_id",
+          "state_id"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "city"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "zip"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "street"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "street2"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "email"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "country_id",
+          "state_id"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "cert_type"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "cert_no"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "road"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "building"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "country_id",
+          "state_id",
+          "cert_type"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "country_id",
+          "state_id"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "phone",
+          "street",
+          "street2"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "mode"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "fields": [
+          "mode"
+        ],
+        "saved_and_read_back": true
+      },
+      {
+        "action": "copy_original",
+        "saved_and_read_back": true
+      }
+    ],
+    "original_values_restored": true,
+    "contact_count_before": 768,
+    "contact_count_after": 768,
+    "sale_and_original_contact_unchanged": true,
+    "sf_calls_in_field_test": 0
+  },
+  "preflight": {
+    "environment": "woow_prod",
+    "picking": "WH/OUT/00832",
+    "validation_kind": "production ORM, rollback; no browser",
+    "module_version": "18.0.1.2.0",
+    "routes": [
+      {
+        "country": "TW",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0005",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "CN",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "HK",
+        "carrier": "SF Express 標快+",
+        "settings_product_code": "INT0139",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false,
+        "blank_postcode_problems": [
+          "收件人: 缺少郵遞區號"
+        ]
+      },
+      {
+        "country": "MO",
+        "carrier": "SF Express 標快+",
+        "settings_product_code": "INT0139",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false,
+        "blank_postcode_problems": [
+          "收件人: 缺少郵遞區號"
+        ]
+      },
+      {
+        "country": "JP",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "KR",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [
+          "收件人: 寄往 KR 必須有證件類型與號碼（韓國個人清關編碼）",
+          "收件人: 寄往 KR 必須有道路名（regionFifth）",
+          "收件人: 寄往 KR 必須有建築編號（regionSixth）"
+        ],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "SG",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "MY",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "TH",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "VN",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "ID",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [
+          "收件人: 寄往 ID 必須有證件類型與號碼"
+        ],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "PH",
+        "carrier": "SF Express 標快+",
+        "settings_product_code": "INT0139",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "KH",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      },
+      {
+        "country": "MM",
+        "carrier": "SF Express",
+        "settings_product_code": "INT0008",
+        "without_customs_fields": [],
+        "with_synthetic_complete_fields": [],
+        "local_payload_built": true,
+        "real_address_validated": false,
+        "account_route_enabled_verified": false
+      }
+    ],
+    "checks": {
+      "country_onchange_clears_wrong_state": true,
+      "wrong_destination_carrier_blocked": true,
+      "missing_phone_blocked": true,
+      "missing_street_blocked": true,
+      "company_name_required": true,
+      "company_receiver_mapped": true,
+      "original_mode_retains_custom_values": true,
+      "copy_original_address": true,
+      "contacts_and_sale_unchanged": true
+    },
+    "sf_api_calls": 0,
+    "rolled_back": true
+  },
+  "cleanup": {
+    "at": "2026-11-30T23:08:54.066253+00:00",
+    "sale": "S00975",
+    "picking": "WH/OUT/00832",
+    "sf_cancellation_confirmed": true,
+    "sale_cancelled": true,
+    "picking_cancelled": true,
+    "cancelled_address_edit_blocked": true,
+    "test_customer_and_product_archived": true,
+    "stock_not_validated": true,
+    "invoices": 0,
+    "outgoing_emails": 0,
+    "production_browser_ui_tested": false
+  },
+  "browser": {
+    "production_ui_tested": false,
+    "reason": "Browser was at login; subsequent tool call reported no browser renderer connected. No session was fabricated."
+  },
+  "label_preview": {
+    "asset": "screenshots/32-sf-production-label-redacted.jpg",
+    "source": "actual SF production PDF rendered for inspection",
+    "account_identifier_and_waybill_barcodes_masked": true,
+    "shipment_cancelled": true,
+    "not_for_shipping": true
+  },
+  "not_tested": [
+    "physical printer",
+    "international booking with valid receiver and customs data",
+    "pickup",
+    "customs clearance",
+    "delivery confirmation"
+  ],
+  "later_browser_completion": {
+    "evidence": "production-browser-evidence.json",
+    "sale": "S00979",
+    "picking": "WH/OUT/00835",
+    "tested_at": "2026-12-01T00:04:47.251Z",
+    "production_browser_ui_tested": true
+  }
+}

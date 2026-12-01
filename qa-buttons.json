@@ -1,0 +1,27 @@
+{
+  "total_ui_screenshots": 88,
+  "new_button_screenshots": 5,
+  "lightbox": true,
+  "anchors": true,
+  "evidence": true,
+  "offline_evidence": true,
+  "responsive": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1440,
+      "scroll": 1440
+    }
+  ],
+  "javascript_errors": []
+}

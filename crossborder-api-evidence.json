@@ -1,0 +1,64 @@
+{
+  "tested_at_utc": "2026-12-01T00:18:08.301569+00:00",
+  "tested_at_taipei": "2026-12-01 08:18",
+  "environment": "SF production API, credentials loaded inside production Odoo",
+  "probes": [
+    {
+      "at": "2026-12-01T00:18:08.301569+00:00",
+      "label": "Product API authorization; catalog is not proof of account route entitlement",
+      "msg_type": "IPE_QUERY_PRODUCT_LIST",
+      "response": {
+        "success": false,
+        "code": "1004",
+        "message": "No permission",
+        "data": {}
+      }
+    },
+    {
+      "at": "2026-12-01T00:18:09.331624+00:00",
+      "label": "Taiwan to Japan hypothetical 0.5kg quote; no receiver or booking",
+      "msg_type": "IUOP_QUERY_FREIGHT",
+      "response": {
+        "success": false,
+        "code": "1004",
+        "message": "No permission",
+        "data": {}
+      }
+    },
+    {
+      "at": "2026-12-01T00:18:09.440309+00:00",
+      "label": "Pre-order validation API authorization; intentionally incomplete input",
+      "msg_type": "IUOP_PRE_ORDER",
+      "response": {
+        "success": false,
+        "code": "1004",
+        "message": "No permission",
+        "data": {}
+      }
+    }
+  ],
+  "create_order_calls": 0,
+  "pickup_requests": 0,
+  "odoo_business_record_changes": 0,
+  "what_is_proven": "The current API application is denied access to these three query/validation APIs.",
+  "what_is_not_proven": [
+    "Current cross-border create-order authorization",
+    "Current DDP eligibility",
+    "Any successful international waybill or delivery"
+  ],
+  "fixture_scope": "Freight query used a hypothetical 0.5kg TW-to-JP shipment and postal code; pre-order call intentionally omitted shipment fields to check API access only.",
+  "data_readiness": {
+    "pending_overseas_sales_order_found": false,
+    "eligible_product_with_declaration_fields_found": false
+  },
+  "needed_next": [
+    "A selected overseas recipient/order and real product data",
+    "Associate required query APIs, or use the existing create-order API for a controlled real-data test"
+  ],
+  "official_docs": {
+    "product": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=243",
+    "freight": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=85",
+    "pre_order": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=210",
+    "associate_api": "https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=181"
+  }
+}
