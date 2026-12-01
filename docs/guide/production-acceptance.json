@@ -423,5 +423,12 @@
     "pickup",
     "customs clearance",
     "delivery confirmation"
-  ]
+  ],
+  "later_browser_completion": {
+    "evidence": "production-browser-evidence.json",
+    "sale": "S00979",
+    "picking": "WH/OUT/00835",
+    "tested_at": "2026-12-01T00:04:47.251Z",
+    "production_browser_ui_tested": true
+  }
 }
