@@ -8,3 +8,5 @@ from . import test_sf_install
 from . import test_sf_receiver
 from . import test_sf_tracking
 from . import test_sf_portal
+
+from . import test_sf_buttons

@@ -14,13 +14,26 @@
             <button name="print_return_label" position="after">
                 <button name="action_sf_iuop_book" string="Order SF" type="object" class="oe_highlight"
                         invisible="picking_type_code != 'outgoing' or delivery_type != 'sf_iuop' or carrier_tracking_ref or state in ('draft', 'cancel')"/>
+                <button name="cancel_shipment" string="取消順豐運單" type="object"
+                        groups="stock.group_stock_user"
+                        confirm="這會向順豐申請取消本張運單，不會取消庫存送貨單或還原庫存。請等待順豐確認取消成功後，再修改未完成送貨單的地址及重新建單。確定繼續？"
+                        invisible="picking_type_code != 'outgoing' or delivery_type != 'sf_iuop' or not carrier_tracking_ref"/>
             </button>
             <xpath expr="//notebook" position="inside">
                 <page name="sf_iuop_shipping" string="順豐出貨" invisible="picking_type_code != 'outgoing'">
                     <field name="sf_iuop_receiver_locked" invisible="1"/>
                     <field name="sf_iuop_receiver_country_code" invisible="1"/>
                     <div class="alert alert-info" role="status" invisible="delivery_type == 'sf_iuop'">
-                        可先準備本張單的順豐收件資料。要使用順豐建單，請在下方選擇 SF Express (IUOP) 承運商；其他承運商不會使用本區的自訂地址。
+                        本張單尚未選擇順豐承運商，因此不會顯示 Order SF。請在完成庫存出貨前，於下方「承運商／運送方式」選擇 SF Express 或 SF Express 標快+，再填寫順豐收件資料；其他承運商不會使用本區的自訂地址。
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="state != 'done'">
+                        本張單已完成庫存出貨，因此不再顯示「核實／驗證」及「取消送貨單」，收件地址也已鎖定。若要撤銷庫存出貨，請依實際狀況走退貨流程。已有順豐單號時，上方「取消順豐運單」只處理物流運單，不會還原庫存。
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="state != 'cancel'">
+                        本張庫存送貨單已取消，不再提供 Order SF 或核實。若仍有順豐單號，請另按上方「取消順豐運單」確認物流取消；取消庫存單不代表順豐已取消。
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="delivery_type != 'sf_iuop' or state in ('draft', 'done', 'cancel')">
+                        Order SF 是建立物流運單；核實／驗證是完成庫存出貨。建單後 Order SF 會隱藏，並顯示「取消順豐運單」。若需要改址，請先取消順豐運單，確認成功後再修改地址並重新建單。
                     </div>
                     <div class="alert alert-info" role="status" invisible="state != 'draft'">
                         草稿可以填寫地址。請先加入出貨品項並按上方「標記為待辦」，之後才會顯示 Order SF；「核實／驗證」是完成庫存出貨的另一個動作。
