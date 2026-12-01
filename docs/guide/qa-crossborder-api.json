@@ -1,0 +1,26 @@
+{
+  "crossborder_response_count": 3,
+  "actual_waybills_created": 0,
+  "prior_ui_screenshots": 40,
+  "anchors_valid": true,
+  "standalone_evidence_embedded": true,
+  "responsive": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1440,
+      "scroll": 1440
+    }
+  ],
+  "javascript_errors": []
+}

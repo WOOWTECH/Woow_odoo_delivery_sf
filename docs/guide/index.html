@@ -27,6 +27,7 @@
    <a href="#overview" class="active">目前可以做什麼</a>
    <a href="#inline-receiver">新版：本單直接填址</a>
    <a href="#address-edit-screens">地址編輯實拍</a>
+   <a href="#crossborder-live-check">跨境接口實測與待辦</a>
    <a href="#production-browser">正式站逐欄操作實拍</a>
    <a href="#production-acceptance">正式站驗收與面單</a>
  <a href="#site-delivery">原生案場與收貨地址</a>
@@ -107,6 +108,20 @@
 <article class="walkthrough"><h3>切回原收貨地址</h3><p>選「沿用送貨單的收貨地址」後儲存。下方「建單前核對」會恢復原聯絡人；先前自訂的值仍暫存，切回自訂模式可以再看到。</p><figure class="real-shot"><a class="shot-link" href="screenshots/30-address-use-original.jpg" data-lightbox aria-label="放大實拍：切回沿用原地址，核對區恢復原客戶"><img src="screenshots/30-address-use-original.jpg" alt="Odoo 18 隔離環境實拍：切回沿用原地址，核對區恢復原客戶" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>切回沿用原地址，核對區恢復原客戶</strong><span>原客戶地址重新生效；自訂欄位值仍暫存，不會送出。</span></figcaption></figure></article>
 <article class="walkthrough"><h3>需要重填時先帶入原地址</h3><p>在自訂模式按「帶入原收貨地址再修改」，會用原聯絡人的資料覆蓋本張單的自訂欄位，再由你修改。這不是復原上一步；按之前先確認是否要保留目前自訂內容。</p><figure class="real-shot"><a class="shot-link" href="screenshots/31-address-copy-original.jpg" data-lightbox aria-label="放大實拍：按「帶入原收貨地址再修改」"><img src="screenshots/31-address-copy-original.jpg" alt="Odoo 18 隔離環境實拍：按「帶入原收貨地址再修改」" width="1500" height="1400" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>按「帶入原收貨地址再修改」</strong><span>按鈕將原聯絡人的姓名、電話與地址複製到本張單；原聯絡人仍未改寫。</span></figcaption></figure></article>
 <div class="callout"><h3>這組操作已核對的結果</h3><p>電話、街道、樓層、縣市、國家、公司名稱、Email，以及韓國道路／建築號碼，都透過真實瀏覽器編輯與儲存，重新載入後核對。換國家時原縣市正確清空；切換原地址與自訂模式會保留自訂值；帶入原地址按鈕也已實測。</p><p>整個過程沒有新增聯絡人、改寫原客戶地址或改動銷售單的客戶、發票地址、收貨地址。畫面中的「建單前核對」是這張單實際會使用的收件資料，送出前請逐項檢查。</p><p><a href="address-edit-evidence.json" target="_blank" rel="noopener">查看本組截圖與驗證紀錄</a></p></div>
+</section>
+
+<section class="section" id="crossborder-live-check">
+ <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Cross-border API · 2026.12.01</p><h2>跨境接口實測：目前卡在哪裡？</h2></div></div>
+ <p class="section-intro">已於台灣時間 <strong>2026 年 12 月 1 日 08:18</strong>，使用正式 Odoo 內的順豐帳號，向順豐正式閘道實際呼叫三個接口。三者都回覆 <strong>1004／No permission</strong>，表示目前應用無權使用這三個接口。</p>
+ <div class="table-wrap"><table><caption>本次是真實順豐 API 回覆，沒有建立物流訂單</caption><thead><tr><th>檢查方式</th><th>API</th><th>正式回覆</th></tr></thead><tbody>
+ <tr><th>國際產品查詢</th><td><code>IPE_QUERY_PRODUCT_LIST</code></td><td>1004／No permission</td></tr>
+ <tr><th>台灣寄日本運費試算</th><td><code>IUOP_QUERY_FREIGHT</code></td><td>1004／No permission</td></tr>
+ <tr><th>預建單校驗</th><td><code>IUOP_PRE_ORDER</code></td><td>1004／No permission</td></tr>
+ </tbody></table></div>
+ <div class="callout"><h3>這個結果能證明什麼？</h3><p>能確認目前 API 應用缺少上述查詢與校驗權限。<strong>不能把 1004 解讀成國際路線一定不可寄，也不能證明 DDP 已開通或未開通。</strong>既有 <code>IUOP_CREATE_ORDER</code> 曾完成台灣境內建單；各 API 權限分開，國際建單仍需用選定的真實資料驗收。</p><p>運費查詢使用假設的 0.5 kg 台灣寄日本情境；預建單僅送必要帳號識別與不完整測試內容，以確認接口權限。這輪沒有送出建立運單請求、沒有預約攬件，也沒有修改正式單據或承運商設定。</p></div>
+ <article class="walkthrough"><h3>讓順豐窗口核對的明確項目</h3><ol class="instruction-list"><li>登入順豐開放平台，在<strong>應用列表 → 既有應用 → 詳情</strong>檢查已關聯 API。依<a href="https://openapi-portal.sf.global/document?firstMenu=GUIDE&amp;secondMenu=181" target="_blank" rel="noopener">官方關聯 API 指引</a>，確認上表三項是否可申請與已審批。</li><li>提供測試時間、API 名稱與 <strong>1004／No permission</strong>，請窗口確認要在應用端關聯，還是需要業務另外開通。不要傳送 App Secret 或 AES Key。</li><li>另核對台灣出口的 <strong>INT0008</strong>、港澳菲 <strong>INT0139</strong> 是否開通，以及寄方付稅的 DDP／稅金月結資格。歷史香港 <strong>123296</strong>、日本 <strong>123014</strong> 是 11 月 27 日的回覆，本輪沒有重新確認解除與否。</li></ol></article>
+ <article class="walkthrough"><h3>下一筆跨境實單還缺的資料</h3><p>本次盤點沒有找到待出貨海外銷售單，也沒有找到已填妥英文申報品名、重量、原產地、HS Code 與套件尺寸的可銷售實體商品。先選一筆確定可供驗收的收件資料與商品，填入真實值，才能做正常建單及面單核對。</p><ul><li>收件：國家、收件人、電話、完整地址、郵遞區號與必要 Email；依目的地補清關資料。</li><li>商品：正確英文品名、原產地、重量、包裝尺寸、實際申報價值及適用 HS Code。</li><li>驗收：選正確承運商，確認寄方付稅設定，取得國際運單後核對面單，再確認取消測試運單。</li></ul><p>這些資料不可用虛構姓名、電話、證件或任意申報值代替。港澳郵遞區號留空被本套件擋下的問題，也仍需確認正確處理方式。</p></article>
+ <p class="caption"><a href="crossborder-api-evidence.json" target="_blank" rel="noopener">查看三次正式接口回覆與驗收範圍</a> · <a href="#production-browser">查看已完成的正式站地址畫面驗收</a></p>
 </section>
 
 <section class="section" id="production-browser">

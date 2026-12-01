@@ -21,6 +21,8 @@ WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`de
 
 [公開操作教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 40 張 Odoo 介面實拍（31 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽及驗收證據；本庫與 Gitea main 同步維護。
 
+**跨境最新狀態：** 2026-12-01 已用正式帳號實呼叫產品查詢、運費試算及預建單校驗，三者均回覆 `1004 / No permission`。此結果只確認這三個 API 的權限不足，不能代表跨境建單或 DDP 已驗收；詳見[正式接口實測](docs/跨境接口實測_2026-12-01.md)。
+
 ## 與 `mommy_delivery_sf` 的關係
 
 這是**獨立重寫**的模組，不依賴、也不包含任何 `mommy_*`（Qingdao Ohm，OPL-1）廠商程式碼：
