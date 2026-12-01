@@ -33,6 +33,7 @@
 <a href="#flow-fulfillment">揀貨、順豐與出庫</a>
 <a href="#flow-invoicing">發票、電子發票與收款</a>
 <a href="#flow-returns">退貨、折讓與退款</a>
+<a href="#customer-tracking">客戶自己查訂單與貨況</a>
 <a href="#flow-troubleshooting">常見問題與教學 PDF</a>
 <a href="#inline-receiver">新版：本單直接填址</a>
    <a href="#address-edit-screens">地址編輯實拍</a>
@@ -59,7 +60,7 @@
  <div class="hero-copy">
   <div class="eyebrow">Woowtech × SF Express</div>
   <h1>從電商下單，<br>到出貨、開票與收款。</h1>
-  <p class="lead">從電商或業務報價開始，串起銷售訂單、案場地址、順豐、庫存、發票、收款與退貨。共 77 張 Odoo 18 實拍（68 張隔離環境、9 張正式站），另有 1 張正式順豐面單預覽與 2 份教學 PDF。跨境寄送仍保留實際權限與驗收限制。</p>
+  <p class="lead">從電商或業務報價開始，串起銷售訂單、案場地址、順豐、庫存、發票、收款與退貨，並讓客戶自行查件。共 83 張 Odoo 18 操作截圖（74 張隔離環境、9 張正式站，含明確標示的模擬貨況畫面），另有 1 張正式順豐面單預覽與 2 份教學 PDF。跨境寄送仍保留實際權限與驗收限制。</p>
   <p class="script">Ready to ship.</p>
   <div class="hero-links"><a class="btn primary" href="#inline-receiver">看本單直接填址</a><a class="btn secondary" href="#daily">查看出貨步驟</a><a class="btn secondary" href="#routes">查目的地條件</a></div>
   <p class="source-line">正式站目前版本：<strong>delivery_sf_iuop 18.0.1.2.0</strong><br>2026.11.30 22:13（台灣時間）已升級，重新整理 Odoo 即可使用<br>本頁整合你標記的後續對話；不是舊版 mommy_delivery_sf 的操作手冊。</p>
@@ -105,6 +106,26 @@
 <div class="flow-entry"><a class="btn secondary" href="fullflow-evidence.json" target="_blank" rel="noopener">查看全流程驗收證據</a><a class="btn secondary" href="demo-invoice.pdf" target="_blank" rel="noopener">下載教學會計發票 PDF</a><a class="btn secondary" href="demo-delivery-note.pdf" target="_blank" rel="noopener">下載教學送貨單 PDF</a></div>
 <p class="caption">下載檔全為隔離教學資料，不能用於實際出貨、報帳或申報；送貨單不是順豐面單，會計發票不是統一發票證明聯。</p>
 <p>原生功能參考：<a href="https://www.odoo.com/documentation/18.0/applications/websites/ecommerce/order_handling.html" target="_blank" rel="noopener">電商訂單處理</a>、<a href="https://www.odoo.com/documentation/18.0/applications/finance/payment_providers/wire_transfer.html" target="_blank" rel="noopener">電匯付款</a>、<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/invoicing/invoicing_policy.html" target="_blank" rel="noopener">開票政策</a>、<a href="https://www.odoo.com/documentation/18.0/applications/finance/accounting/payments/forecast.html" target="_blank" rel="noopener">付款與暫收款項</a>、<a href="https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/returns.html" target="_blank" rel="noopener">退貨與退款</a>。實際按鈕與欄位以本次原生介面實拍及正式站權限為準。</p></section>
+
+<section class="section" id="customer-tracking">
+<div class="section-heading"><p class="eyebrow">Customer Portal</p><h2>客戶自己查看訂單、送貨單與順豐貨況</h2></div>
+<p>電商或業務建立的銷售訂單，都使用同一個客戶入口。套件 18.0.1.3.0 列出全部分批出貨，逐張顯示實際案場地址。</p>
+<p><strong>正式站已上線：</strong>2026-12-01 11:52（台灣時間）確認套件已升級至 18.0.1.3.0。以既有已取消測試訂單完成正式瀏覽器的訂單卡片、送貨詳情、PDF、手機版與無權限拒絕驗收。下方六張操作圖來自隔離環境；本站真實貨況同步仍受順豐接口權限限制。<a href="production-portal-evidence.json" download>正式站驗收證據</a></p>
+<div class="callout"><strong>目前正式帳號的能力</strong><p>可查看送貨資料、順豐單號及官方查件連結。2026-12-01 正式路由查詢回覆 <code>1004 / No permission</code>，本站尚未能同步真實物流節點；最新貨況請按「到順豐官網查最新貨況」。下方時間軸展示使用明確標示的模擬資料。</p></div>
+<ol class="steps"><li><strong>登入網站。</strong>前往 <a href="https://aiot.woowtech.io/my" target="_blank" rel="noopener noreferrer">WoowTech 我的帳戶</a>，使用該訂單客戶的帳號。</li><li><strong>選擇銷售訂單。</strong>點開自己的訂單；已有有效訂單分享連結者，也可從該連結進入。</li><li><strong>找到「順豐出貨與貨況」。</strong>同一張訂單分批送往 A、B 案場時，每張送貨單各自列出收件人、地址與單號。</li><li><strong>查看送貨明細。</strong>點「查看送貨明細與貨況」，核對本次商品數量，下載 Odoo 送貨單 PDF。</li><li><strong>查最新貨況。</strong>點「到順豐官網查最新貨況」，依順豐指示輸入電話末四碼或登入驗證。尚無單號時顯示等待出貨安排。</li></ol>
+<div class="table-wrap"><table><thead><tr><th>畫面資訊</th><th>代表什麼</th></tr></thead><tbody><tr><td>備貨中</td><td>倉庫正在處理這張送貨單。</td></tr><tr><td>倉庫已出貨</td><td>Odoo 出庫完成，不等於順豐已收件或客戶已簽收。</td></tr><tr><td>已有單號、尚無貨況</td><td>可拿單號到順豐查件，不能據此推定包裹已在運送途中。</td></tr><tr><td>最近貨況／時間軸</td><td>取得順豐資料後才顯示，附物流節點當地時間與本站最後成功同步時間。</td></tr><tr><td>無法同步／上次紀錄</td><td>查詢失敗時保留舊紀錄並提示可能不是最新，請查順豐官網。</td></tr><tr><td>已取消</td><td>不顯示有效查件單號；重建運單時不沿用舊貨況。</td></tr></tbody></table></div>
+<h3>實拍：同一訂單分送兩個案場</h3><p>以下六張均在隔離 Odoo 使用虛構客戶及示範單號操作。A 案場已出庫 1 件，B 案場備貨 2 件；商店範本電話、幣別與稅率不是你們正式營運設定。</p>
+<figure class="real-shot"><a class="shot-link" href="screenshots/79-portal-account.jpg" data-lightbox aria-label="放大：客戶登入後進入我的帳戶"><img src="screenshots/79-portal-account.jpg" alt="客戶登入後進入我的帳戶" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>客戶登入後進入我的帳戶</strong><span>使用教學客戶帳號實際登入，從銷售訂單入口查看自己的訂單。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/80-portal-orders.jpg" data-lightbox aria-label="放大：我的銷售訂單"><img src="screenshots/80-portal-orders.jpg" alt="我的銷售訂單" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>我的銷售訂單</strong><span>訂單清單由原生客戶權限篩選，不能只輸入他人的訂單編號查件。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/81-portal-split-deliveries.jpg" data-lightbox aria-label="放大：同一訂單分兩次送到不同案場"><img src="screenshots/81-portal-split-deliveries.jpg" alt="同一訂單分兩次送到不同案場" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>同一訂單分兩次送到不同案場</strong><span>A 案場已出庫 1 件且有示範單號；B 案場仍在備貨 2 件。地址分別屬於各張送貨單。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/82-portal-delivery-detail.jpg" data-lightbox aria-label="放大：送貨明細、實際地址與順豐查件"><img src="screenshots/82-portal-delivery-detail.jpg" alt="送貨明細、實際地址與順豐查件" width="1440" height="1100" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>送貨明細、實際地址與順豐查件</strong><span>尚無接口貨況時清楚提示，仍可查看示範單號、下載 Odoo 送貨單並前往順豐官網。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/83-portal-mobile.jpg" data-lightbox aria-label="放大：手機也能查看本次出貨"><img src="screenshots/83-portal-mobile.jpg" alt="手機也能查看本次出貨" width="390" height="1000" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>手機也能查看本次出貨</strong><span>客戶手機上的送貨明細、地址與查件按鈕；示範資料不是真實物流。</span></figcaption></figure>
+<figure class="real-shot"><a class="shot-link" href="screenshots/84-portal-tracking-example.jpg" data-lightbox aria-label="放大：接口開通後的貨況呈現（模擬資料）"><img src="screenshots/84-portal-tracking-example.jpg" alt="接口開通後的貨況呈現（模擬資料）" width="1440" height="1464" loading="lazy" decoding="async"><span class="shot-zoom">點圖放大</span></a><figcaption><strong>接口開通後的貨況呈現（模擬資料）</strong><span>這張是注入明確標示「模擬貨況」的隔離資料，驗證時間軸畫面；正式帳號目前仍回 No permission，不能當作真實簽收證據。</span></figcaption></figure>
+<h3>客戶看不到訂單時</h3><p>先確認登入帳號與銷售訂單上的客戶聯絡人一致。內部人員可在「聯絡人」選取客戶，核對 Email，再使用「授予入口網站存取權」；此操作會寄邀請信，請由負責人執行。訪客結帳依網站設定使用訂單確認信或後續建立帳號。訂單編號本身不能取代登入或有效分享權限。</p>
+<p>客戶頁提供查詢；改址由出貨人員在後台處理，已有順豐運單時仍須先確認取消成功，才能改址重建。此頁不提供內部託運面單網址、清關證號或接口金鑰。</p>
+<details><summary>管理員：開通貨況同步與驗收範圍</summary><p>向順豐申請應用的 <code>GTS_QUERY_TRACK</code> 權限，並確認路由推送與補充查詢的使用方式。本版實作查詢快取，尚未實作接收順豐主動推送的 webhook。開通後可在送貨單「順豐出貨」按「同步順豐貨況」。承運商補充排程預設關閉；啟用後補查近 90 天運單，每張最多每 12 小時一次，客戶開網頁不呼叫順豐。</p><p>本次通過 170 項 Odoo 測試：兩名客戶隔離、匿名與分享連結、送貨單／PDF 權限、分批單、取消／換單及文字跳脫。瀏覽器登入、導覽、PDF 與手機版已實測。正式帳號僅使用歷史自有運單做只讀接口探測，未新增派送。</p></details>
+<p><a href="portal-browser-evidence.json" download>下載客戶入口驗收證據</a> · <a href="https://www.odoo.com/documentation/18.0/applications/general/users/portal.html" target="_blank" rel="noopener noreferrer">Odoo 18 入口網站權限</a> · <a href="https://openapi-portal.sf.global/document?firstMenu=API&amp;secondMenu=145" target="_blank" rel="noopener noreferrer">順豐官方路由接口</a></p>
+</section>
 
 <section class="section" id="inline-receiver">
  <div class="section-heading"><span class="icon-tile" data-icon="clipboard-check-outline"></span><div><p class="eyebrow">Module 18.0.1.2.0 · Per-delivery Address</p><h2>新版：送貨單直接填本次順豐地址</h2></div></div>

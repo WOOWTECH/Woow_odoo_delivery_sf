@@ -1,0 +1,101 @@
+{
+  "environment": "isolated production image plus delivery_sf_iuop 18.0.1.3.0",
+  "real_sf_calls_during_browser_test": 0,
+  "production_business_mutations": 0,
+  "mock_route_timeline": true,
+  "checks": {
+    "login": true,
+    "order_navigation": true,
+    "two_split_sites": true,
+    "delivery_detail": true,
+    "pdf_download": true,
+    "external_tracking_link": true,
+    "no_referrer": true,
+    "anonymous_denied": true,
+    "mobile_no_overflow": true,
+    "escaped_http_tests": true
+  },
+  "screenshots": [
+    {
+      "filename": "79-portal-account.jpg",
+      "asset": "screenshots/79-portal-account.jpg",
+      "title": "客戶登入後進入我的帳戶",
+      "detail": "使用教學客戶帳號實際登入，從銷售訂單入口查看自己的訂單。",
+      "environment": "isolated; fictional customer and waybill",
+      "captured_at": "2026-12-01T03:25:15.404Z",
+      "sha256": "bc3b2aff90a8c706476cdf04faed960dba5babf8464f676e4f322dffcee7cc1c",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "filename": "80-portal-orders.jpg",
+      "asset": "screenshots/80-portal-orders.jpg",
+      "title": "我的銷售訂單",
+      "detail": "訂單清單由原生客戶權限篩選，不能只輸入他人的訂單編號查件。",
+      "environment": "isolated; fictional customer and waybill",
+      "captured_at": "2026-12-01T03:25:16.494Z",
+      "sha256": "a93cf851078f4c245a4da6ad2820d9b68ca74bb3868694f1533d38c2d40411f3",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "filename": "81-portal-split-deliveries.jpg",
+      "asset": "screenshots/81-portal-split-deliveries.jpg",
+      "title": "同一訂單分兩次送到不同案場",
+      "detail": "A 案場已出庫 1 件且有示範單號；B 案場仍在備貨 2 件。地址分別屬於各張送貨單。",
+      "environment": "isolated; fictional customer and waybill",
+      "captured_at": "2026-12-01T03:25:17.831Z",
+      "sha256": "b1eef0b7d977849011caefa494d68acf50cb86d6079703dde6bdad89f25f1fbe",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "filename": "82-portal-delivery-detail.jpg",
+      "asset": "screenshots/82-portal-delivery-detail.jpg",
+      "title": "送貨明細、實際地址與順豐查件",
+      "detail": "尚無接口貨況時清楚提示，仍可查看示範單號、下載 Odoo 送貨單並前往順豐官網。",
+      "environment": "isolated; fictional customer and waybill",
+      "captured_at": "2026-12-01T03:25:19.059Z",
+      "sha256": "e13046375933698e92069f3fe0432a3d47536aeda6a7fd0e9d8cb01a138c4765",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "filename": "83-portal-mobile.jpg",
+      "asset": "screenshots/83-portal-mobile.jpg",
+      "title": "手機也能查看本次出貨",
+      "detail": "客戶手機上的送貨明細、地址與查件按鈕；示範資料不是真實物流。",
+      "environment": "isolated; fictional customer and waybill",
+      "captured_at": "2026-12-01T03:25:22.544Z",
+      "sha256": "65b704627483617aa56674826965001b9b99848f0e974566a6a4c1d7efb3e8a0",
+      "width": 390,
+      "height": 1000
+    },
+    {
+      "filename": "84-portal-tracking-example.jpg",
+      "asset": "screenshots/84-portal-tracking-example.jpg",
+      "title": "接口開通後的貨況呈現（模擬資料）",
+      "detail": "這張是注入明確標示「模擬貨況」的隔離資料，驗證時間軸畫面；正式帳號目前仍回 No permission，不能當作真實簽收證據。",
+      "environment": "isolated; fictional customer and waybill",
+      "captured_at": "2026-12-01T03:27:55.371Z",
+      "sha256": "b26202d7f7f633f24e88621c9488a3e34e56c699145f15a78cc814e5fa01b642",
+      "width": 1440,
+      "height": 1464
+    }
+  ],
+  "javascript_errors": [],
+  "addon_tests": {
+    "tests": 170,
+    "failures": 0,
+    "errors": 0
+  },
+  "production_api_probe": {
+    "date": "2026-12-01",
+    "msg_type": "GTS_QUERY_TRACK",
+    "sample": "previously cancelled company-owned test waybill",
+    "gateway_code": "1004",
+    "message": "No permission",
+    "business_mutations": 0,
+    "new_shipments": 0
+  }
+}

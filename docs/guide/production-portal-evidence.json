@@ -1,0 +1,26 @@
+{
+  "module_version": "18.0.1.3.0",
+  "module_state": "installed",
+  "picking_state": "cancel",
+  "pending_modules": 0,
+  "tracking_sync_enabled": 0,
+  "templates": true,
+  "verified_at": "2026-12-01T03:52:00.343Z",
+  "environment": "production",
+  "test_record": "existing owned cancelled acceptance order; no business data modified",
+  "browser": {
+    "native_order": true,
+    "delivery_cards": 1,
+    "detail": true,
+    "pdf_download": true,
+    "cancelled_waybill_link_hidden": true,
+    "mobile_no_overflow": true,
+    "no_token_denied": true,
+    "invalid_token_denied": true,
+    "mismatched_picking_denied": true,
+    "pdf_without_token_denied": true,
+    "private_headers": true,
+    "health_200": true,
+    "javascript_errors": []
+  }
+}

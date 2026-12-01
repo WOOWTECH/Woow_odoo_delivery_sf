@@ -19,7 +19,7 @@ WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`de
 
 **2026-12-01 已完成正式站逐欄瀏覽器驗收。** 在 S00979／WH/OUT/00835 實際確認銷售單，修改 16 個欄位並完成 20 次儲存／重開；9 張正式站實拍與[完整驗收紀錄](docs/正式站瀏覽器驗收_2026-12-01.md)已補入教學。測試單已取消、臨時帳號停用。
 
-[公開操作教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 77 張 Odoo 介面實拍（68 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽、2 份教學 PDF 及驗收證據；本庫與 Gitea main 同步維護。
+[公開操作教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 83 張 Odoo 介面實拍（74 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽、2 份教學 PDF 及驗收證據；本庫與 Gitea main 同步維護。
 
 **完整營運流程：** 已新增電商購物車與結帳、分開帳單與送貨地址、手動報價、庫存保留與扣帳、發票過帳、收付款及部分退貨折讓的 37 張實拍，詳見[全流程驗收](docs/電商到出貨發票全流程_2026-12-01.md)。全部新增帳務與庫存操作均在隔離環境完成。
 
@@ -68,7 +68,7 @@ tools/                       測試執行腳本
 
 ```bash
 tools/run_pure_tests.sh      # 不需要 Odoo：規則 58 項＋連線層 15 項（對假的順豐閘道）
-tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 157 項（預設資料庫 dsi_dev）
+tools/run_odoo_tests.sh      # 隔離 Odoo 18＋內嵌 PostgreSQL，全部 170 項（預設資料庫 dsi_dev）
 SF_TEST_DB=dsi_x tools/run_odoo_tests.sh   # 資料庫不存在就「全新安裝」，存在就「升級」
 ```
 
@@ -85,8 +85,12 @@ SF_TEST_DB=dsi_x tools/run_odoo_tests.sh   # 資料庫不存在就「全新安�
 
 ### 客戶前台查件（18.0.1.3.0）
 
+**正式站已於 2026-12-01 11:52（台灣時間）完成升級與瀏覽器驗證。** 操作、權限、API 限制及部署證據見[客戶前台查件說明](docs/客戶前台查件_18.0.1.3.0.md)。
+
 客戶登入網站 → 我的帳戶 → 銷售訂單 → 開啟訂單，在「順豐出貨與貨況」查看全部分批送貨單。每張送貨單提供實際收貨地址、商品明細、順豐單號、Odoo 送貨單 PDF 與官方查件連結；沿用原生訂單權限及有效分享連結。客戶不會取得託運面單網址、清關證號或接口金鑰。
 
 順豐路由查詢 `GTS_QUERY_TRACK` 可由庫存人員同步，並保存對外貨況與時間。承運商的補充排程同步預設關閉；依順豐文件，先確認路由推送／查詢權限與使用方式後再啟用（近 90 天運單、每 12 小時補查）。網站瀏覽不呼叫順豐，查詢失敗會保留上次紀錄並標示非最新；取消或更換運單會清除舊貨況。倉庫已出貨不等於物流簽收。
 
 2026-12-01 正式帳號只讀查詢歷史自有運單回覆 `1004 / No permission`；目前客戶可由官方連結查件，不能宣稱本站已取得即時貨況。官方契約：[路由查詢](https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=145)。
+
+客戶操作六張實拍、分批不同案場、手機版、PDF 下載與權限說明見[客戶前台查件教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#customer-tracking)。貨況時間軸範例使用明確標示的模擬資料，並非正式順豐回覆。
