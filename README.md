@@ -23,7 +23,7 @@ WoowTech 的 Odoo 18 ↔ 順豐速運（SF Express）出貨整合：模組 **`de
 
 **2026-12-01 已完成正式站逐欄瀏覽器驗收。** 在 S00979／WH/OUT/00835 實際確認銷售單，修改 16 個欄位並完成 20 次儲存／重開；9 張正式站實拍與[完整驗收紀錄](docs/正式站瀏覽器驗收_2026-12-01.md)已補入教學。測試單已取消、臨時帳號停用。
 
-[公開操作教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 89 張 Odoo 介面實拍（80 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽、2 份教學 PDF 及驗收證據；本庫與 Gitea main 同步維護。
+[公開操作教學](https://woowtech.github.io/Woow_odoo_delivery_sf/#production-browser) 與 [完整教學原始檔](docs/guide/index.html) 包含 89 張 Odoo 介面實拍（80 張隔離環境、9 張正式站）、1 張已遮蔽的正式順豐面單預覽、2 份教學 PDF 及驗收證據；本庫與 Gitea main 同步維護。
 
 **完整營運流程：** 已新增電商購物車與結帳、分開帳單與送貨地址、手動報價、庫存保留與扣帳、發票過帳、收付款及部分退貨折讓的 37 張實拍，詳見[全流程驗收](docs/電商到出貨發票全流程_2026-12-01.md)。全部新增帳務與庫存操作均在隔離環境完成。
 
@@ -97,4 +97,4 @@ SF_TEST_DB=dsi_x tools/run_odoo_tests.sh   # 資料庫不存在就「全新安�
 
 2026-12-01 正式帳號只讀查詢歷史自有運單回覆 `1004 / No permission`；目前客戶可由官方連結查件，不能宣稱本站已取得即時貨況。官方契約：[路由查詢](https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=145)。
 
-客戶操作六張實拍、分批不同案場、手機版、PDF 下載與權限說明見[客戶前台查件教學](https://woowtech-odoo-sf-guide-20261130.toypark1234.chatgpt.site/#customer-tracking)。貨況時間軸範例使用明確標示的模擬資料，並非正式順豐回覆。
+客戶操作六張實拍、分批不同案場、手機版、PDF 下載與權限說明見[客戶前台查件教學](https://woowtech.github.io/Woow_odoo_delivery_sf/#customer-tracking)。貨況時間軸範例使用明確標示的模擬資料，並非正式順豐回覆。
