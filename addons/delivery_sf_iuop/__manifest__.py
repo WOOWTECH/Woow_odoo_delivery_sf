@@ -23,7 +23,7 @@ Independent of any other SF module: it depends on Odoo's own delivery modules on
     'author': "WoowTech",
     'website': "https://woowtech.com",
     'category': 'Inventory/Delivery',
-    'version': '18.0.1.3.1',
+    'version': '18.0.1.3.2',
     'license': 'LGPL-3',
     'depends': ['stock_delivery', 'sale_stock'],
     'data': [

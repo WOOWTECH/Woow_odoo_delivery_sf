@@ -119,7 +119,7 @@ class StockPicking(models.Model):
             'name': picking.name, 'warehouse_status': warehouse,
             'cancelled': picking.state == 'cancel',
             'waybill': picking.carrier_tracking_ref if picking.state != 'cancel' else False,
-            'tracking_url': picking.carrier_tracking_url if picking.state != 'cancel' else False,
+            'tracking_url': picking.carrier_id.sf_iuop_get_tracking_link(picking) if picking.state != 'cancel' and picking.carrier_tracking_ref else False,
             'receiver': receiver, 'address': address,
             'detail_url': base + token_query, 'pdf_url': base + '/pdf' + token_query,
             'events': events, 'result': picking.sf_iuop_tracking_result,

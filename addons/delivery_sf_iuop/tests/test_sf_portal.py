@@ -35,6 +35,8 @@ class TestSfPortal(HttpCase):
         self.authenticate(self.users[0].login,'sf-portal-test-only')
         r=self.url_open(self.url());self.assertEqual(r.status_code,200)
         self.assertIn('SF-TEST-alpha',r.text);self.assertIn('Test site alpha',r.text)
+        self.assertIn('https://htm.sf-express.com/tw/tc/dynamic_function/waybill/',r.text)
+        self.assertIn('請複製上方順豐單號',r.text)
         self.assertNotIn('PRIVATE-CERT',r.text);self.assertNotIn('PRIVATE-LABEL',r.text)
         self.assertEqual(r.headers['Cache-Control'],'private, no-store')
         self.assertEqual(self.url_open(self.url(1)).status_code,404)

@@ -23,6 +23,12 @@
                 <page name="sf_iuop_shipping" string="順豐出貨" invisible="picking_type_code != 'outgoing'">
                     <field name="sf_iuop_receiver_locked" invisible="1"/>
                     <field name="sf_iuop_receiver_country_code" invisible="1"/>
+                    <group string="順豐運單資訊" invisible="delivery_type != 'sf_iuop' or not carrier_tracking_ref">
+                        <field name="carrier_tracking_ref" string="順豐運單號" readonly="1"/>
+                        <field name="sf_iuop_label_url" string="順豐貨單資訊貼紙" widget="url" text="開啟／列印順豐面單" readonly="1" invisible="not sf_iuop_label_url"/>
+                        <div invisible="sf_iuop_label_url">順豐尚未回傳面單連結，請至順豐商家平台查詢。</div>
+                        <div><a href="https://icas.sf.global/#/?from=https%3A%2F%2Fiuop.sf.global%2F%23%2Flogining%3FredirectPath%3D%2Faduit-home-page&amp;sysCode=IUOP&amp;lang=zh-HK&amp;siteCountryCode=TW" target="_blank" rel="noopener noreferrer">開啟順豐商家平台（可能需要登入）</a></div>
+                    </group>
                     <div class="alert alert-info" role="status" invisible="delivery_type == 'sf_iuop'">
                         本張單尚未選擇順豐承運商，因此不會顯示 Order SF。請在完成庫存出貨前，於下方「承運商／運送方式」選擇 SF Express 或 SF Express 標快+，再填寫順豐收件資料；其他承運商不會使用本區的自訂地址。
                     </div>

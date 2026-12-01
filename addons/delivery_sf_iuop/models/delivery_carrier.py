@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
 import re
-from urllib.parse import quote
 
 import pytz
 from markupsafe import Markup
@@ -18,8 +17,8 @@ _logger = logging.getLogger(__name__)
 # warehouse users can still book and cancel shipments without ever seeing them.
 CREDENTIAL_GROUP = 'stock.group_stock_manager'
 
-# Where a customer follows an international SF waybill (the waybill number is appended)
-TRACKING_URL = "https://www.sf-international.com/tw/tc/dynamic_function/waybill/#search/bill-number/"
+# Official Taiwan tracking page. Enter the waybill there; do not assume an unsupported deep link.
+TRACKING_URL = "https://htm.sf-express.com/tw/tc/dynamic_function/waybill/"
 
 PICKUP_TYPES = [
     ('0', 'Drop off at an SF point / arrange the courier yourself (服務點自寄)'),
@@ -105,7 +104,7 @@ class DeliveryCarrier(models.Model):
         return {"success": True, "price": 0.0, "error_message": False, "warning_message": False}
 
     def sf_iuop_get_tracking_link(self, picking):
-        return TRACKING_URL + quote(picking.carrier_tracking_ref or "", safe="")
+        return TRACKING_URL
 
     def sf_iuop_send_shipping(self, pickings):
         """Book each picking with SF; returns one ``{exact_price, tracking_number}`` per picking.

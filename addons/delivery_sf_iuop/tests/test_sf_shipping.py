@@ -45,8 +45,7 @@ class TestCreateShipment(SfCase):
 
         url = picking.carrier_tracking_url      # what the Tracking button and the portal use
 
-        self.assertTrue(url.startswith("https://"))
-        self.assertIn("SF1000000001", url)
+        self.assertEqual(url, "https://htm.sf-express.com/tw/tc/dynamic_function/waybill/")
 
     # --- WoowTech's policy is the default ------------------------------------------------------
 

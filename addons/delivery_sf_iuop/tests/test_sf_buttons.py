@@ -63,3 +63,21 @@ class TestSfButtons(SfCase):
             self.assertTrue(self.visible(name))
         self.assertFalse(self.visible('action_sf_iuop_book', state='draft'))
         self.assertFalse(self.visible('action_sf_iuop_book', state='cancel'))
+
+    def test_booked_delivery_displays_actual_documents_and_merchant_link(self):
+        picking = self.make_picking([(self.plug, 1)])
+        picking.with_user(self.packer).action_sf_iuop_book()
+        self.assertEqual(picking.carrier_tracking_ref, 'SF1000000001')
+        self.assertEqual(picking.sf_iuop_label_url, 'https://iuop.sf.global/label?x=1')
+        form = self.env['stock.picking'].with_user(self.packer).get_view(
+            self.env.ref('stock.view_picking_form').id, 'form')['arch']
+        root = etree.fromstring(form)
+        sections = root.xpath("//page[@name='sf_iuop_shipping']/group[@string='順豐運單資訊']")
+        self.assertEqual(len(sections), 1)
+        section = sections[0]
+        self.assertTrue(section.xpath(".//field[@name='carrier_tracking_ref'][@readonly='1']"))
+        self.assertTrue(section.xpath(".//field[@name='sf_iuop_label_url'][@widget='url']"))
+        self.assertTrue(section.xpath(".//a[starts-with(@href, 'https://icas.sf.global/')][@target='_blank']"))
+        picking.with_user(self.packer).cancel_shipment()
+        self.assertFalse(picking.carrier_tracking_ref)
+        self.assertFalse(picking.sf_iuop_label_url)

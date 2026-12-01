@@ -45,7 +45,7 @@
             <p t-if="shipment['updated_at']" class="small text-muted">資料最後成功同步（UTC）：<span t-out="shipment['updated_at']"/>。本站貨況不是即時更新。</p>
             <a t-if="shipment['tracking_url']" class="btn btn-primary" t-att-href="shipment['tracking_url']"
                target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">到順豐官網查最新貨況</a>
-            <p class="small text-muted mt-2 mb-0">順豐可能要求輸入收件電話末四碼或登入驗證；中國大陸詳細貨況請依官方頁面指示查詢。</p>
+            <p class="small text-muted mt-2 mb-0">請複製上方順豐單號，至順豐台灣官網貼上查詢；順豐可能要求輸入收件電話末四碼或登入驗證。</p>
         </t>
         <p t-else="" class="text-muted">尚未建立順豐單號，請等待出貨安排。單號建立後會顯示在此處。</p>
     </template>
