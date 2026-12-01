@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_sf_deliveries" inherit_id="sale.sale_order_portal_content" name="Customer SF deliveries">
+        <xpath expr="//div[@id='sale_invoices']" position="after">
+            <t t-set="sf_pickings" t-value="sale_order._sf_iuop_portal_pickings()"/>
+            <section t-if="sf_pickings" id="sf-deliveries" class="col-12 my-4">
+                <h3>順豐出貨與貨況</h3>
+                <p class="text-muted">同一訂單分批出貨時，每張送貨單都有自己的收貨地址與順豐單號。倉庫已出貨不代表順豐已收件或收件人已簽收。</p>
+                <div class="row g-3">
+                    <t t-foreach="sf_pickings" t-as="sf_picking">
+                        <t t-set="shipment" t-value="sf_picking._sf_iuop_portal_info(access_token)"/>
+                        <div class="col-12 col-lg-6">
+                            <article class="card h-100 sf-shipment-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+                                        <h4 class="h5 mb-0" t-out="shipment['name']"/>
+                                        <span class="badge text-bg-secondary" t-out="shipment['warehouse_status']"/>
+                                    </div>
+                                    <p class="mb-1">收件人：<span t-out="shipment['receiver']"/></p>
+                                    <p class="small text-muted text-break" t-out="shipment['address']"/>
+                                    <t t-call="delivery_sf_iuop.portal_tracking_status"/>
+                                    <a class="btn btn-outline-primary mt-3" t-att-href="shipment['detail_url']">查看送貨明細與貨況</a>
+                                </div>
+                            </article>
+                        </div>
+                    </t>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <template id="portal_tracking_status" name="SF tracking status">
+        <p t-if="shipment['cancelled']" class="text-muted">本張送貨單已取消。</p>
+        <t t-elif="shipment['waybill']">
+            <p class="mb-2">順豐單號：<strong class="font-monospace text-break" t-out="shipment['waybill']"/></p>
+            <p t-if="shipment['events']" class="mb-1">
+                最近貨況：<span t-out="shipment['events'][0]['description']"/>
+            </p>
+            <p t-if="shipment['events']" class="small text-muted">
+                物流節點當地時間：<span t-out="shipment['events'][0]['time']"/>
+                <span t-out="shipment['events'][0]['timezone']"/>
+            </p>
+            <p t-if="shipment['result'] == 'unavailable'" class="text-muted">目前無法同步順豐貨況，請至順豐官網查詢。上次取得的紀錄若有保留，可能不是最新狀態。</p>
+            <p t-elif="not shipment['events']" class="text-muted">已有單號，尚無可顯示的順豐貨況；不代表順豐已收件。請至順豐官網查詢最新進度。</p>
+            <p t-if="shipment['updated_at']" class="small text-muted">資料最後成功同步（UTC）：<span t-out="shipment['updated_at']"/>。本站貨況不是即時更新。</p>
+            <a t-if="shipment['tracking_url']" class="btn btn-primary" t-att-href="shipment['tracking_url']"
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">到順豐官網查最新貨況</a>
+            <p class="small text-muted mt-2 mb-0">順豐可能要求輸入收件電話末四碼或登入驗證；中國大陸詳細貨況請依官方頁面指示查詢。</p>
+        </t>
+        <p t-else="" class="text-muted">尚未建立順豐單號，請等待出貨安排。單號建立後會顯示在此處。</p>
+    </template>
+
+    <template id="portal_delivery" name="SF delivery detail">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4 sf-delivery-detail">
+                <a t-att-href="order_url" class="btn btn-link px-0 mb-3">返回訂單 <span t-out="sale_order.name"/></a>
+                <h1 class="h3">送貨單 <span t-out="shipment['name']"/></h1>
+                <p>倉庫處理狀態：<strong t-out="shipment['warehouse_status']"/></p>
+                <div class="row g-4">
+                    <section class="col-12 col-lg-6">
+                        <div class="card h-100"><div class="card-body">
+                            <h2 class="h5">本次實際收貨地址</h2>
+                            <p t-out="shipment['receiver']"/>
+                            <p class="text-break" style="white-space: pre-line" t-out="shipment['address']"/>
+                            <a class="btn btn-outline-secondary" t-att-href="shipment['pdf_url']" target="_blank" rel="noopener noreferrer">下載 Odoo 送貨單 PDF</a>
+                            <p class="small text-muted mt-2 mb-0">此為商品送貨明細，不是順豐託運面單。</p>
+                        </div></div>
+                    </section>
+                    <section class="col-12 col-lg-6">
+                        <div class="card h-100"><div class="card-body">
+                            <h2 class="h5">順豐物流</h2>
+                            <t t-call="delivery_sf_iuop.portal_tracking_status"/>
+                        </div></div>
+                    </section>
+                </div>
+                <section class="my-4">
+                    <h2 class="h5">本次出貨商品</h2>
+                    <div class="table-responsive"><table class="table">
+                        <thead><tr><th>商品</th><th class="text-end">數量</th><th>單位</th></tr></thead>
+                        <tbody><tr t-foreach="shipment['lines']" t-as="line">
+                            <td t-out="line['name']"/><td class="text-end" t-out="line['quantity']"/><td t-out="line['unit']"/>
+                        </tr></tbody>
+                    </table></div>
+                </section>
+                <section t-if="shipment['events']" class="my-4">
+                    <h2 class="h5">順豐貨況紀錄</h2>
+                    <p class="small text-muted">依物流節點發生時間由新到舊排列；時間使用順豐提供的當地時區。</p>
+                    <ol class="list-group list-group-numbered">
+                        <li class="list-group-item" t-foreach="shipment['events']" t-as="event">
+                            <div><strong t-out="event['description']"/></div>
+                            <div class="small text-muted"><span t-out="event['time']"/> <span t-out="event['timezone']"/> · <span t-out="event['location']"/></div>
+                        </li>
+                    </ol>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_tracking_sf_iuop" model="ir.ui.view">
+        <field name="name">stock.picking.sf.tracking</field><field name="model">stock.picking</field>
+        <field name="inherit_id" ref="delivery_sf_iuop.view_picking_form_sf_iuop"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sf_iuop_shipping']" position="inside">
+                <group string="客戶入口貨況" groups="stock.group_stock_user" invisible="delivery_type != 'sf_iuop'">
+                    <p colspan="2">客戶在「我的帳戶 → 銷售訂單」可查看單號、實際送貨地址、送貨單及官方查件連結。貨況同步需順豐開通 GTS_QUERY_TRACK。</p>
+                    <button name="action_sf_iuop_refresh_tracking" type="object" string="同步順豐貨況" invisible="not carrier_tracking_ref or state == 'cancel'"/>
+                    <field name="sf_iuop_tracking_result"/><field name="sf_iuop_tracking_checked_at"/><field name="sf_iuop_tracking_updated_at"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_carrier_tracking_sf_iuop" model="ir.ui.view">
+        <field name="name">delivery.carrier.sf.tracking</field><field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery_sf_iuop.view_delivery_carrier_form_sf_iuop"/>
+        <field name="arch" type="xml">
+            <field name="sf_iuop_sender_id" position="after"><field name="sf_iuop_tracking_sync" groups="stock.group_stock_manager"/></field>
+        </field>
+    </record>
+</odoo>

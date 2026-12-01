@@ -79,6 +79,11 @@ class SfIuopClient:
             body["customerCode"] = customer_code
         return self._dispatch(MSG_QUERY_ORDER, body)
 
+    def query_tracking(self, waybill, phone_last_four):
+        return self._dispatch('GTS_QUERY_TRACK', {
+            'billNoType': '1', 'sfWaybillNoList': [waybill], 'phoneNo': phone_last_four,
+        })
+
     def cancel_order(self, customer_order_no, customer_code, waybill_no=None):
         body = {"customerOrderNo": customer_order_no, "customerCode": customer_code}
         if waybill_no:

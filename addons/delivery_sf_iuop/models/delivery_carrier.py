@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 import re
+from urllib.parse import quote
 
 import pytz
 from markupsafe import Markup
@@ -56,6 +57,11 @@ class DeliveryCarrier(models.Model):
         help="SF monthly settlement card number: needed when freight or duties are paid by the sender "
              "on the monthly account.")
 
+    sf_iuop_tracking_sync = fields.Boolean(
+        '同步順豐貨況（需開通路由查詢）', default=False,
+        help='順豐 GTS_QUERY_TRACK 為路由推送的補充查詢。請先向順豐確認權限及使用方式，'
+             '再啟用每 12 小時的補充同步；未開通時客戶仍可使用順豐官網查件。')
+
     # --- settings -----------------------------------------------------------------------------
     sf_iuop_domestic_product_code = fields.Char(
         "Product Code (inside one country)", default='INT0005',
@@ -99,7 +105,7 @@ class DeliveryCarrier(models.Model):
         return {"success": True, "price": 0.0, "error_message": False, "warning_message": False}
 
     def sf_iuop_get_tracking_link(self, picking):
-        return f"{TRACKING_URL}{picking.carrier_tracking_ref}"
+        return TRACKING_URL + quote(picking.carrier_tracking_ref or "", safe="")
 
     def sf_iuop_send_shipping(self, pickings):
         """Book each picking with SF; returns one ``{exact_price, tracking_number}`` per picking.

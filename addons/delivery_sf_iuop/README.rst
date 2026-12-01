@@ -53,3 +53,20 @@ No live SF shipment was created. Tests cover both installation and module upgrad
 
 Dependencies remain Odoo's ``stock_delivery`` and ``sale_stock`` only.
 License: LGPL-3.
+
+Customer portal (18.0.1.3.0)
+---------------------------
+
+The native customer order page lists all outgoing SF deliveries, including split shipments,
+with each delivery's actual receiver, waybill and official SF tracking link. The detail page
+shows the shipped goods and an access-controlled Odoo delivery-slip PDF. It reuses sale-order
+record/token authorization, verifies delivery membership/company, and never exposes SF labels,
+credentials or customs certificates. Browser reads never call SF or write to business records.
+
+``GTS_QUERY_TRACK`` is supported for staff-initiated refresh. Only whitelisted public route
+fields are cached, with success time and explicit unavailable/stale states. A changed/cancelled
+waybill clears its old events. Optional supplementary polling is disabled per carrier by
+default (90-day window, 12-hour interval, 20 records/hour); confirm SF's API permission and
+route-notification usage requirements before enabling it. Warehouse completion never implies
+carrier collection or delivery. This account returned gateway ``1004 / No permission`` on
+2026-12-01; the official tracking link remains usable independently of API permission.

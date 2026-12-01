@@ -6,3 +6,5 @@ from . import test_sf_cancel
 from . import test_sf_rate
 from . import test_sf_install
 from . import test_sf_receiver
+from . import test_sf_tracking
+from . import test_sf_portal
