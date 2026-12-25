@@ -1,0 +1,1481 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* delivery_sf_iuop
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"%(product)s: the quantity must be a positive whole number (now %(quantity)s)"
+msgstr "%(product)s: 數量必須是正整數（目前 %(quantity)s）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "%(request)s failed (%(error)s)"
+msgstr "%(request)s失敗（%(error)s）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid ""
+"%(request)s: SF answered with something that is not JSON (HTTP %(status)s)"
+msgstr "%(request)s：順豐的回應不是 JSON（HTTP %(status)s）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "%s request"
+msgstr "%s 請求"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"%s: a street address on a shipment to Japan must not contain a company suffix such as Co.Ltd (it disturbs customs clearance)"
+msgstr "%s: 寄往日本的詳細地址不能含「公司」或 Co.Ltd（會影響清關）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"%s: the English product name is missing (required for cross-border customs)"
+msgstr "%s: 缺少英文品名（跨境申報必填）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the contact name is missing"
+msgstr "%s: 缺少聯絡人"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the country is missing"
+msgstr "%s: 缺少國家"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the country of origin is missing"
+msgstr "%s: 缺少原產地"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the declared unit price is missing"
+msgstr "%s: 缺少申報單價"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the declared unit price must be above 0 (a gift has a value too)"
+msgstr "%s: 申報單價必須大於 0（贈品也要填商品價值）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the first-level region (state / province / county) is missing"
+msgstr "%s: 缺少一級區劃（州／省／縣市）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the phone number is missing"
+msgstr "%s: 缺少電話"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the postal code is missing"
+msgstr "%s: 缺少郵遞區號"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the product weight is missing"
+msgstr "%s: 缺少商品重量"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the second-level region (city / district) is missing"
+msgstr "%s: 缺少二級區劃（城市／區）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the street address is missing"
+msgstr "%s: 缺少詳細地址"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "(empty)"
+msgstr "（空白）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ". The tracking on this site is not updated in real time."
+msgstr "。本站貨況不是即時更新。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__001
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__001
+msgid "001 ID card"
+msgstr "001 身份證"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__002
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__002
+msgid "002 Passport"
+msgstr "002 護照"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__009
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__009
+msgid "009 Taiwan company number"
+msgstr "009 統編"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__016
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__016
+msgid "016 Korean personal customs clearance code (PCCC)"
+msgstr "016 個人清關編碼（韓國 PCCC）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__017
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__017
+msgid "017 Korean company customs clearance code"
+msgstr "017 公司清關編碼（韓國）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__029
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__029
+msgid "029 Indonesian ID card"
+msgstr "029 印尼身份證"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__034
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__034
+msgid "034 Indonesian tax number"
+msgstr "034 印尼稅號"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__100
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__100
+msgid "100 Other document"
+msgstr "100 其他證件"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.report_delivery_custom_receiver
+msgid "<strong>Delivery Address:</strong>"
+msgstr "<strong>送貨地址：</strong>"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_aes_key
+msgid "AES Key"
+msgstr "AES 金鑰"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_app_key
+msgid "APP Key"
+msgstr "APP Key"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_app_secret
+msgid "APP Secret (Production)"
+msgstr "APP Secret（正式環境）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_sandbox_app_secret
+msgid "APP Secret (Sandbox)"
+msgstr "APP Secret（測試環境）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Actual Delivery Address"
+msgstr "本次實際收貨地址"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Actual Delivery Location"
+msgstr "本次實際送達地點"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_name
+msgid "Actual Receiver"
+msgstr "實際收件人"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Actual Receiver of This Shipment"
+msgstr "本次實際收件人"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_company
+msgid "Actual Receiving Company"
+msgstr "實際收件公司"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Back to order"
+msgstr "返回訂單"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"Before booking, check the name, phone number, country, state / province, city / district, street address and postal code. Missing items are reported before booking; after booking a new waybill, check the SF label again."
+msgstr "建單前請核對姓名、電話、國家、縣市／省、城市／區、詳細地址與郵遞區號。缺項會在建單前提示；建立新運單後，請再次核對順豐面單。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_building
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_building
+msgid "Building Number (Korea)"
+msgstr "建築號碼（韓國）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Cancel SF Waybill"
+msgstr "取消順豐運單"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Cannot create the SF shipment for %s:"
+msgstr "無法建立 %s 的順豐運單："
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Carrier / Shipping Method"
+msgstr "承運商／運送方式"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Check Before Booking"
+msgstr "建單前核對"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Check the latest status on the SF website"
+msgstr "到順豐官網查最新貨況"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid ""
+"Choose an outgoing transfer that has an SF waybill number and is not cancelled."
+msgstr "請選擇已有順豐單號且未取消的出貨單。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"Choose the SF Express (IUOP) carrier on an outgoing transfer before booking an SF waybill."
+msgstr "請在出貨送貨單選擇 SF Express (IUOP) 承運商，再建立順豐運單。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_city
+msgid "City / District"
+msgstr "城市／區"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Coding"
+msgstr "編碼"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_kind__company
+msgid "Company"
+msgstr "公司收件"
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_res_partner
+msgid "Contact"
+msgstr "聯絡人"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"Copy the SF waybill number above and paste it into the SF Taiwan website; SF may ask for the last four digits of the receiver's phone number or for you to sign in."
+msgstr "請複製上方順豐單號，至順豐台灣官網貼上查詢；順豐可能要求輸入收件電話末四碼或登入驗證。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Copy the original delivery address and edit it"
+msgstr "帶入原收貨地址再修改"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Could not confirm that SF cancelled the shipment (its answer is unreadable). The waybill was kept; please check on the SF platform."
+msgstr "無法確認順豐是否已取消（回應無法解讀），運單已保留，請至順豐平台確認"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "Credentials"
+msgstr "憑證"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Cross-Border Customs (depending on the destination)"
+msgstr "跨境清關（依目的地填寫）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_mode__custom
+msgid "Custom address for this transfer only"
+msgstr "本張送貨單自訂地址"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_customer_code
+msgid "Customer Code"
+msgstr "客戶編碼"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_partner_form_sf_iuop
+msgid "Customs (cross-border receivers in Korea, Indonesia)"
+msgstr "清關（韓國、印尼的跨境收件人）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_cert_no
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_cert_no
+msgid "Customs ID Number"
+msgstr "清關證件號碼"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_cert_type
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_cert_type
+msgid "Customs ID Type"
+msgstr "清關證件類型"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_default_unit_weight
+msgid "Default Unit Weight (kg)"
+msgstr "預設單件重量（公斤）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Delivery"
+msgstr "送貨單"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_product__sf_iuop_length
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_template__sf_iuop_length
+msgid ""
+"Dimensions of one boxed unit, in centimetres. SF validates the parcel size; when a product has none a default parcel is declared (never smaller than what is known)."
+msgstr "單件商品含包裝的尺寸，單位為公分。順豐會檢查包裹尺寸；商品沒有填寫時會以預設包裹尺寸申報（不會小於已知的尺寸）。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_hour
+msgid ""
+"Door pick-up: the time of day SF is asked to come. Today when there is still an hour to go, otherwise the next working day (Monday to Friday)."
+msgstr "上門收件：請順豐前來收件的時間。距離該時間還有一小時以上時約當天，否則約下一個工作日（週一至週五）。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Download the delivery slip (PDF)"
+msgstr "下載 Odoo 送貨單 PDF"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_pickup_type__0
+msgid "Drop off at an SF point / arrange the courier yourself"
+msgstr "服務點自寄"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tax_payer
+msgid "Duties & Taxes Paid By"
+msgstr "關稅付款方"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Duties are set to be paid by the sender, but no monthly account number is set"
+msgstr "關稅設為「寄方付」，但沒有設定月結卡號"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_ename
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_ename
+msgid "English Name for Customs"
+msgstr "清關英文品名"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_product__sf_iuop_ename
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_template__sf_iuop_ename
+msgid ""
+"English goods name declared to customs on cross-border SF shipments (e.g. 'Zigbee Gateway'). Required for shipments that leave the country; inside one country the product name is used when this is empty."
+msgstr "跨境順豐出貨時向海關申報的英文品名（例如「Zigbee Gateway」）。寄往國外時必填；國內寄送留空時使用商品名稱。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"First choose the delivery address of the transfer, or enter the custom address directly."
+msgstr "請先選擇送貨單的收貨地址，或直接輸入本張單的自訂地址。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"First enter the products to ship and click Mark as Todo; an SF waybill cannot be booked for a draft or cancelled transfer."
+msgstr "請先填寫出貨品項並按「標記為待辦」，草稿或取消的送貨單不能建立順豐運單。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_street2
+msgid "Floor / Building / Other Address Details"
+msgstr "樓層／棟別／其他地址"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_freight_payment
+msgid "Freight Paid By"
+msgstr "運費付款方式"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Freight is set to the sender's monthly account, but no monthly account number is set"
+msgstr "運費設為「寄付月結」，但沒有設定月結卡號"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_type
+msgid "How SF collects the parcel."
+msgstr "順豐收取包裹的方式。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "ICRM-XXXXXXXXXX"
+msgstr "ICRM-XXXXXXXXXX"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_kind__person
+msgid "Individual"
+msgstr "個人收件"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Invoice URL"
+msgstr "發票連結"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_building
+msgid "Korean Building Number"
+msgstr "韓國建築號碼"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_road
+msgid "Korean Road Name"
+msgstr "韓國道路名稱"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_partner_form_sf_iuop
+msgid "Korean address"
+msgstr "韓國地址"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_partner__sf_iuop_building
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_users__sf_iuop_building
+msgid "Korean addresses: the building number (SF regionSixth)."
+msgstr "韓國地址：建築號碼（順豐 regionSixth）。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_partner__sf_iuop_road
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_users__sf_iuop_road
+msgid "Korean addresses: the road name (SF regionFifth)."
+msgstr "韓國地址：道路名稱（順豐 regionFifth）。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Label URL"
+msgstr "面單連結"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Last successful synchronisation (UTC):"
+msgstr "資料最後成功同步（UTC）："
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Latest status:"
+msgstr "最近貨況："
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Local time of the event:"
+msgstr "物流節點當地時間："
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_monthly_card
+msgid "Monthly Account"
+msgstr "月結卡號"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Newest event first; times are in the local time zone given by SF."
+msgstr "依物流節點發生時間由新到舊排列；時間使用順豐提供的當地時區。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"No SF carrier is selected on this transfer yet, so Order SF is not shown. Before you validate the transfer, choose SF Express or SF Express Standard Plus under Carrier / Shipping Method below, then fill in the SF receiver details; other carriers do not use the custom address in this section."
+msgstr ""
+"本張單尚未選擇順豐承運商，因此不會顯示 Order SF。請在完成庫存出貨前，於下方「承運商／運送方式」選擇 SF Express 或 SF Express 標快+，再填寫順豐收件資料；其他承運商不會使用本區的自訂地址。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_tracking_result__empty
+msgid "No SF tracking yet"
+msgstr "順豐尚無貨況"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Only inventory staff can synchronise SF tracking."
+msgstr "只有庫存人員可以同步順豐貨況。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Open / Print SF Label"
+msgstr "開啟／列印順豐面單"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Open the SF merchant platform (you may have to sign in)"
+msgstr "開啟順豐商家平台（可能需要登入）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Order SF"
+msgstr "建立順豐運單（Order SF）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"Order SF books the waybill; Validate completes the stock move. After booking, Order SF is hidden and Cancel SF Waybill is shown. To change the address, first cancel the SF waybill, make sure that succeeded, then change the address and book again."
+msgstr ""
+"Order SF 是建立物流運單；核實／驗證是完成庫存出貨。建單後 Order SF 會隱藏，並顯示「取消順豐運單」。若需要改址，請先取消順豐運單，確認成功後再修改地址並重新建單。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_height
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_height
+msgid "Package Height (cm)"
+msgstr "包裝高度（公分）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_length
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_length
+msgid "Package Length (cm)"
+msgstr "包裝長度（公分）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_width
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_width
+msgid "Package Width (cm)"
+msgstr "包裝寬度（公分）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_hour
+msgid "Pick-up Time"
+msgstr "上門收件時間"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_timezone
+msgid "Pick-up Time Zone"
+msgstr "上門收件時區"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_type
+msgid "Pickup"
+msgstr "收件方式"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_zip
+msgid "Postal Code"
+msgstr "郵遞區號"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Preparing"
+msgstr "備貨中"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Print Invoice"
+msgstr "列印發票"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Print Label"
+msgstr "列印面單"
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_product_template
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Product"
+msgstr "商品"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_product_code
+msgid "Product Code (abroad)"
+msgstr "產品代碼（跨境）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_domestic_product_code
+msgid "Product Code (inside one country)"
+msgstr "產品代碼（國內）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Products in This Delivery"
+msgstr "本次出貨商品"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__delivery_type
+msgid "Provider"
+msgstr "服務商"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Quantity"
+msgstr "數量"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver"
+msgstr "收件人"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_country_id
+msgid "Receiver Country"
+msgstr "收件國家"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_country_code
+msgid "Receiver Country Code"
+msgstr "收件國家代碼"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_cert_no
+msgid "Receiver Customs ID Number"
+msgstr "收件人清關證件號碼"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_cert_type
+msgid "Receiver Customs ID Type"
+msgstr "收件人清關證件類型"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_email
+msgid "Receiver Email"
+msgstr "收件 Email"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_phone
+msgid "Receiver Phone"
+msgstr "收件電話"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_kind
+msgid "Receiver Type"
+msgstr "收件身分"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_freight_payment__receiver
+msgid "Receiver pays"
+msgstr "到付"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_tax_payer__receiver
+msgid "Receiver pays the duties"
+msgstr "收方付"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid "Receiver:"
+msgstr "收件人："
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Receiver: a company delivery needs the actual receiving company"
+msgstr "收件人: 公司收件必須填實際收件公司"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to %s need an identity document type and number"
+msgstr "收件人: 寄往 %s 必須有證件類型與號碼"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to %s need the receiver's email"
+msgstr "收件人: 寄往 %s 必須有收件人 Email"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Receiver: shipments to KR need an identity document type and number (Korean personal customs clearance code)"
+msgstr "收件人: 寄往 KR 必須有證件類型與號碼（韓國個人清關編碼）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to KR need the building number (regionSixth)"
+msgstr "收件人: 寄往 KR 必須有建築編號（regionSixth）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to KR need the road name (regionFifth)"
+msgstr "收件人: 寄往 KR 必須有道路名（regionFifth）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"Receiver: the actual delivery address is outside this carrier's countries / regions / postal codes; choose the right SF carrier"
+msgstr "收件人: 實際收件地址不符合本承運商的國家／地區／郵遞區號範圍，請選擇正確順豐承運商"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Receiver: the street address (street / house number) is missing"
+msgstr "收件人: 缺少詳細地址（街道／門牌）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_road
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_road
+msgid "Road Name (Korea)"
+msgstr "道路名稱（韓國）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Route Label"
+msgstr "路由標籤"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_cancel_count
+msgid "SF Cancel Count"
+msgstr "順豐取消次數"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF Customer Code is required for cancellation. Please configure it on the carrier."
+msgstr "取消運單需要順豐客戶編碼，請在承運商上設定。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_partner_form_sf_iuop
+msgid "SF Express"
+msgstr "順豐物流"
+
+#. module: delivery_sf_iuop
+#: model:delivery.carrier,name:delivery_sf_iuop.carrier_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__delivery_type__sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "SF Express (IUOP)"
+msgstr "SF Express (IUOP)"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP cancel failed: %s"
+msgstr "順豐 IUOP 取消失敗：%s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP shipment cancelled: %s"
+msgstr "順豐 IUOP 運單已取消：%s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP shipment failed for %(order)s: %(detail)s"
+msgstr "%(order)s 的順豐 IUOP 建單失敗：%(detail)s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP shipment failed: %s"
+msgstr "順豐 IUOP 建單失敗：%s"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_invoice_url
+msgid "SF Invoice URL"
+msgstr "順豐發票連結"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_label_url
+msgid "SF Label URL"
+msgstr "順豐面單連結"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_order_no
+msgid "SF Order No."
+msgstr "順豐訂單號"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_mode
+msgid "SF Receiver Address Source"
+msgstr "順豐收件地址來源"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_locked
+msgid "SF Receiver Details Locked"
+msgstr "順豐收件資料已鎖定"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_preview
+msgid "SF Receiver Details for This Shipment"
+msgstr "本次順豐收件資料"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid "SF Shipments and Tracking"
+msgstr "順豐出貨與貨況"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Shipping"
+msgstr "順豐出貨"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Shipping Label"
+msgstr "順豐貨單資訊貼紙"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_checked_at
+msgid "SF Tracking Checked On"
+msgstr "順豐貨況查詢時間"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_events
+msgid "SF Tracking Events"
+msgstr "順豐貨況紀錄"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "SF Tracking History"
+msgstr "順豐貨況紀錄"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_result
+msgid "SF Tracking Result"
+msgstr "順豐貨況同步結果"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_updated_at
+msgid "SF Tracking Updated On"
+msgstr "順豐貨況成功更新時間"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_waybill
+msgid "SF Tracking Waybill"
+msgstr "順豐貨況運單號"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Waybill"
+msgstr "順豐運單資訊"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Waybill Number"
+msgstr "順豐運單號"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF already holds an order numbered %(order)s, and its waybill %(waybill)s is recorded on %(other)s, so it was not given to %(picking)s."
+msgstr "順豐已有訂單號 %(order)s，其運單號 %(waybill)s 已記錄在 %(other)s，因此沒有寫入 %(picking)s。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF cancellation failed: %s"
+msgstr "順豐取消失敗: %s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF carrier %(carrier)s is missing settings: %(settings)s"
+msgstr "順豐承運商 %(carrier)s 缺少設定：%(settings)s"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_pickup_type__1
+msgid "SF collects at the door"
+msgstr "上門收件"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"SF has not returned a label link yet; please check on the SF merchant platform."
+msgstr "順豐尚未回傳面單連結，請至順豐商家平台查詢。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF holds the order %(order)s but returned no waybill number (%(detail)s). Look it up in the SF portal by this order number and enter the waybill number by hand - do not create the order again."
+msgstr "順豐已有訂單 %(order)s，但沒有回傳運單號（%(detail)s）。請以此訂單號到順豐平台查詢並手動填入運單號，不要重新建單。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_monthly_card
+msgid ""
+"SF monthly settlement card number: needed when freight or duties are paid by the sender on the monthly account."
+msgstr "順豐月結卡號：運費或關稅由寄件人以月結支付時必填。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "SF refused the access token request: %s"
+msgstr "順豐拒絕存取權杖請求：%s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF refused the cancellation [%(code)s]: %(reason)s"
+msgstr "順豐拒絕取消 [%(code)s]: %(reason)s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF refused the order [%(code)s]: %(reason)s"
+msgstr "順豐拒絕建單 [%(code)s]: %(reason)s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF request failed: %s"
+msgstr "順豐請求失敗: %s"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_partner__sf_iuop_cert_type
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_users__sf_iuop_cert_type
+msgid ""
+"SF requires an identity document for cross-border receivers in Korea and Indonesia (Korea: the personal customs clearance code, PCCC)."
+msgstr "順豐要求韓國與印尼的跨境收件人提供證件（韓國為個人清關編碼 PCCC）。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF returned no label link (for instance when an order was recovered after a timeout): print the label from the SF portal."
+msgstr "順豐沒有回傳面單連結（例如逾時後找回的訂單）：請從順豐平台列印面單。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF returned no waybill number"
+msgstr "順豐沒有回傳運單號"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF shipment cancelled (no waybill assigned)"
+msgstr "順豐出貨已取消（尚未取得運單號）"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"SF tracking cannot be synchronised right now; please check the SF website. If an earlier record is shown, it may be out of date."
+msgstr "目前無法同步順豐貨況，請至順豐官網查詢。上次取得的紀錄若有保留，可能不是最新狀態。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_tracking_result__ok
+msgid "SF tracking received"
+msgstr "已取得順豐貨況"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "SF waybill number:"
+msgstr "順豐單號："
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tracking_sync
+msgid ""
+"SF's GTS_QUERY_TRACK is a supplement to its route notifications. Confirm your access and how to use it with SF first, then enable the supplementary synchronisation every 12 hours. Without it, customers can still look the parcel up on the SF website."
+msgstr ""
+"順豐 GTS_QUERY_TRACK 為路由推送的補充查詢。請先向順豐確認權限及使用方式，再啟用每 12 小時的補充同步；未開通時客戶仍可使用順豐官網查件。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "SF's answer to the access token request holds no token"
+msgstr "順豐對存取權杖請求的回應沒有權杖"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_customer_code
+msgid ""
+"SF's customer code (looks like ICRM-XXXXXXXXXX); sent with every order."
+msgstr "順豐的客戶編碼（格式如 ICRM-XXXXXXXXXX），每張訂單都會帶上。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_product_code
+msgid ""
+"SF's product for a cross-border shipment (see SF's appendix of international product codes): INT0008 (standard, parcel) for CN, JP, KR, SG, MY, TH, VN, ID, AU, KH, MM, MN; other destinations (e.g. HK, MO, PH) need INT0139 (standard plus, parcel) - use a second carrier limited to those countries. INT0014 (parcel) is the economy service."
+msgstr ""
+"跨境出貨使用的順豐產品（順豐附錄「國際件產品映射碼」）：INT0008 國際標快（包裹）適用 CN、JP、KR、SG、MY、TH、VN、ID、AU、KH、MM、MN；其他目的地（例如 HK、MO、PH）需要 INT0139 國際標快+（包裹），請另建一個只限這些國家的承運商。INT0014 國際特惠（包裹）為經濟型服務。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_domestic_product_code
+msgid ""
+"SF's product for a shipment that stays in the sender's country. INT0005 is the one proven Taiwan to Taiwan; which products are open to the account is for SF to say."
+msgstr "寄件國境內出貨使用的順豐產品。INT0005 順豐特快已實測可用於台灣寄台灣；帳號開通哪些產品以順豐說明為準。"
+
+#. module: delivery_sf_iuop
+#: model:ir.actions.server,name:delivery_sf_iuop.ir_cron_sf_iuop_tracking_ir_actions_server
+msgid "SF: Supplementary tracking refresh (opt-in carriers)"
+msgstr "順豐：貨況補充同步（已啟用的承運商）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_sale_order
+msgid "Sales Order"
+msgstr "銷售訂單"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Sender"
+msgstr "寄件人"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_sender_id
+msgid "Sender Address"
+msgstr "寄件地址"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_tax_payer__sender
+msgid "Sender pays the duties, on the monthly account"
+msgstr "寄方付"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_freight_payment__monthly
+msgid "Sender, on the monthly account"
+msgstr "寄付月結"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_freight_payment__cash
+msgid "Sender, paid at pick-up"
+msgstr "寄付現結"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Sender: the %s must not contain an underscore '_' (it disturbs customs clearance)"
+msgstr "寄件人: %s不能有底線「_」（會影響清關）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Shipment created via SF IUOP"
+msgstr "已透過順豐 IUOP 建立運單"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Shipped from the warehouse"
+msgstr "倉庫已出貨"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "Shipping"
+msgstr "出貨"
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_delivery_carrier
+msgid "Shipping Methods"
+msgstr "運送方式"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_state_id
+msgid "State / Province"
+msgstr "縣市／州／省"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_street
+msgid "Street / House Number"
+msgstr "街道／門牌"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_tracking_sf_iuop
+msgid "Synchronise SF Tracking"
+msgstr "同步順豐貨況"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tracking_sync
+msgid "Synchronise SF tracking (needs route query access)"
+msgstr "同步順豐貨況（需開通路由查詢）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid ""
+"The AES Key must be the 43-character key SF issued (it stands for 32 bytes)"
+msgstr "AES 金鑰必須是順豐核發的 43 個字元金鑰（代表 32 位元組）"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_aes_key
+msgid ""
+"The AES key of the SF application; every IUOP message is encrypted with it."
+msgstr "順豐應用程式的 AES 金鑰；每則 IUOP 訊息都以它加密。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_country_code
+msgid ""
+"The ISO country code in two chars. \n"
+"You can use this field for quick search."
+msgstr ""
+"ISO 國家代碼使用兩個字元。\n"
+" 您可以使用此欄位進行快速搜尋。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"The SF receiver details of this transfer are locked; another address cannot be copied in."
+msgstr "本張送貨單的順豐收件資料已鎖定，不能帶入其他地址。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"The actual SF receiver details of a done or cancelled transfer cannot be changed."
+msgstr "已完成或已取消的送貨單，不能修改順豐實際收件資料。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"The address can be filled in on a draft. Add the products to ship and click Mark as Todo above; only then is Order SF shown. Validate is a separate action that completes the stock move."
+msgstr "草稿可以填寫地址。請先加入出貨品項並按上方「標記為待辦」，之後才會顯示 Order SF；「核實／驗證」是完成庫存出貨的另一個動作。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_mode
+msgid ""
+"The custom address is used only for this SF shipment and the printed delivery slip; it never creates or changes a customer contact."
+msgstr "自訂地址只用於本張順豐出貨及送貨單列印，不會建立或修改客戶聯絡人。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "The delivery has no goods to declare"
+msgstr "出貨單沒有任何可申報的商品"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_timezone
+msgid "The sender's time zone, as SF names it, e.g. Asia/Taipei."
+msgstr "寄件人的時區，使用順豐的名稱（附錄「時區聲明」），例如 Asia/Taipei。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"The state / province of the actual SF delivery address does not belong to the selected country. Please choose again."
+msgstr "順豐實際收件地址的縣市／州／省不屬於所選國家，請重新選擇。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "The time set for the door pick-up is not valid: %s"
+msgstr "上門收件的時間設定不正確：%s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "The time zone set for the door pick-up is not valid: %s"
+msgstr "上門收件的時區設定不正確：%s"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"There is a waybill number but no SF tracking to show yet; this does not mean that SF has collected the parcel. Please check the SF website for the latest status."
+msgstr "已有單號，尚無可顯示的順豐貨況；不代表順豐已收件。請至順豐官網查詢最新進度。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"There is no SF waybill number yet; please wait for the shipment to be arranged. The number will appear here once it is created."
+msgstr "尚未建立順豐單號，請等待出貨安排。單號建立後會顯示在此處。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"These details are stored on this transfer only; no customer contact is created or changed. The original sales order, invoice and delivery address stay as they are; the SF label and the printed delivery slip use the actual receiver details below."
+msgstr "以下資料只儲存在本張送貨單，不會新增或改寫客戶聯絡人。原銷售單、發票與原收貨地址保留；順豐面單與本張送貨單列印使用下列實際收件資料。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This asks SF to cancel the waybill; it does not cancel the transfer or restore the stock. Wait until SF confirms the cancellation before you change the address of an unfinished transfer and book again. Continue?"
+msgstr "這會向順豐申請取消本張運單，不會取消庫存送貨單或還原庫存。請等待順豐確認取消成功後，再修改未完成送貨單的地址及重新建單。確定繼續？"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"This delivery already has a tracking number (%s). Cancel the existing shipment first."
+msgstr "這張送貨單已有追蹤號碼（%s），請先取消現有運單。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "This delivery has been cancelled."
+msgstr "本張送貨單已取消。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "This lists the delivered products; it is not the SF shipping label."
+msgstr "此為商品送貨明細，不是順豐託運面單。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"This transfer already has an SF waybill. First make sure SF has cancelled it, then change the receiver address or the carrier and book again."
+msgstr "這張送貨單已有順豐運單。請先確認順豐取消成功，再修改收件地址或承運商並重新建單。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This transfer has an SF waybill, or is done or cancelled, so the receiver details are locked. To change the address of a booked shipment, first make sure its cancellation succeeded, then book again and replace the label."
+msgstr "本張單已有順豐運單，或送貨作業已完成／取消，收件資料已鎖定。已建單改址須先確認物流取消成功，再重新建單並換貼新面單。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This transfer is cancelled, so Order SF and Validate are no longer available. If it still has an SF waybill, also click Cancel SF Waybill above to cancel the shipment; cancelling the transfer does not cancel it at SF."
+msgstr ""
+"本張庫存送貨單已取消，不再提供 Order SF 或核實。若仍有順豐單號，請另按上方「取消順豐運單」確認物流取消；取消庫存單不代表順豐已取消。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This transfer is done, so Validate and Cancel are no longer shown and the receiver address is locked. To undo the stock move, use the return process as appropriate. When there is an SF waybill, Cancel SF Waybill above only deals with the waybill; it does not restore the stock."
+msgstr ""
+"本張單已完成庫存出貨，因此不再顯示「核實／驗證」及「取消送貨單」，收件地址也已鎖定。若要撤銷庫存出貨，請依實際狀況走退貨流程。已有順豐單號時，上方「取消順豐運單」只處理物流運單，不會還原庫存。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Tracking Number"
+msgstr "順豐運單號"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_tracking_sf_iuop
+msgid "Tracking on the Customer Portal"
+msgstr "客戶入口貨況"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_tracking_result__unavailable
+msgid "Tracking temporarily unavailable, please check the SF website"
+msgstr "暫時無法取得貨況，請至順豐官網查詢"
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_stock_picking
+msgid "Transfer"
+msgstr "轉移"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_tracking_sf_iuop
+msgid ""
+"Under My Account → Sales Orders, customers can see the waybill number, the actual delivery address, the delivery slip and the link to the official tracking page. SF must enable GTS_QUERY_TRACK before tracking can be synchronised."
+msgstr "客戶在「我的帳戶 → 銷售訂單」可查看單號、實際送貨地址、送貨單及官方查件連結。貨況同步需順豐開通 GTS_QUERY_TRACK。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Unit"
+msgstr "單位"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "Unknown error"
+msgstr "未知錯誤"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Unknown freight payment method: %s"
+msgstr "不認得的運費付款方式: %s"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Unknown payer of the duties: %s"
+msgstr "不認得的關稅付款方：%s"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_mode__delivery
+msgid "Use the delivery address of this transfer"
+msgstr "沿用送貨單的收貨地址"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_default_unit_weight
+msgid ""
+"Used for a product that has no weight. Left at 0, a product without weight stops the shipment and is named in the error instead."
+msgstr "用於沒有填寫重量的商品。保留 0 時，缺少重量的商品會停止建單並列在錯誤訊息中。"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid "View delivery details and tracking"
+msgstr "查看送貨明細與貨況"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Warehouse status:"
+msgstr "倉庫處理狀態："
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid ""
+"When an order ships in several parts, each delivery has its own delivery address and SF waybill number. Shipped from the warehouse does not mean that SF has collected the parcel or that the receiver has signed for it."
+msgstr "同一訂單分批出貨時，每張送貨單都有自己的收貨地址與順豐單號。倉庫已出貨不代表順豐已收件或收件人已簽收。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_sender_id
+msgid ""
+"Where parcels are sent from. Empty: the warehouse's address, then the company's."
+msgstr "包裹的寄出地址。留空時依序使用倉庫地址、公司地址。"
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tax_payer
+msgid "Who pays import duties and taxes on cross-border shipments."
+msgstr "跨境出貨時由誰支付進口關稅與稅金。"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "access token request"
+msgstr "存取權杖請求"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "address"
+msgstr "地址"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "company"
+msgstr "公司"
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "e.g. Mr. Chen (Neihu site)"
+msgstr "例如：陳先生（內湖案場）"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "name"
+msgstr "姓名"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "no reason given"
+msgstr "未說明原因"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "unknown error"
+msgstr "未知錯誤"
+
+#. module: delivery_sf_iuop
+#: model:ir.module.module,shortdesc:base.module_delivery_sf_iuop
+msgid "SF Express (IUOP) Delivery"
+msgstr "順豐速運（IUOP）出貨"
+
+#. module: delivery_sf_iuop
+#: model:ir.module.module,summary:base.module_delivery_sf_iuop
+msgid ""
+"Ship from Taiwan with SF Express through its IUOP international express API"
+msgstr "透過順豐速運的 IUOP 國際快遞 API 從台灣出貨"
+
+#. module: delivery_sf_iuop
+#: model:ir.module.module,description:base.module_delivery_sf_iuop
+msgid ""
+"\n"
+"SF Express (IUOP) Delivery\n"
+"==========================\n"
+"\n"
+"A delivery method that books, cancels and tracks shipments with SF Express through the\n"
+"IUOP_CREATE_ORDER interface, for parcels sent from Taiwan to Taiwan and the regions SF serves.\n"
+"\n"
+"* Declares what the customer paid, per unit, in the order currency; weight in kg, size in cm.\n"
+"* Never invents data: anything SF would reject is listed in one message before anything is sent.\n"
+"* Freight and duties can be paid by the sender on the monthly account, or by the receiver.\n"
+"* A cancellation only counts when SF confirms it.\n"
+"* The SF credentials are visible to stock managers only; warehouse users still ship and cancel.\n"
+"* Per-delivery receiver details can be entered without creating a customer contact.\n"
+"* The receiver workspace is visible on outgoing drafts; delivery slips use the actual address.\n"
+"\n"
+"Independent of any other SF module: it depends on Odoo's own delivery modules only.\n"
+msgstr ""
+"\n"
+"順豐速運（IUOP）出貨\n"
+"====================\n"
+"\n"
+"透過順豐速運 IUOP_CREATE_ORDER（國際快遞業務場景接口）建單、取消與查詢貨況的運送方式，適用從台灣寄往台灣\n"
+"及順豐服務的各地區。\n"
+"\n"
+"* 以訂單幣別逐件申報客戶實際支付的單價；重量以公斤、尺寸以公分計。\n"
+"* 不編造資料：順豐會退回的項目會在送出前一次列出。\n"
+"* 運費與關稅可由寄件人以月結帳號支付，或由收件人支付。\n"
+"* 只有順豐確認後，才算取消成功。\n"
+"* 順豐憑證只有庫存管理員看得到；倉庫人員仍可建單與取消。\n"
+"* 每張送貨單可直接填寫收件資料，不必建立客戶聯絡人。\n"
+"* 出貨草稿即可看到收件資料頁；送貨單列印採用實際地址。\n"
+"\n"
+"不依賴其他順豐模組，只需要 Odoo 內建的出貨模組。\n"

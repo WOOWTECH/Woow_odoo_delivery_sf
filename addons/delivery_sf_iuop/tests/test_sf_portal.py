@@ -7,12 +7,15 @@ class TestSfPortal(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        for code in ('en_US', 'zh_TW'):
+            cls.env['res.lang']._activate_lang(code)
+        cls.env['ir.module.module']._load_module_terms(['delivery_sf_iuop'], ['zh_TW'])
         cls.users=[];cls.orders=[];cls.pickings=[]
         product=cls.env['product.product'].create({'name':'Portal sensor','type':'consu','list_price':100})
         carrier=cls.env['delivery.carrier'].search([('delivery_type','=','sf_iuop')],limit=1)
         for suffix in ['alpha','bravo']:
             user=cls.env['res.users'].with_context(no_reset_password=True).create({
-                'name':'Customer '+suffix, 'login':'sf-portal-'+suffix,'password':'sf-portal-test-only',
+                'name':'Customer '+suffix, 'login':'sf-portal-'+suffix,'password':'sf-portal-test-only','lang':'en_US',
                 'groups_id':[(6,0,[cls.env.ref('base.group_portal').id])]})
             so=cls.env['sale.order'].with_context(mail_create_nosubscribe=True).create({
                 'partner_id':user.partner_id.id,'carrier_id':carrier.id,
@@ -36,12 +39,22 @@ class TestSfPortal(HttpCase):
         r=self.url_open(self.url());self.assertEqual(r.status_code,200)
         self.assertIn('SF-TEST-alpha',r.text);self.assertIn('Test site alpha',r.text)
         self.assertIn('https://htm.sf-express.com/tw/tc/dynamic_function/waybill/',r.text)
-        self.assertIn('請複製上方順豐單號',r.text)
+        self.assertIn('Copy the SF waybill number above',r.text)
         self.assertNotIn('PRIVATE-CERT',r.text);self.assertNotIn('PRIVATE-LABEL',r.text)
         self.assertEqual(r.headers['Cache-Control'],'private, no-store')
         self.assertEqual(self.url_open(self.url(1)).status_code,404)
         self.assertEqual(self.url_open(self.url(1,order_index=0)).status_code,404)
         self.assertEqual(self.url_open(self.url(1,pdf=True)).status_code,404)
+
+    def test_a_zh_tw_customer_reads_the_page_in_chinese(self):
+        self.users[0].lang='zh_TW'
+        self.authenticate(self.users[0].login,'sf-portal-test-only')
+        r=self.url_open(self.url());self.assertEqual(r.status_code,200)
+        for text in ('請複製上方順豐單號','順豐單號：','倉庫處理狀態：','本次實際收貨地址','本次出貨商品','備貨中'):
+            self.assertIn(text,r.text)
+        self.assertNotIn('Warehouse status',r.text)
+        order=self.url_open('/my/orders/%s' % self.orders[0].id)
+        self.assertIn('順豐出貨與貨況',order.text);self.assertIn('查看送貨明細與貨況',order.text)
 
     def test_anonymous_tokens_and_pdf(self):
         self.authenticate(None,None)

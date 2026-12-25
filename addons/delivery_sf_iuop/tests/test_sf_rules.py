@@ -7,6 +7,7 @@ These run in two places: under Odoo's own runner (BaseCase carries the test tags
 runner pick them up) and under tools/run_pure_tests.sh, which has no Odoo at all.
 """
 import datetime
+import functools
 import importlib.util
 import pathlib
 import unittest
@@ -16,10 +17,23 @@ try:
 except ImportError:     # the pure runner: no Odoo on the path
     BaseCase = unittest.TestCase
 
+try:
+    from .zh_tw import zh
+except ImportError:     # the pure runner loads this file as a top-level module
+    from zh_tw import zh
+
 _PATH = pathlib.Path(__file__).resolve().parents[1] / "models" / "sf_rules.py"
 _spec = importlib.util.spec_from_file_location("sf_rules", _PATH)
 sf_rules = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sf_rules)
+
+# The rules answer in English unless they are given a translator; these tests read them the way a
+# zh_TW user does, so the Chinese text a Taiwan site shows is pinned word for word.
+sf_rules_en = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sf_rules_en)
+for _name in ("declaration_items", "create_outcome", "cancel_outcome", "party_problems",
+              "iuop_payment", "iuop_tax_payment", "destination_problems"):
+    setattr(sf_rules, _name, functools.partial(getattr(sf_rules, _name), _=zh))
 
 
 def line(**overrides):
@@ -27,6 +41,27 @@ def line(**overrides):
                 origin_country="TW", hs_code="8536.69", unit_weight_kg=0.25)
     base.update(overrides)
     return base
+
+
+class EnglishSource(BaseCase):
+    def test_without_a_translator_the_rules_answer_in_english(self):
+        with self.assertRaises(sf_rules_en.SfRuleError) as caught:
+            sf_rules_en.declaration_items([line(quantity=0, unit_price=None)],
+                                          sender_country="TW", receiver_country="TW")
+        self.assertEqual(caught.exception.problems, [
+            "智能插座: the quantity must be a positive whole number (now 0)",
+            "智能插座: the declared unit price is missing"])
+        self.assertEqual(sf_rules_en.party_problems({"contact": "A"}, "Receiver")[0],
+                         "Receiver: the country is missing")
+        self.assertEqual(sf_rules_en.create_outcome({"success": False}).detail,
+                         "SF request failed: unknown error")
+
+    def test_the_unit_and_company_words_of_sf_are_the_same_in_every_language(self):
+        """Protocol data: sent to SF, or compared with an address - never translated."""
+        for rules in (sf_rules_en, sf_rules):
+            [item] = rules.declaration_items([line()], sender_country="TW", receiver_country="TW")
+            self.assertEqual(item["unit"], "個")
+            self.assertEqual(rules._COMPANY_WORDS[0], "公司")
 
 
 class DeclarationItems(BaseCase):

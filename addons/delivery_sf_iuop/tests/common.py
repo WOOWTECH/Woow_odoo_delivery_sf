@@ -68,6 +68,9 @@ class SfCase(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         env = cls.env
+        # A Taiwan site: zh_TW next to English. These tests run without a user language, so what
+        # they read is what automatic booking shows there (see _sf_iuop_text_env).
+        env["res.lang"]._activate_lang("zh_TW")
         cls.fake = FakeSf()
         patcher = patch(CLIENT_PATH, cls.fake)
         patcher.start()

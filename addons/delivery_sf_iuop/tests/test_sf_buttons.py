@@ -72,7 +72,7 @@ class TestSfButtons(SfCase):
         form = self.env['stock.picking'].with_user(self.packer).get_view(
             self.env.ref('stock.view_picking_form').id, 'form')['arch']
         root = etree.fromstring(form)
-        sections = root.xpath("//page[@name='sf_iuop_shipping']/group[@string='順豐運單資訊']")
+        sections = root.xpath("//page[@name='sf_iuop_shipping']/group[@string='SF Waybill']")
         self.assertEqual(len(sections), 1)
         section = sections[0]
         self.assertTrue(section.xpath(".//field[@name='carrier_tracking_ref'][@readonly='1']"))

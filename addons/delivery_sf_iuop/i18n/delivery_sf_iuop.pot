@@ -1,0 +1,1456 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* delivery_sf_iuop
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"%(product)s: the quantity must be a positive whole number (now %(quantity)s)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "%(request)s failed (%(error)s)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid ""
+"%(request)s: SF answered with something that is not JSON (HTTP %(status)s)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "%s request"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"%s: a street address on a shipment to Japan must not contain a company suffix such as Co.Ltd (it disturbs customs clearance)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"%s: the English product name is missing (required for cross-border customs)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the contact name is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the country is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the country of origin is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the declared unit price is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the declared unit price must be above 0 (a gift has a value too)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the first-level region (state / province / county) is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the phone number is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the postal code is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the product weight is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the second-level region (city / district) is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "%s: the street address is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "(empty)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ". The tracking on this site is not updated in real time."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__001
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__001
+msgid "001 ID card"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__002
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__002
+msgid "002 Passport"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__009
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__009
+msgid "009 Taiwan company number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__016
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__016
+msgid "016 Korean personal customs clearance code (PCCC)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__017
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__017
+msgid "017 Korean company customs clearance code"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__029
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__029
+msgid "029 Indonesian ID card"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__034
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__034
+msgid "034 Indonesian tax number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__res_partner__sf_iuop_cert_type__100
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_cert_type__100
+msgid "100 Other document"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.report_delivery_custom_receiver
+msgid "<strong>Delivery Address:</strong>"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_aes_key
+msgid "AES Key"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_app_key
+msgid "APP Key"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_app_secret
+msgid "APP Secret (Production)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_sandbox_app_secret
+msgid "APP Secret (Sandbox)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Actual Delivery Address"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Actual Delivery Location"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_name
+msgid "Actual Receiver"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Actual Receiver of This Shipment"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_company
+msgid "Actual Receiving Company"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Back to order"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"Before booking, check the name, phone number, country, state / province, city / district, street address and postal code. Missing items are reported before booking; after booking a new waybill, check the SF label again."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_building
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_building
+msgid "Building Number (Korea)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Cancel SF Waybill"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Cancelled"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Cannot create the SF shipment for %s:"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Carrier / Shipping Method"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Check Before Booking"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Check the latest status on the SF website"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid ""
+"Choose an outgoing transfer that has an SF waybill number and is not cancelled."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"Choose the SF Express (IUOP) carrier on an outgoing transfer before booking an SF waybill."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_city
+msgid "City / District"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Coding"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_kind__company
+msgid "Company"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"Copy the SF waybill number above and paste it into the SF Taiwan website; SF may ask for the last four digits of the receiver's phone number or for you to sign in."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Copy the original delivery address and edit it"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Could not confirm that SF cancelled the shipment (its answer is unreadable). The waybill was kept; please check on the SF platform."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "Credentials"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Cross-Border Customs (depending on the destination)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_mode__custom
+msgid "Custom address for this transfer only"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_customer_code
+msgid "Customer Code"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_partner_form_sf_iuop
+msgid "Customs (cross-border receivers in Korea, Indonesia)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_cert_no
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_cert_no
+msgid "Customs ID Number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_cert_type
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_cert_type
+msgid "Customs ID Type"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_default_unit_weight
+msgid "Default Unit Weight (kg)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Delivery"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_product__sf_iuop_length
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_template__sf_iuop_length
+msgid ""
+"Dimensions of one boxed unit, in centimetres. SF validates the parcel size; when a product has none a default parcel is declared (never smaller than what is known)."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_hour
+msgid ""
+"Door pick-up: the time of day SF is asked to come. Today when there is still an hour to go, otherwise the next working day (Monday to Friday)."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Download the delivery slip (PDF)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_pickup_type__0
+msgid "Drop off at an SF point / arrange the courier yourself"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tax_payer
+msgid "Duties & Taxes Paid By"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Duties are set to be paid by the sender, but no monthly account number is set"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_ename
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_ename
+msgid "English Name for Customs"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_product__sf_iuop_ename
+#: model:ir.model.fields,help:delivery_sf_iuop.field_product_template__sf_iuop_ename
+msgid ""
+"English goods name declared to customs on cross-border SF shipments (e.g. 'Zigbee Gateway'). Required for shipments that leave the country; inside one country the product name is used when this is empty."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"First choose the delivery address of the transfer, or enter the custom address directly."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"First enter the products to ship and click Mark as Todo; an SF waybill cannot be booked for a draft or cancelled transfer."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_street2
+msgid "Floor / Building / Other Address Details"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_freight_payment
+msgid "Freight Paid By"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Freight is set to the sender's monthly account, but no monthly account number is set"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_type
+msgid "How SF collects the parcel."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "ICRM-XXXXXXXXXX"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_kind__person
+msgid "Individual"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Invoice URL"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_building
+msgid "Korean Building Number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_road
+msgid "Korean Road Name"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_partner_form_sf_iuop
+msgid "Korean address"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_partner__sf_iuop_building
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_users__sf_iuop_building
+msgid "Korean addresses: the building number (SF regionSixth)."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_partner__sf_iuop_road
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_users__sf_iuop_road
+msgid "Korean addresses: the road name (SF regionFifth)."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Label URL"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Last successful synchronisation (UTC):"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Latest status:"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "Local time of the event:"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_monthly_card
+msgid "Monthly Account"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Newest event first; times are in the local time zone given by SF."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"No SF carrier is selected on this transfer yet, so Order SF is not shown. Before you validate the transfer, choose SF Express or SF Express Standard Plus under Carrier / Shipping Method below, then fill in the SF receiver details; other carriers do not use the custom address in this section."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_tracking_result__empty
+msgid "No SF tracking yet"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Only inventory staff can synchronise SF tracking."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Open / Print SF Label"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Open the SF merchant platform (you may have to sign in)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Order SF"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"Order SF books the waybill; Validate completes the stock move. After booking, Order SF is hidden and Cancel SF Waybill is shown. To change the address, first cancel the SF waybill, make sure that succeeded, then change the address and book again."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_height
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_height
+msgid "Package Height (cm)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_length
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_length
+msgid "Package Length (cm)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_product__sf_iuop_width
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_product_template__sf_iuop_width
+msgid "Package Width (cm)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_hour
+msgid "Pick-up Time"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_timezone
+msgid "Pick-up Time Zone"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_type
+msgid "Pickup"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_zip
+msgid "Postal Code"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Preparing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Print Invoice"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "Print Label"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_product_template
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Product"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_product_code
+msgid "Product Code (abroad)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_domestic_product_code
+msgid "Product Code (inside one country)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Products in This Delivery"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__delivery_type
+msgid "Provider"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Quantity"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_country_id
+msgid "Receiver Country"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_country_code
+msgid "Receiver Country Code"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_cert_no
+msgid "Receiver Customs ID Number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_cert_type
+msgid "Receiver Customs ID Type"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_email
+msgid "Receiver Email"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_phone
+msgid "Receiver Phone"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_kind
+msgid "Receiver Type"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_freight_payment__receiver
+msgid "Receiver pays"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_tax_payer__receiver
+msgid "Receiver pays the duties"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid "Receiver:"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Receiver: a company delivery needs the actual receiving company"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to %s need an identity document type and number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to %s need the receiver's email"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Receiver: shipments to KR need an identity document type and number (Korean personal customs clearance code)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to KR need the building number (regionSixth)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Receiver: shipments to KR need the road name (regionFifth)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"Receiver: the actual delivery address is outside this carrier's countries / regions / postal codes; choose the right SF carrier"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Receiver: the street address (street / house number) is missing"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_partner__sf_iuop_road
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_res_users__sf_iuop_road
+msgid "Road Name (Korea)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Route Label"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_cancel_count
+msgid "SF Cancel Count"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF Customer Code is required for cancellation. Please configure it on the carrier."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_partner_form_sf_iuop
+msgid "SF Express"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:delivery.carrier,name:delivery_sf_iuop.carrier_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__delivery_type__sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "SF Express (IUOP)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP cancel failed: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP shipment cancelled: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP shipment failed for %(order)s: %(detail)s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF IUOP shipment failed: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_invoice_url
+msgid "SF Invoice URL"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_label_url
+msgid "SF Label URL"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_order_no
+msgid "SF Order No."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_mode
+msgid "SF Receiver Address Source"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_locked
+msgid "SF Receiver Details Locked"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_preview
+msgid "SF Receiver Details for This Shipment"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid "SF Shipments and Tracking"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Shipping"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Shipping Label"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_checked_at
+msgid "SF Tracking Checked On"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_events
+msgid "SF Tracking Events"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "SF Tracking History"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_result
+msgid "SF Tracking Result"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_updated_at
+msgid "SF Tracking Updated On"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_tracking_waybill
+msgid "SF Tracking Waybill"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Waybill"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "SF Waybill Number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF already holds an order numbered %(order)s, and its waybill %(waybill)s is recorded on %(other)s, so it was not given to %(picking)s."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF cancellation failed: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF carrier %(carrier)s is missing settings: %(settings)s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_pickup_type__1
+msgid "SF collects at the door"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"SF has not returned a label link yet; please check on the SF merchant platform."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF holds the order %(order)s but returned no waybill number (%(detail)s). Look it up in the SF portal by this order number and enter the waybill number by hand - do not create the order again."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_monthly_card
+msgid ""
+"SF monthly settlement card number: needed when freight or duties are paid by the sender on the monthly account."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "SF refused the access token request: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF refused the cancellation [%(code)s]: %(reason)s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF refused the order [%(code)s]: %(reason)s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF request failed: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_partner__sf_iuop_cert_type
+#: model:ir.model.fields,help:delivery_sf_iuop.field_res_users__sf_iuop_cert_type
+msgid ""
+"SF requires an identity document for cross-border receivers in Korea and Indonesia (Korea: the personal customs clearance code, PCCC)."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid ""
+"SF returned no label link (for instance when an order was recovered after a timeout): print the label from the SF portal."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "SF returned no waybill number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "SF shipment cancelled (no waybill assigned)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"SF tracking cannot be synchronised right now; please check the SF website. If an earlier record is shown, it may be out of date."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_tracking_result__ok
+msgid "SF tracking received"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "SF waybill number:"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tracking_sync
+msgid ""
+"SF's GTS_QUERY_TRACK is a supplement to its route notifications. Confirm your access and how to use it with SF first, then enable the supplementary synchronisation every 12 hours. Without it, customers can still look the parcel up on the SF website."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "SF's answer to the access token request holds no token"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_customer_code
+msgid ""
+"SF's customer code (looks like ICRM-XXXXXXXXXX); sent with every order."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_product_code
+msgid ""
+"SF's product for a cross-border shipment (see SF's appendix of international product codes): INT0008 (standard, parcel) for CN, JP, KR, SG, MY, TH, VN, ID, AU, KH, MM, MN; other destinations (e.g. HK, MO, PH) need INT0139 (standard plus, parcel) - use a second carrier limited to those countries. INT0014 (parcel) is the economy service."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_domestic_product_code
+msgid ""
+"SF's product for a shipment that stays in the sender's country. INT0005 is the one proven Taiwan to Taiwan; which products are open to the account is for SF to say."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.actions.server,name:delivery_sf_iuop.ir_cron_sf_iuop_tracking_ir_actions_server
+msgid "SF: Supplementary tracking refresh (opt-in carriers)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Sender"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_sender_id
+msgid "Sender Address"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_tax_payer__sender
+msgid "Sender pays the duties, on the monthly account"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_freight_payment__monthly
+msgid "Sender, on the monthly account"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__delivery_carrier__sf_iuop_freight_payment__cash
+msgid "Sender, paid at pick-up"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid ""
+"Sender: the %s must not contain an underscore '_' (it disturbs customs clearance)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Shipment created via SF IUOP"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking_tracking.py:0
+msgid "Shipped from the warehouse"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_delivery_carrier_form_sf_iuop
+msgid "Shipping"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_delivery_carrier
+msgid "Shipping Methods"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_state_id
+msgid "State / Province"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_street
+msgid "Street / House Number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_tracking_sf_iuop
+msgid "Synchronise SF Tracking"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,field_description:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tracking_sync
+msgid "Synchronise SF tracking (needs route query access)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid ""
+"The AES Key must be the 43-character key SF issued (it stands for 32 bytes)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_aes_key
+msgid ""
+"The AES key of the SF application; every IUOP message is encrypted with it."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_country_code
+msgid ""
+"The ISO country code in two chars. \n"
+"You can use this field for quick search."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"The SF receiver details of this transfer are locked; another address cannot be copied in."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"The actual SF receiver details of a done or cancelled transfer cannot be changed."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"The address can be filled in on a draft. Add the products to ship and click Mark as Todo above; only then is Order SF shown. Validate is a separate action that completes the stock move."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_stock_picking__sf_iuop_receiver_mode
+msgid ""
+"The custom address is used only for this SF shipment and the printed delivery slip; it never creates or changes a customer contact."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "The delivery has no goods to declare"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_pickup_timezone
+msgid "The sender's time zone, as SF names it, e.g. Asia/Taipei."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"The state / province of the actual SF delivery address does not belong to the selected country. Please choose again."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "The time set for the door pick-up is not valid: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "The time zone set for the door pick-up is not valid: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"There is a waybill number but no SF tracking to show yet; this does not mean that SF has collected the parcel. Please check the SF website for the latest status."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid ""
+"There is no SF waybill number yet; please wait for the shipment to be arranged. The number will appear here once it is created."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"These details are stored on this transfer only; no customer contact is created or changed. The original sales order, invoice and delivery address stay as they are; the SF label and the printed delivery slip use the actual receiver details below."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This asks SF to cancel the waybill; it does not cancel the transfer or restore the stock. Wait until SF confirms the cancellation before you change the address of an unfinished transfer and book again. Continue?"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"This delivery already has a tracking number (%s). Cancel the existing shipment first."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_tracking_status
+msgid "This delivery has been cancelled."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "This lists the delivered products; it is not the SF shipping label."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/stock_picking.py:0
+msgid ""
+"This transfer already has an SF waybill. First make sure SF has cancelled it, then change the receiver address or the carrier and book again."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This transfer has an SF waybill, or is done or cancelled, so the receiver details are locked. To change the address of a booked shipment, first make sure its cancellation succeeded, then book again and replace the label."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This transfer is cancelled, so Order SF and Validate are no longer available. If it still has an SF waybill, also click Cancel SF Waybill above to cancel the shipment; cancelling the transfer does not cancel it at SF."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid ""
+"This transfer is done, so Validate and Cancel are no longer shown and the receiver address is locked. To undo the stock move, use the return process as appropriate. When there is an SF waybill, Cancel SF Waybill above only deals with the waybill; it does not restore the stock."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/delivery_carrier.py:0
+msgid "Tracking Number"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_tracking_sf_iuop
+msgid "Tracking on the Customer Portal"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_tracking_result__unavailable
+msgid "Tracking temporarily unavailable, please check the SF website"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model,name:delivery_sf_iuop.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_tracking_sf_iuop
+msgid ""
+"Under My Account → Sales Orders, customers can see the waybill number, the actual delivery address, the delivery slip and the link to the official tracking page. SF must enable GTS_QUERY_TRACK before tracking can be synchronised."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Unit"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "Unknown error"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Unknown freight payment method: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "Unknown payer of the duties: %s"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields.selection,name:delivery_sf_iuop.selection__stock_picking__sf_iuop_receiver_mode__delivery
+msgid "Use the delivery address of this transfer"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_default_unit_weight
+msgid ""
+"Used for a product that has no weight. Left at 0, a product without weight stops the shipment and is named in the error instead."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid "View delivery details and tracking"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_delivery
+msgid "Warehouse status:"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.portal_sf_deliveries
+msgid ""
+"When an order ships in several parts, each delivery has its own delivery address and SF waybill number. Shipped from the warehouse does not mean that SF has collected the parcel or that the receiver has signed for it."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_sender_id
+msgid ""
+"Where parcels are sent from. Empty: the warehouse's address, then the company's."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.model.fields,help:delivery_sf_iuop.field_delivery_carrier__sf_iuop_tax_payer
+msgid "Who pays import duties and taxes on cross-border shipments."
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "access token request"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "address"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "company"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model_terms:ir.ui.view,arch_db:delivery_sf_iuop.view_picking_form_sf_iuop
+msgid "e.g. Mr. Chen (Neihu site)"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "name"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_client.py:0
+msgid "no reason given"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#. odoo-python
+#: code:addons/delivery_sf_iuop/models/sf_rules.py:0
+msgid "unknown error"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.module.module,shortdesc:base.module_delivery_sf_iuop
+msgid "SF Express (IUOP) Delivery"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.module.module,summary:base.module_delivery_sf_iuop
+msgid ""
+"Ship from Taiwan with SF Express through its IUOP international express API"
+msgstr ""
+
+#. module: delivery_sf_iuop
+#: model:ir.module.module,description:base.module_delivery_sf_iuop
+msgid ""
+"\n"
+"SF Express (IUOP) Delivery\n"
+"==========================\n"
+"\n"
+"A delivery method that books, cancels and tracks shipments with SF Express through the\n"
+"IUOP_CREATE_ORDER interface, for parcels sent from Taiwan to Taiwan and the regions SF serves.\n"
+"\n"
+"* Declares what the customer paid, per unit, in the order currency; weight in kg, size in cm.\n"
+"* Never invents data: anything SF would reject is listed in one message before anything is sent.\n"
+"* Freight and duties can be paid by the sender on the monthly account, or by the receiver.\n"
+"* A cancellation only counts when SF confirms it.\n"
+"* The SF credentials are visible to stock managers only; warehouse users still ship and cancel.\n"
+"* Per-delivery receiver details can be entered without creating a customer contact.\n"
+"* The receiver workspace is visible on outgoing drafts; delivery slips use the actual address.\n"
+"\n"
+"Independent of any other SF module: it depends on Odoo's own delivery modules only.\n"
+msgstr ""

@@ -5,7 +5,7 @@ import re
 import pytz
 from markupsafe import Markup
 
-from odoo import _, fields, models
+from odoo import fields, models
 from odoo.exceptions import UserError
 
 from . import sf_order, sf_rules
@@ -21,17 +21,17 @@ CREDENTIAL_GROUP = 'stock.group_stock_manager'
 TRACKING_URL = "https://htm.sf-express.com/tw/tc/dynamic_function/waybill/"
 
 PICKUP_TYPES = [
-    ('0', 'Drop off at an SF point / arrange the courier yourself (服務點自寄)'),
-    ('1', 'SF collects at the door (上門收件)'),
+    ('0', 'Drop off at an SF point / arrange the courier yourself'),
+    ('1', 'SF collects at the door'),
 ]
 FREIGHT_PAYMENTS = [
-    ('monthly', 'Sender, on the monthly account (寄付月結)'),
-    ('cash', 'Sender, paid at pick-up (寄付現結)'),
-    ('receiver', 'Receiver pays (到付)'),
+    ('monthly', 'Sender, on the monthly account'),
+    ('cash', 'Sender, paid at pick-up'),
+    ('receiver', 'Receiver pays'),
 ]
 TAX_PAYERS = [
-    ('sender', 'Sender, on the monthly account (寄方付)'),
-    ('receiver', 'Receiver (收方付)'),
+    ('sender', 'Sender pays the duties, on the monthly account'),
+    ('receiver', 'Receiver pays the duties'),
 ]
 
 
@@ -57,21 +57,22 @@ class DeliveryCarrier(models.Model):
              "on the monthly account.")
 
     sf_iuop_tracking_sync = fields.Boolean(
-        '同步順豐貨況（需開通路由查詢）', default=False,
-        help='順豐 GTS_QUERY_TRACK 為路由推送的補充查詢。請先向順豐確認權限及使用方式，'
-             '再啟用每 12 小時的補充同步；未開通時客戶仍可使用順豐官網查件。')
+        "Synchronise SF tracking (needs route query access)", default=False,
+        help="SF's GTS_QUERY_TRACK is a supplement to its route notifications. Confirm your access "
+             "and how to use it with SF first, then enable the supplementary synchronisation every "
+             "12 hours. Without it, customers can still look the parcel up on the SF website.")
 
     # --- settings -----------------------------------------------------------------------------
     sf_iuop_domestic_product_code = fields.Char(
         "Product Code (inside one country)", default='INT0005',
-        help="SF's product for a shipment that stays in the sender's country. INT0005 順豐特快 is the "
+        help="SF's product for a shipment that stays in the sender's country. INT0005 is the "
              "one proven Taiwan to Taiwan; which products are open to the account is for SF to say.")
     sf_iuop_product_code = fields.Char(
         "Product Code (abroad)", default='INT0008',
-        help="SF's product for a cross-border shipment (SF's appendix '國際件產品映射碼'): INT0008 "
-             "國際標快（包裹） for CN, JP, KR, SG, MY, TH, VN, ID, AU, KH, MM, MN; other destinations "
-             "(e.g. HK, MO, PH) need INT0139 國際標快+（包裹） - use a second carrier limited to those "
-             "countries. INT0014 國際特惠（包裹） is the economy service.")
+        help="SF's product for a cross-border shipment (see SF's appendix of international "
+             "product codes): INT0008 (standard, parcel) for CN, JP, KR, SG, MY, TH, VN, ID, AU, KH, "
+             "MM, MN; other destinations (e.g. HK, MO, PH) need INT0139 (standard plus, parcel) - use "
+             "a second carrier limited to those countries. INT0014 (parcel) is the economy service.")
     sf_iuop_pickup_type = fields.Selection(
         PICKUP_TYPES, string="Pickup", default='1', help="How SF collects the parcel.")
     sf_iuop_pickup_hour = fields.Float(
@@ -80,7 +81,7 @@ class DeliveryCarrier(models.Model):
              "to go, otherwise the next working day (Monday to Friday).")
     sf_iuop_pickup_timezone = fields.Char(
         "Pick-up Time Zone", default='Asia/Taipei',
-        help="The sender's time zone, as SF names it (appendix '時區聲明'), e.g. Asia/Taipei.")
+        help="The sender's time zone, as SF names it, e.g. Asia/Taipei.")
     sf_iuop_freight_payment = fields.Selection(
         FREIGHT_PAYMENTS, string="Freight Paid By", default='monthly')
     sf_iuop_tax_payer = fields.Selection(
@@ -116,6 +117,7 @@ class DeliveryCarrier(models.Model):
         # The credentials are readable by stock managers only, so the carrier is read with sudo;
         # the pickings stay in the caller's environment and keep their access rules.
         carrier = self.sudo()
+        _ = self._sf_iuop_text_env()._
         missing = carrier._sf_iuop_missing_settings()
         if missing:
             raise UserError(_("SF carrier %(carrier)s is missing settings: %(settings)s",
@@ -142,7 +144,7 @@ class DeliveryCarrier(models.Model):
 
             recovered = None
             try:
-                outcome = sf_rules.create_outcome(client.create_order(order))
+                outcome = sf_rules.create_outcome(client.create_order(order), _=_)
                 if outcome.status in ("duplicate", "no_waybill"):
                     # SF may already hold the order (e.g. an earlier attempt timed out)
                     recovered = carrier._sf_iuop_find_waybill(client, order_no)
@@ -189,18 +191,39 @@ class DeliveryCarrier(models.Model):
     # Credentials and the client
     # ------------------------------------------------------------------------------------------
 
+    def _sf_iuop_text_env(self):
+        """Environment in whose language booking and cancellation messages are written.
+
+        Normally the language of the user who books. A delivery can also be booked by code that
+        has no user language (scheduled actions, integrations); the message is then written in the
+        company's language, and never silently in English when the site has one other language
+        (zh_TW first when it has several). Only the text is switched: the order data sent to SF is
+        read in the caller's own environment, exactly as before.
+        """
+        if self.env.context.get('lang'):
+            return self.env
+        installed = [code for code, _name in self.env['res.lang'].get_installed()]
+        lang = (self.company_id or self.env.company).partner_id.lang
+        if lang not in installed or lang.startswith('en'):
+            local = [code for code in installed if not code.startswith('en')]
+            if len(local) == 1 or 'zh_TW' in local:
+                lang = local[0] if len(local) == 1 else 'zh_TW'
+        return self.with_context(lang=lang if lang in installed else 'en_US').env
+
     def _sf_iuop_app_secret(self):
         """The APP Secret of the environment in use: production or sandbox."""
         return self.sf_iuop_app_secret if self.prod_environment else self.sf_iuop_sandbox_app_secret
 
     def _sf_iuop_missing_settings(self):
         """Labels of the settings IUOP_CREATE_ORDER cannot work without."""
-        secret_label = "APP Secret (%s)" % ("Production" if self.prod_environment else "Sandbox")
+        _ = self._sf_iuop_text_env()._
+        secret_label = (_("APP Secret (Production)") if self.prod_environment
+                        else _("APP Secret (Sandbox)"))
         required = [
-            (self.sf_iuop_app_key, "APP Key"),
+            (self.sf_iuop_app_key, _("APP Key")),
             (self._sf_iuop_app_secret(), secret_label),
-            (self.sf_iuop_aes_key, "AES Key"),
-            (self.sf_iuop_customer_code, "Customer Code"),
+            (self.sf_iuop_aes_key, _("AES Key")),
+            (self.sf_iuop_customer_code, _("Customer Code")),
         ]
         return [label for value, label in required if not value]
 
@@ -208,7 +231,8 @@ class DeliveryCarrier(models.Model):
         try:
             return SfIuopClient(
                 app_key=self.sf_iuop_app_key, app_secret=self._sf_iuop_app_secret(),
-                aes_key=self.sf_iuop_aes_key, sandbox=not self.prod_environment)
+                aes_key=self.sf_iuop_aes_key, sandbox=not self.prod_environment,
+                translate=self._sf_iuop_text_env()._)
         except SfClientError as error:
             raise UserError(str(error)) from None
 
@@ -226,39 +250,44 @@ class DeliveryCarrier(models.Model):
     def _sf_iuop_build_order(self, picking):
         """``(order, problems)`` for one picking. Everything SF would reject is collected into
         ``problems`` (and ``order`` is None) so it can be reported before anything is sent."""
+        _ = self._sf_iuop_text_env()._
         sender = self._sf_iuop_sender(picking)
         sender_info = self._sf_iuop_party(sender, sender.commercial_partner_id.name, cargo_type=2)
         receiver_info = self._sf_iuop_receiver_info(picking)
         domestic = bool(sender_info["country"]) and sender_info["country"] == receiver_info["country"]
 
-        problems = (sf_rules.party_problems(sender_info, "寄件人")
-                    + sf_rules.party_problems(receiver_info, "收件人")
-                    + sf_rules.destination_problems(sender_info, receiver_info))
+        problems = (sf_rules.party_problems(sender_info, _("Sender"), _=_)
+                    + sf_rules.party_problems(receiver_info, _("Receiver"), _=_)
+                    + sf_rules.destination_problems(sender_info, receiver_info, _=_))
         if picking.sf_iuop_receiver_mode == 'custom':
             if not (picking.sf_iuop_receiver_street or '').strip() and not (
                     picking.sf_iuop_receiver_street2 or '').strip():
-                problems.append('收件人: 缺少詳細地址（街道／門牌）')
+                problems.append(
+                    _("Receiver: the street address (street / house number) is missing"))
             if picking.sf_iuop_receiver_kind == 'company' and not receiver_info['company'].strip():
-                problems.append('收件人: 公司收件必須填實際收件公司')
+                problems.append(
+                    _("Receiver: a company delivery needs the actual receiving company"))
             if ((self.country_ids and picking.sf_iuop_receiver_country_id not in self.country_ids)
                     or (self.state_ids and picking.sf_iuop_receiver_state_id not in self.state_ids)
                     or (self.zip_prefix_ids and not re.match(
                         '|'.join('^' + prefix for prefix in self.zip_prefix_ids.mapped('name')),
                         (picking.sf_iuop_receiver_zip or '').upper()))):
-                problems.append('收件人: 實際收件地址不符合本承運商的國家／地區／郵遞區號範圍，請選擇正確順豐承運商')
+                problems.append(
+                    _("Receiver: the actual delivery address is outside this carrier's countries / "
+                      "regions / postal codes; choose the right SF carrier"))
         lines = self._sf_iuop_declaration_lines(picking)
         items = self._sf_iuop_collect(
             problems, sf_rules.declaration_items, lines,
             sender_country=sender_info["country"], receiver_country=receiver_info["country"],
-            default_unit_weight_kg=self.sf_iuop_default_unit_weight) or []
+            default_unit_weight_kg=self.sf_iuop_default_unit_weight, _=_) or []
         parcel_size = self._sf_iuop_parcel_size(picking)
         monthly_card = self.sf_iuop_monthly_card
         pay_method, pay_month_card = self._sf_iuop_collect(
-            problems, sf_rules.iuop_payment, self.sf_iuop_freight_payment, monthly_card
+            problems, sf_rules.iuop_payment, self.sf_iuop_freight_payment, monthly_card, _=_
         ) or (None, None)
         tax_pay_method, tax_pay_month_card = self._sf_iuop_collect(
             problems, sf_rules.iuop_tax_payment, self.sf_iuop_tax_payer, monthly_card,
-            domestic=domestic) or (None, None)
+            domestic=domestic, _=_) or (None, None)
         pickup_time = None
         if self.sf_iuop_pickup_type == '1':
             pickup_time = self._sf_iuop_collect(problems, self._sf_iuop_pickup_time)
@@ -356,13 +385,16 @@ class DeliveryCarrier(models.Model):
 
     def _sf_iuop_pickup_time(self):
         """When SF is asked to collect at the door: 'yyyy-MM-dd HH:mm' in the pick-up time zone."""
+        _ = self._sf_iuop_text_env()._
         try:
             zone = pytz.timezone(self.sf_iuop_pickup_timezone or "")
         except pytz.UnknownTimeZoneError:
-            raise sf_rules.SfRuleError(["上門收件的時區設定不正確：%s" % (
-                self.sf_iuop_pickup_timezone or "（空白）")]) from None
+            raise sf_rules.SfRuleError([_(
+                "The time zone set for the door pick-up is not valid: %s",
+                self.sf_iuop_pickup_timezone or _("(empty)"))]) from None
         if not 0 <= self.sf_iuop_pickup_hour < 24:
-            raise sf_rules.SfRuleError(["上門收件的時間設定不正確：%s" % self.sf_iuop_pickup_hour])
+            raise sf_rules.SfRuleError([_(
+                "The time set for the door pick-up is not valid: %s", self.sf_iuop_pickup_hour)])
         now = pytz.utc.localize(fields.Datetime.now()).astimezone(zone).replace(tzinfo=None)
         return sf_rules.pickup_appointment(now, self.sf_iuop_pickup_hour)
 
@@ -450,6 +482,7 @@ class DeliveryCarrier(models.Model):
 
     def _sf_iuop_store_shipment(self, picking, order_no, outcome):
         """Keep what SF returned on the picking and tell the chatter."""
+        _ = self._sf_iuop_text_env()._
         parts = [Markup("<b>%s:</b> %s") % (_("Tracking Number"), outcome.waybill)]
         if outcome.route_label:
             parts.append(Markup("<b>%s:</b> %s") % (_("Route Label"), outcome.route_label))
@@ -474,6 +507,7 @@ class DeliveryCarrier(models.Model):
             _("Shipment created via SF IUOP"), Markup("<br/>").join(parts)))
 
     def _sf_iuop_cancel(self, picking):
+        _ = self._sf_iuop_text_env()._
         waybill_no = picking.carrier_tracking_ref
         if not waybill_no:
             # Nothing was recorded, so there is nothing to cancel
@@ -494,7 +528,7 @@ class DeliveryCarrier(models.Model):
             _logger.error("[SF IUOP] Cancel of %s failed: %s", order_no, reason)
             raise UserError(_("SF IUOP cancel failed: %s") % reason) from None
 
-        confirmed, detail = sf_rules.cancel_outcome(result)
+        confirmed, detail = sf_rules.cancel_outcome(result, _=_)
         if not confirmed:
             _logger.error("[SF IUOP] Cancel of %s not confirmed: %s", order_no, detail)
             raise UserError(detail)

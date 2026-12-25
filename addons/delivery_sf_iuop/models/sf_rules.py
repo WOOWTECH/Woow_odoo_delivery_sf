@@ -3,9 +3,18 @@
 
 Pure Python on purpose (no Odoo, no HTTP): the rules are tested in isolation and the Odoo
 layer only gathers record data and hands it over.
+
+Messages are English source text. The functions that produce messages take the translator as
+``_`` (the caller passes ``env._``, so the text is in that environment's language); without one
+they answer in English.
 """
 import datetime
 from collections import namedtuple
+
+
+def _source_text(source, *args, **kwargs):
+    """Stands in for ``env._`` when no translator is given: the English text, formatted."""
+    return source % (args or kwargs) if args or kwargs else source
 
 
 class SfRuleError(ValueError):
@@ -19,7 +28,8 @@ class SfRuleError(ValueError):
         super().__init__("; ".join(self.problems))
 
 
-def declaration_items(lines, *, sender_country, receiver_country, default_unit_weight_kg=0.0):
+def declaration_items(lines, *, sender_country, receiver_country, default_unit_weight_kg=0.0,
+                      _=_source_text):
     """Customs-declaration items for ``parcelInfoList`` from normalised product lines.
 
     SF's ``amount`` is the declared value of ONE unit; the line total is amount x quantity.
@@ -27,7 +37,7 @@ def declaration_items(lines, *, sender_country, receiver_country, default_unit_w
     the explicitly configured default weight and, for domestic shipments, the sender country.
     """
     if not lines:
-        raise SfRuleError(["出貨單沒有任何可申報的商品"])
+        raise SfRuleError([_("The delivery has no goods to declare")])
     items = []
     problems = []
     # two unknown countries are not "the same country"
@@ -39,18 +49,21 @@ def declaration_items(lines, *, sender_country, receiver_country, default_unit_w
         unit_weight = entry.get("unit_weight_kg") or default_unit_weight_kg
         quantity = entry["quantity"]
         if not (quantity > 0 and float(quantity).is_integer()):
-            problems.append("%s: 數量必須是正整數（目前 %s）" % (name, quantity))
+            problems.append(_(
+                "%(product)s: the quantity must be a positive whole number (now %(quantity)s)",
+                product=name, quantity=quantity))
         price = entry.get("unit_price")
         if price is None:
-            problems.append("%s: 缺少申報單價" % name)
+            problems.append(_("%s: the declared unit price is missing", name))
         elif price <= 0:
-            problems.append("%s: 申報單價必須大於 0（贈品也要填商品價值）" % name)
+            problems.append(_("%s: the declared unit price must be above 0 (a gift has a value too)", name))
         if not unit_weight:
-            problems.append("%s: 缺少商品重量" % name)
+            problems.append(_("%s: the product weight is missing", name))
         if not origin:
-            problems.append("%s: 缺少原產地" % name)
+            problems.append(_("%s: the country of origin is missing", name))
         if not ename:
-            problems.append("%s: 缺少英文品名（跨境申報必填）" % name)
+            problems.append(_(
+                "%s: the English product name is missing (required for cross-border customs)", name))
         if problems:
             continue
         item = {
@@ -89,7 +102,7 @@ CreateOutcome = namedtuple(
 DUPLICATE_ORDER_CODES = {"123052", "123198"}
 
 
-def create_outcome(result):
+def create_outcome(result, _=_source_text):
     """Interpret an IUOP_CREATE_ORDER answer (the client's wrapped result).
 
     ``status`` is one of: created (has a waybill), duplicate (SF already holds this
@@ -97,16 +110,17 @@ def create_outcome(result):
     no_waybill (accepted or unreadable, but no waybill to hand to the customer).
     """
     if not result.get("success"):
-        return CreateOutcome("failed", "順豐請求失敗: %s" % (
-            result.get("message") or result.get("code") or "未知錯誤"))
+        return CreateOutcome("failed", _(
+            "SF request failed: %s", result.get("message") or result.get("code") or _("unknown error")))
     business = result.get("data")
     if isinstance(business, dict) and business.get("success") is False:
         code = str(business.get("code", ""))
         return CreateOutcome("duplicate" if code in DUPLICATE_ORDER_CODES else "rejected",
-                             "順豐拒絕建單 [%s]: %s" % (code, business.get("msg", "")))
+                             _("SF refused the order [%(code)s]: %(reason)s",
+                               code=code, reason=business.get("msg", "")))
     inner = business.get("data") if isinstance(business, dict) else None
     if not isinstance(inner, dict) or not inner.get("sfWaybillNo"):
-        return CreateOutcome("no_waybill", "順豐沒有回傳運單號")
+        return CreateOutcome("no_waybill", _("SF returned no waybill number"))
     route = (inner.get("routeLabelInfoList") or [{}])[0]
     return CreateOutcome(
         "created", waybill=inner["sfWaybillNo"], label_url=inner.get("labelUrl"),
@@ -132,7 +146,7 @@ def find_waybill(payload):
     return None
 
 
-def cancel_outcome(result):
+def cancel_outcome(result, _=_source_text):
     """``(confirmed, detail)`` for an IUOP cancel response.
 
     The client wraps SF's decrypted business result in ``data``. Anything other than an
@@ -140,42 +154,46 @@ def cancel_outcome(result):
     not a cancellation, otherwise Odoo would forget a waybill SF still holds.
     """
     if not result.get("success"):
-        return False, "順豐取消失敗: %s" % (result.get("message") or result.get("code") or "未知錯誤")
+        return False, _("SF cancellation failed: %s",
+                        result.get("message") or result.get("code") or _("unknown error"))
     business = result.get("data")
     if not isinstance(business, dict) or "success" not in business:
-        return False, "無法確認順豐是否已取消（回應無法解讀），運單已保留，請至順豐平台確認"
+        return False, _(
+            "Could not confirm that SF cancelled the shipment (its answer is unreadable). The "
+            "waybill was kept; please check on the SF platform.")
     if business["success"] is not True:
-        return False, "順豐拒絕取消 [%s]: %s" % (business.get("code", ""), business.get("msg", ""))
+        return False, _("SF refused the cancellation [%(code)s]: %(reason)s",
+                        code=business.get("code", ""), reason=business.get("msg", ""))
     return True, ""
 
 
-def party_problems(party, role):
+def party_problems(party, role, _=_source_text):
     """Required sender/receiver data that is missing (SF rejects these orders anyway).
 
-    ``role`` is the label shown to the user, e.g. 收件人. The order of the checks is fixed.
+    ``role`` is the label shown to the user, e.g. Receiver. The order of the checks is fixed.
     """
     def present(key):
         return (party.get(key) or "").strip()
 
     problems = []
     if not present("contact"):
-        problems.append("%s: 缺少聯絡人" % role)
+        problems.append(_("%s: the contact name is missing", role))
     if not present("country"):
-        problems.append("%s: 缺少國家" % role)
+        problems.append(_("%s: the country is missing", role))
     if not present("address"):
-        problems.append("%s: 缺少詳細地址" % role)
+        problems.append(_("%s: the street address is missing", role))
     if not (present("phoneNo") or present("telNo")):
-        problems.append("%s: 缺少電話" % role)
+        problems.append(_("%s: the phone number is missing", role))
     if not present("postCode"):
-        problems.append("%s: 缺少郵遞區號" % role)
+        problems.append(_("%s: the postal code is missing", role))
     if not present("regionFirst"):
-        problems.append("%s: 缺少一級區劃（州／省／縣市）" % role)
+        problems.append(_("%s: the first-level region (state / province / county) is missing", role))
     if not present("regionSecond"):
-        problems.append("%s: 缺少二級區劃（城市／區）" % role)
+        problems.append(_("%s: the second-level region (city / district) is missing", role))
     return problems
 
 
-def iuop_payment(choice, monthly_card):
+def iuop_payment(choice, monthly_card, _=_source_text):
     """IUOP ``(payMethod, payMonthCard)`` for the freight.
 
     ``monthly``  sender pays on the monthly account: payMethod 1 with the card, which is mandatory;
@@ -187,14 +205,15 @@ def iuop_payment(choice, monthly_card):
         return "2", None
     if choice == "monthly":
         if not monthly_card:
-            raise SfRuleError(["運費設為「寄付月結」，但沒有設定月結卡號"])
+            raise SfRuleError([_(
+                "Freight is set to the sender's monthly account, but no monthly account number is set")])
         return "1", monthly_card
     if choice == "cash":
         return "1", None
-    raise SfRuleError(["不認得的運費付款方式: %s" % choice])
+    raise SfRuleError([_("Unknown freight payment method: %s", choice)])
 
 
-def iuop_tax_payment(payer, monthly_card, domestic=False):
+def iuop_tax_payment(payer, monthly_card, domestic=False, _=_source_text):
     """IUOP ``(taxPayMethod, taxPayMonthCard)`` for duties and taxes.
 
     ``sender`` pays on the monthly account, so a card is required (1) - and SF wants a DDP
@@ -205,11 +224,12 @@ def iuop_tax_payment(payer, monthly_card, domestic=False):
         return "2", None
     if payer == "sender":
         if not monthly_card:
-            raise SfRuleError(["關稅設為「寄方付」，但沒有設定月結卡號"])
+            raise SfRuleError([_(
+                "Duties are set to be paid by the sender, but no monthly account number is set")])
         return "1", monthly_card
     if payer == "receiver":
         return "2", None
-    raise SfRuleError(["不認得的關稅付款方：%s" % payer])
+    raise SfRuleError([_("Unknown payer of the duties: %s", payer)])
 
 
 DEFAULT_PARCEL_CM = (30.0, 20.0, 15.0)  # length, width, height used when sizes are unknown
@@ -259,7 +279,7 @@ CERTIFICATE_REQUIRED_COUNTRIES = frozenset({"ID", "TW", "KR"})
 _COMPANY_WORDS = ("公司", "co.ltd", "co., ltd", "co.,ltd", "co ltd")
 
 
-def destination_problems(sender, receiver):
+def destination_problems(sender, receiver, _=_source_text):
     """What SF requires for this route on top of the plain fields, as a list of problems.
 
     ``sender`` and ``receiver`` are the party dicts sent to SF (``email``, ``certType``,
@@ -272,24 +292,32 @@ def destination_problems(sender, receiver):
     country = present(receiver, "country")
     cross_border = country != present(sender, "country")
     if country in EMAIL_REQUIRED_COUNTRIES and not present(receiver, "email"):
-        problems.append("收件人: 寄往 %s 必須有收件人 Email" % country)
+        problems.append(_("Receiver: shipments to %s need the receiver's email", country))
     if cross_border and country in CERTIFICATE_REQUIRED_COUNTRIES and not (
             present(receiver, "certType") and present(receiver, "certCardNo")):
-        what = "（韓國個人清關編碼）" if country == "KR" else ""
-        problems.append("收件人: 寄往 %s 必須有證件類型與號碼%s" % (country, what))
+        if country == "KR":
+            problems.append(_("Receiver: shipments to KR need an identity document type and number "
+                              "(Korean personal customs clearance code)"))
+        else:
+            problems.append(_("Receiver: shipments to %s need an identity document type and number",
+                              country))
     if country == "KR":
         if not present(receiver, "regionFifth"):
-            problems.append("收件人: 寄往 KR 必須有道路名（regionFifth）")
+            problems.append(_("Receiver: shipments to KR need the road name (regionFifth)"))
         if not present(receiver, "regionSixth"):
-            problems.append("收件人: 寄往 KR 必須有建築編號（regionSixth）")
+            problems.append(_("Receiver: shipments to KR need the building number (regionSixth)"))
     if country == "JP" and cross_border:
-        for party, role in ((sender, "寄件人"), (receiver, "收件人")):
+        for party, role in ((sender, _("Sender")), (receiver, _("Receiver"))):
             address = present(party, "address").lower()
             if any(word in address for word in _COMPANY_WORDS):
-                problems.append("%s: 寄往日本的詳細地址不能含「公司」或 Co.Ltd（會影響清關）" % role)
-    for key, label in (("contact", "姓名"), ("company", "公司"), ("address", "地址")):
+                problems.append(_(
+                    "%s: a street address on a shipment to Japan must not contain a company "
+                    "suffix such as Co.Ltd (it disturbs customs clearance)", role))
+    for key, label in (
+            ("contact", _("name")), ("company", _("company")), ("address", _("address"))):
         if "_" in present(sender, key):
-            problems.append("寄件人: %s不能有底線「_」（會影響清關）" % label)
+            problems.append(_(
+                "Sender: the %s must not contain an underscore '_' (it disturbs customs clearance)", label))
     return problems
 
 
