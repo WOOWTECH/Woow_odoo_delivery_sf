@@ -25,29 +25,32 @@ class StockPicking(models.Model):
 
     # These values belong to ONE delivery. Never create/write a res.partner for them.
     sf_iuop_receiver_mode = fields.Selection([
-        ('delivery', '沿用送貨單的收貨地址'), ('custom', '本張送貨單自訂地址'),
-    ], string='順豐收件地址來源', default='delivery', required=True,
-        help='自訂地址只用於本張順豐出貨及送貨單列印，不會建立或修改客戶聯絡人。')
-    sf_iuop_receiver_name = fields.Char('實際收件人')
-    sf_iuop_receiver_phone = fields.Char('收件電話')
+        ('delivery', 'Use the delivery address of this transfer'), ('custom', 'Custom address for this transfer only'),
+    ], string='SF Receiver Address Source', default='delivery', required=True,
+        help="The custom address is used only for this SF shipment and the printed delivery slip; it "
+             "never creates or changes a customer contact.")
+    sf_iuop_receiver_name = fields.Char('Actual Receiver')
+    sf_iuop_receiver_phone = fields.Char('Receiver Phone')
     sf_iuop_receiver_kind = fields.Selection([
-        ('person', '個人收件'), ('company', '公司收件'),
-    ], string='收件身分', default='person', required=True)
-    sf_iuop_receiver_company = fields.Char('實際收件公司')
-    sf_iuop_receiver_country_id = fields.Many2one('res.country', string='收件國家')
-    sf_iuop_receiver_country_code = fields.Char(related='sf_iuop_receiver_country_id.code')
-    sf_iuop_receiver_state_id = fields.Many2one('res.country.state', string='縣市／州／省')
-    sf_iuop_receiver_city = fields.Char('城市／區')
-    sf_iuop_receiver_zip = fields.Char('郵遞區號')
-    sf_iuop_receiver_street = fields.Char('街道／門牌')
-    sf_iuop_receiver_street2 = fields.Char('樓層／棟別／其他地址')
-    sf_iuop_receiver_email = fields.Char('收件 Email')
-    sf_iuop_receiver_cert_type = fields.Selection(CERT_TYPES, string='收件人清關證件類型')
-    sf_iuop_receiver_cert_no = fields.Char('收件人清關證件號碼')
-    sf_iuop_receiver_road = fields.Char('韓國道路名稱')
-    sf_iuop_receiver_building = fields.Char('韓國建築號碼')
-    sf_iuop_receiver_locked = fields.Boolean(compute='_compute_sf_iuop_receiver_locked')
-    sf_iuop_receiver_preview = fields.Text('本次順豐收件資料', compute='_compute_sf_iuop_receiver_preview')
+        ('person', 'Individual'), ('company', 'Company'),
+    ], string='Receiver Type', default='person', required=True)
+    sf_iuop_receiver_company = fields.Char('Actual Receiving Company')
+    sf_iuop_receiver_country_id = fields.Many2one('res.country', string='Receiver Country')
+    sf_iuop_receiver_country_code = fields.Char(
+        'Receiver Country Code', related='sf_iuop_receiver_country_id.code')
+    sf_iuop_receiver_state_id = fields.Many2one('res.country.state', string='State / Province')
+    sf_iuop_receiver_city = fields.Char('City / District')
+    sf_iuop_receiver_zip = fields.Char('Postal Code')
+    sf_iuop_receiver_street = fields.Char('Street / House Number')
+    sf_iuop_receiver_street2 = fields.Char('Floor / Building / Other Address Details')
+    sf_iuop_receiver_email = fields.Char('Receiver Email')
+    sf_iuop_receiver_cert_type = fields.Selection(CERT_TYPES, string='Receiver Customs ID Type')
+    sf_iuop_receiver_cert_no = fields.Char('Receiver Customs ID Number')
+    sf_iuop_receiver_road = fields.Char('Korean Road Name')
+    sf_iuop_receiver_building = fields.Char('Korean Building Number')
+    sf_iuop_receiver_locked = fields.Boolean(
+        'SF Receiver Details Locked', compute='_compute_sf_iuop_receiver_locked')
+    sf_iuop_receiver_preview = fields.Text('SF Receiver Details for This Shipment', compute='_compute_sf_iuop_receiver_preview')
 
     @api.depends('state', 'delivery_type', 'carrier_tracking_ref', 'sf_iuop_order_no')
     def _compute_sf_iuop_receiver_locked(self):
@@ -87,7 +90,9 @@ class StockPicking(models.Model):
             if (picking.sf_iuop_receiver_mode == 'custom' and picking.sf_iuop_receiver_state_id
                     and picking.sf_iuop_receiver_country_id
                     and picking.sf_iuop_receiver_state_id.country_id != picking.sf_iuop_receiver_country_id):
-                raise ValidationError(_('順豐實際收件地址的縣市／州／省不屬於所選國家，請重新選擇。'))
+                raise ValidationError(_(
+                    "The state / province of the actual SF delivery address does not belong to "
+                    "the selected country. Please choose again."))
 
     def write(self, values):
         receiver_changes = set(RECEIVER_FIELDS).intersection(values)
@@ -105,17 +110,26 @@ class StockPicking(models.Model):
                         old = old.id
                     if (old or False) != (values[name] or False):
                         if booked:
-                            raise UserError(_('這張送貨單已有順豐運單。請先確認順豐取消成功，再修改收件地址或承運商並重新建單。'))
-                        raise UserError(_('已完成或已取消的送貨單，不能修改順豐實際收件資料。'))
+                            raise UserError(_(
+                                "This transfer already has an SF waybill. First make sure SF has "
+                                "cancelled it, then change the receiver address or the carrier "
+                                "and book again."))
+                        raise UserError(_(
+                            "The actual SF receiver details of a done or cancelled transfer "
+                            "cannot be changed."))
         return super().write(values)
 
     def action_sf_iuop_copy_receiver(self):
         self.ensure_one()
         if self.sf_iuop_receiver_locked:
-            raise UserError(_('本張送貨單的順豐收件資料已鎖定，不能帶入其他地址。'))
+            raise UserError(_(
+                "The SF receiver details of this transfer are locked; another address cannot be "
+                "copied in."))
         partner = self.partner_id
         if not partner:
-            raise UserError(_('請先選擇送貨單的收貨地址，或直接輸入本張單的自訂地址。'))
+            raise UserError(_(
+                "First choose the delivery address of the transfer, or enter the custom address "
+                "directly."))
         company = partner.commercial_partner_id
         self.write({
             'sf_iuop_receiver_mode': 'custom',
@@ -146,9 +160,13 @@ class StockPicking(models.Model):
         """Book explicitly; the address can be prepared while the delivery is still a draft."""
         for picking in self:
             if picking.delivery_type != 'sf_iuop' or picking.picking_type_code != 'outgoing':
-                raise UserError(_('請在出貨送貨單選擇 SF Express (IUOP) 承運商，再建立順豐運單。'))
+                raise UserError(_(
+                    "Choose the SF Express (IUOP) carrier on an outgoing transfer before booking "
+                    "an SF waybill."))
             if picking.state in ('draft', 'cancel'):
-                raise UserError(_('請先填寫出貨品項並按「標記為待辦」，草稿或取消的送貨單不能建立順豐運單。'))
+                raise UserError(_(
+                    "First enter the products to ship and click Mark as Todo; an SF waybill "
+                    "cannot be booked for a draft or cancelled transfer."))
             if picking.carrier_tracking_ref:
                 raise UserError(_("This delivery already has a tracking number (%s). "
                                   "Cancel the existing shipment first.") % picking.carrier_tracking_ref)

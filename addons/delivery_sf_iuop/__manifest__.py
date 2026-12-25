@@ -7,8 +7,7 @@ SF Express (IUOP) Delivery
 ==========================
 
 A delivery method that books, cancels and tracks shipments with SF Express through the
-IUOP_CREATE_ORDER interface (國際快遞業務場景接口), for parcels sent from Taiwan to Taiwan and the
-regions SF serves.
+IUOP_CREATE_ORDER interface, for parcels sent from Taiwan to Taiwan and the regions SF serves.
 
 * Declares what the customer paid, per unit, in the order currency; weight in kg, size in cm.
 * Never invents data: anything SF would reject is listed in one message before anything is sent.
@@ -23,7 +22,7 @@ Independent of any other SF module: it depends on Odoo's own delivery modules on
     'author': "WoowTech",
     'website': "https://woowtech.com",
     'category': 'Inventory/Delivery',
-    'version': '18.0.1.3.2',
+    'version': '18.0.1.3.3',
     'license': 'LGPL-3',
     'depends': ['stock_delivery', 'sale_stock'],
     'data': [

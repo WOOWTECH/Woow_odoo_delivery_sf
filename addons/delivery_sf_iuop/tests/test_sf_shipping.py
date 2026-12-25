@@ -2,7 +2,7 @@
 """Seam 2 - creating a shipment with ``delivery.carrier.sf_iuop_send_shipping``."""
 import inspect
 import traceback
-from unittest.mock import patch
+from unittest.mock import ANY, patch
 
 from freezegun import freeze_time
 
@@ -393,7 +393,7 @@ class TestCreateShipment(SfCase):
         picking = self.make_picking([(self.plug, 1)])
 
         with self.assertRaises(UserError) as caught:
-            self.carrier.sf_iuop_send_shipping(picking)
+            self.carrier.with_context(lang="en_US").sf_iuop_send_shipping(picking)
 
         message = str(caught.exception)
         for label in ("APP Key", "APP Secret (Production)", "AES Key", "Customer Code"):
@@ -403,7 +403,7 @@ class TestCreateShipment(SfCase):
         # the sandbox uses its own secret
         self.carrier.write({"prod_environment": False, "sf_iuop_sandbox_app_secret": False})
         with self.assertRaises(UserError) as caught:
-            self.carrier.sf_iuop_send_shipping(picking)
+            self.carrier.with_context(lang="en_US").sf_iuop_send_shipping(picking)
         self.assertIn("APP Secret (Sandbox)", str(caught.exception))
 
     def test_a_key_the_client_refuses_is_reported_and_nothing_is_sent(self):
@@ -423,7 +423,7 @@ class TestCreateShipment(SfCase):
 
         self.assertEqual(self.fake.client_kwargs, [dict(
             app_key="TEST-APP-KEY", app_secret="TEST-SANDBOX-SECRET", aes_key="TEST-AES-KEY",
-            sandbox=True)])
+            sandbox=True, translate=ANY)])
 
     # --- SF's answers ---------------------------------------------------------------------------
 

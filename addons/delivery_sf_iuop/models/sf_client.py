@@ -19,6 +19,9 @@ IV = the first 16 bytes of that key. The signature is the SHA-256 of the sorted
 Secrets: SF takes appKey and appSecret as URL parameters and ``requests`` quotes the URL in its
 errors, so a network error is re-raised as a bare ``SfClientError`` that names only the kind of
 failure and carries no context. Neither headers, bodies nor tokens are ever logged.
+
+The errors are English source text; ``translate`` (the caller passes ``env._``) puts them in the
+user's language.
 """
 import base64
 import hashlib
@@ -52,13 +55,19 @@ _TOKEN_LOCK = threading.Lock()
 PAD_BLOCK = 32          # SF pads to 32 bytes, not AES' own 16
 
 
+def _source_text(source, *args, **kwargs):
+    """Stands in for ``env._`` when no translator is given: the English text, formatted."""
+    return source % (args or kwargs) if args or kwargs else source
+
+
 class SfClientError(Exception):
     """The call could not be made or SF's answer could not be used (never carries a secret)."""
 
 
 class SfIuopClient:
     def __init__(self, app_key, app_secret, aes_key, sandbox=False, http=requests, clock=time.time,
-                 token_cache=None):
+                 token_cache=None, translate=_source_text):
+        self._ = translate
         self.app_key = app_key or ""
         self.app_secret = app_secret or ""
         self._aes_key_text = aes_key or ""
@@ -101,15 +110,17 @@ class SfIuopClient:
             if cached and cached[0] != stale and now < cached[1] - TOKEN_MARGIN:
                 return cached[0]
             reply = self._send(
-                self._http.get, "%s/openapi/api/token" % self.base_url, "access token request",
+                self._http.get, "%s/openapi/api/token" % self.base_url, self._("access token request"),
                 params={"appKey": self.app_key, "appSecret": self.app_secret}, timeout=30)
-            result = self._json(reply, "access token request")
+            result = self._json(reply, self._("access token request"))
             if str(result.get("apiResultCode")) != "0":
-                raise SfClientError("SF refused the access token request: %s" % self._mask(
-                    result.get("apiErrorMsg") or "no reason given"))
+                reason = result.get("apiErrorMsg") or self._("no reason given")
+                raise SfClientError(
+                    self._("SF refused the access token request: %s", self._mask(reason)))
             data = result.get("apiResultData") or {}
             if not data.get("accessToken"):
-                raise SfClientError("SF's answer to the access token request holds no token")
+                raise SfClientError(
+                    self._("SF's answer to the access token request holds no token"))
             self._tokens[key] = (data["accessToken"], now + float(data.get("expireIn") or 7200))
             return data["accessToken"]
 
@@ -139,7 +150,7 @@ class SfIuopClient:
         }
         _logger.info("[SF] %s", msg_type)
         reply = self._send(
-            self._http.post, "%s/openapi/api/dispatch" % self.base_url, "%s request" % msg_type,
+            self._http.post, "%s/openapi/api/dispatch" % self.base_url, self._("%s request", msg_type),
             headers=headers, data=encrypted, timeout=60)
         result = self._json(reply, msg_type)
         _logger.info("[SF] %s answered HTTP %s, apiResultCode %s",
@@ -160,7 +171,7 @@ class SfIuopClient:
                 "success": False,
                 "code": "UNKNOWN" if code in (None, "") else str(code),
                 "message": self._mask(result.get("apiErrorMsg") or result.get("message")
-                                      or "Unknown error"),
+                                      or self._("Unknown error")),
                 "data": result.get("apiResultData") or {},
             }
         encrypted = result.get("apiResultData")
@@ -181,16 +192,16 @@ class SfIuopClient:
         except requests.exceptions.RequestException as error:
             # not str(error), and no chaining: requests quotes the URL, and the token request
             # carries the appKey and appSecret in it
-            raise SfClientError("%s failed (%s)" % (what, type(error).__name__)) from None
+            raise SfClientError(self._(
+                "%(request)s failed (%(error)s)", request=what, error=type(error).__name__)) from None
 
-    @staticmethod
-    def _json(reply, what):
+    def _json(self, reply, what):
         try:
             return reply.json()
         except ValueError:
-            raise SfClientError(
-                "%s: SF answered with something that is not JSON (HTTP %s)" % (what, reply.status_code)
-            ) from None
+            raise SfClientError(self._(
+                "%(request)s: SF answered with something that is not JSON (HTTP %(status)s)",
+                request=what, status=reply.status_code)) from None
 
     def _mask(self, text):
         text = str(text)
@@ -201,15 +212,14 @@ class SfIuopClient:
 
     # ---- crypto -----------------------------------------------------------------------------
 
-    @staticmethod
-    def _decode_key(aes_key):
+    def _decode_key(self, aes_key):
         try:
             key = base64.b64decode(aes_key.rstrip("=") + "=")
         except ValueError:      # binascii.Error is a ValueError
             key = b""
         if len(key) != 32:
-            raise SfClientError(
-                "The AES Key must be the 43-character key SF issued (it stands for 32 bytes)")
+            raise SfClientError(self._(
+                "The AES Key must be the 43-character key SF issued (it stands for 32 bytes)"))
         return key
 
     def _cipher(self):

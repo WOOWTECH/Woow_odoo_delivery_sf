@@ -14,56 +14,56 @@
             <button name="print_return_label" position="after">
                 <button name="action_sf_iuop_book" string="Order SF" type="object" class="oe_highlight"
                         invisible="picking_type_code != 'outgoing' or delivery_type != 'sf_iuop' or carrier_tracking_ref or state in ('draft', 'cancel')"/>
-                <button name="cancel_shipment" string="取消順豐運單" type="object"
+                <button name="cancel_shipment" string="Cancel SF Waybill" type="object"
                         groups="stock.group_stock_user"
-                        confirm="這會向順豐申請取消本張運單，不會取消庫存送貨單或還原庫存。請等待順豐確認取消成功後，再修改未完成送貨單的地址及重新建單。確定繼續？"
+                        confirm="This asks SF to cancel the waybill; it does not cancel the transfer or restore the stock. Wait until SF confirms the cancellation before you change the address of an unfinished transfer and book again. Continue?"
                         invisible="picking_type_code != 'outgoing' or delivery_type != 'sf_iuop' or not carrier_tracking_ref"/>
             </button>
             <xpath expr="//notebook" position="inside">
-                <page name="sf_iuop_shipping" string="順豐出貨" invisible="picking_type_code != 'outgoing'">
+                <page name="sf_iuop_shipping" string="SF Shipping" invisible="picking_type_code != 'outgoing'">
                     <field name="sf_iuop_receiver_locked" invisible="1"/>
                     <field name="sf_iuop_receiver_country_code" invisible="1"/>
-                    <group string="順豐運單資訊" invisible="delivery_type != 'sf_iuop' or not carrier_tracking_ref">
-                        <field name="carrier_tracking_ref" string="順豐運單號" readonly="1"/>
-                        <field name="sf_iuop_label_url" string="順豐貨單資訊貼紙" widget="url" text="開啟／列印順豐面單" readonly="1" invisible="not sf_iuop_label_url"/>
-                        <div invisible="sf_iuop_label_url">順豐尚未回傳面單連結，請至順豐商家平台查詢。</div>
-                        <div><a href="https://icas.sf.global/#/?from=https%3A%2F%2Fiuop.sf.global%2F%23%2Flogining%3FredirectPath%3D%2Faduit-home-page&amp;sysCode=IUOP&amp;lang=zh-HK&amp;siteCountryCode=TW" target="_blank" rel="noopener noreferrer">開啟順豐商家平台（可能需要登入）</a></div>
+                    <group string="SF Waybill" invisible="delivery_type != 'sf_iuop' or not carrier_tracking_ref">
+                        <field name="carrier_tracking_ref" string="SF Waybill Number" readonly="1"/>
+                        <field name="sf_iuop_label_url" string="SF Shipping Label" widget="url" text="Open / Print SF Label" readonly="1" invisible="not sf_iuop_label_url"/>
+                        <div invisible="sf_iuop_label_url">SF has not returned a label link yet; please check on the SF merchant platform.</div>
+                        <div><a href="https://icas.sf.global/#/?from=https%3A%2F%2Fiuop.sf.global%2F%23%2Flogining%3FredirectPath%3D%2Faduit-home-page&amp;sysCode=IUOP&amp;lang=zh-HK&amp;siteCountryCode=TW" target="_blank" rel="noopener noreferrer">Open the SF merchant platform (you may have to sign in)</a></div>
                     </group>
                     <div class="alert alert-info" role="status" invisible="delivery_type == 'sf_iuop'">
-                        本張單尚未選擇順豐承運商，因此不會顯示 Order SF。請在完成庫存出貨前，於下方「承運商／運送方式」選擇 SF Express 或 SF Express 標快+，再填寫順豐收件資料；其他承運商不會使用本區的自訂地址。
+                        No SF carrier is selected on this transfer yet, so Order SF is not shown. Before you validate the transfer, choose SF Express or SF Express Standard Plus under Carrier / Shipping Method below, then fill in the SF receiver details; other carriers do not use the custom address in this section.
                     </div>
                     <div class="alert alert-info" role="status" invisible="state != 'done'">
-                        本張單已完成庫存出貨，因此不再顯示「核實／驗證」及「取消送貨單」，收件地址也已鎖定。若要撤銷庫存出貨，請依實際狀況走退貨流程。已有順豐單號時，上方「取消順豐運單」只處理物流運單，不會還原庫存。
+                        This transfer is done, so Validate and Cancel are no longer shown and the receiver address is locked. To undo the stock move, use the return process as appropriate. When there is an SF waybill, Cancel SF Waybill above only deals with the waybill; it does not restore the stock.
                     </div>
                     <div class="alert alert-info" role="status" invisible="state != 'cancel'">
-                        本張庫存送貨單已取消，不再提供 Order SF 或核實。若仍有順豐單號，請另按上方「取消順豐運單」確認物流取消；取消庫存單不代表順豐已取消。
+                        This transfer is cancelled, so Order SF and Validate are no longer available. If it still has an SF waybill, also click Cancel SF Waybill above to cancel the shipment; cancelling the transfer does not cancel it at SF.
                     </div>
                     <div class="alert alert-info" role="status" invisible="delivery_type != 'sf_iuop' or state in ('draft', 'done', 'cancel')">
-                        Order SF 是建立物流運單；核實／驗證是完成庫存出貨。建單後 Order SF 會隱藏，並顯示「取消順豐運單」。若需要改址，請先取消順豐運單，確認成功後再修改地址並重新建單。
+                        Order SF books the waybill; Validate completes the stock move. After booking, Order SF is hidden and Cancel SF Waybill is shown. To change the address, first cancel the SF waybill, make sure that succeeded, then change the address and book again.
                     </div>
                     <div class="alert alert-info" role="status" invisible="state != 'draft'">
-                        草稿可以填寫地址。請先加入出貨品項並按上方「標記為待辦」，之後才會顯示 Order SF；「核實／驗證」是完成庫存出貨的另一個動作。
+                        The address can be filled in on a draft. Add the products to ship and click Mark as Todo above; only then is Order SF shown. Validate is a separate action that completes the stock move.
                     </div>
                     <div class="alert alert-warning" role="status" invisible="not sf_iuop_receiver_locked">
-                        本張單已有順豐運單，或送貨作業已完成／取消，收件資料已鎖定。已建單改址須先確認物流取消成功，再重新建單並換貼新面單。
+                        This transfer has an SF waybill, or is done or cancelled, so the receiver details are locked. To change the address of a booked shipment, first make sure its cancellation succeeded, then book again and replace the label.
                     </div>
                     <group>
-                        <field name="carrier_id" string="承運商／運送方式" readonly="sf_iuop_receiver_locked" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="carrier_id" string="Carrier / Shipping Method" readonly="sf_iuop_receiver_locked" options="{'no_create': True, 'no_open': True}"/>
                         <field name="sf_iuop_receiver_mode" widget="radio" readonly="sf_iuop_receiver_locked"/>
                     </group>
                     <div class="mb-3" invisible="sf_iuop_receiver_mode != 'custom'">
-                        <p>以下資料只儲存在本張送貨單，不會新增或改寫客戶聯絡人。原銷售單、發票與原收貨地址保留；順豐面單與本張送貨單列印使用下列實際收件資料。</p>
-                        <button name="action_sf_iuop_copy_receiver" type="object" string="帶入原收貨地址再修改" class="btn-secondary" invisible="sf_iuop_receiver_locked"/>
+                        <p>These details are stored on this transfer only; no customer contact is created or changed. The original sales order, invoice and delivery address stay as they are; the SF label and the printed delivery slip use the actual receiver details below.</p>
+                        <button name="action_sf_iuop_copy_receiver" type="object" string="Copy the original delivery address and edit it" class="btn-secondary" invisible="sf_iuop_receiver_locked"/>
                     </div>
                     <group name="sf_iuop_custom_receiver" invisible="sf_iuop_receiver_mode != 'custom'">
-                        <group string="本次實際收件人">
-                            <field name="sf_iuop_receiver_name" readonly="sf_iuop_receiver_locked" placeholder="例如：陳先生（內湖案場）"/>
+                        <group string="Actual Receiver of This Shipment">
+                            <field name="sf_iuop_receiver_name" readonly="sf_iuop_receiver_locked" placeholder="e.g. Mr. Chen (Neihu site)"/>
                             <field name="sf_iuop_receiver_phone" readonly="sf_iuop_receiver_locked"/>
                             <field name="sf_iuop_receiver_kind" readonly="sf_iuop_receiver_locked"/>
                             <field name="sf_iuop_receiver_company" invisible="sf_iuop_receiver_kind != 'company'" readonly="sf_iuop_receiver_locked"/>
                             <field name="sf_iuop_receiver_email" widget="email" readonly="sf_iuop_receiver_locked"/>
                         </group>
-                        <group string="本次實際送達地點">
+                        <group string="Actual Delivery Location">
                             <field name="sf_iuop_receiver_country_id" readonly="sf_iuop_receiver_locked" options="{'no_create': True}"/>
                             <field name="sf_iuop_receiver_state_id" domain="[('country_id', '=', sf_iuop_receiver_country_id)]" readonly="sf_iuop_receiver_locked" options="{'no_create': True}"/>
                             <field name="sf_iuop_receiver_city" readonly="sf_iuop_receiver_locked"/>
@@ -71,17 +71,17 @@
                             <field name="sf_iuop_receiver_street2" readonly="sf_iuop_receiver_locked"/>
                             <field name="sf_iuop_receiver_zip" readonly="sf_iuop_receiver_locked"/>
                         </group>
-                        <group string="跨境清關（依目的地填寫）" invisible="sf_iuop_receiver_country_code not in ('KR', 'ID')">
+                        <group string="Cross-Border Customs (depending on the destination)" invisible="sf_iuop_receiver_country_code not in ('KR', 'ID')">
                             <field name="sf_iuop_receiver_cert_type" readonly="sf_iuop_receiver_locked"/>
                             <field name="sf_iuop_receiver_cert_no" readonly="sf_iuop_receiver_locked"/>
                             <field name="sf_iuop_receiver_road" readonly="sf_iuop_receiver_locked" invisible="sf_iuop_receiver_country_code != 'KR'"/>
                             <field name="sf_iuop_receiver_building" readonly="sf_iuop_receiver_locked" invisible="sf_iuop_receiver_country_code != 'KR'"/>
                         </group>
                     </group>
-                    <group string="建單前核對">
+                    <group string="Check Before Booking">
                         <field name="sf_iuop_receiver_preview" nolabel="1" readonly="1"/>
                     </group>
-                    <p class="text-muted">建單前請核對姓名、電話、國家、縣市／省、城市／區、詳細地址與郵遞區號。缺項會在建單前提示；建立新運單後，請再次核對順豐面單。</p>
+                    <p class="text-muted">Before booking, check the name, phone number, country, state / province, city / district, street address and postal code. Missing items are reported before booking; after booking a new waybill, check the SF label again.</p>
                 </page>
             </xpath>
         </field>

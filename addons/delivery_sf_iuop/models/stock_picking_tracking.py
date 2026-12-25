@@ -15,14 +15,14 @@ STAFF = 'stock.group_stock_user'
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
-    sf_iuop_tracking_events = fields.Json(copy=False, readonly=True, groups=STAFF)
-    sf_iuop_tracking_waybill = fields.Char(copy=False, readonly=True, groups=STAFF)
-    sf_iuop_tracking_checked_at = fields.Datetime('順豐貨況查詢時間', copy=False, readonly=True, groups=STAFF)
-    sf_iuop_tracking_updated_at = fields.Datetime('順豐貨況成功更新時間', copy=False, readonly=True, groups=STAFF)
+    sf_iuop_tracking_events = fields.Json('SF Tracking Events', copy=False, readonly=True, groups=STAFF)
+    sf_iuop_tracking_waybill = fields.Char('SF Tracking Waybill', copy=False, readonly=True, groups=STAFF)
+    sf_iuop_tracking_checked_at = fields.Datetime('SF Tracking Checked On', copy=False, readonly=True, groups=STAFF)
+    sf_iuop_tracking_updated_at = fields.Datetime('SF Tracking Updated On', copy=False, readonly=True, groups=STAFF)
     sf_iuop_tracking_result = fields.Selection([
-        ('ok', '已取得順豐貨況'), ('empty', '順豐尚無貨況'),
-        ('unavailable', '暫時無法取得貨況，請至順豐官網查詢'),
-    ], string='順豐貨況同步結果', copy=False, readonly=True, groups=STAFF)
+        ('ok', 'SF tracking received'), ('empty', 'No SF tracking yet'),
+        ('unavailable', 'Tracking temporarily unavailable, please check the SF website'),
+    ], string='SF Tracking Result', copy=False, readonly=True, groups=STAFF)
 
     def write(self, values):
         # Prevent an old parcel's events from surviving a replacement/cancellation.
@@ -45,12 +45,13 @@ class StockPicking(models.Model):
 
     def action_sf_iuop_refresh_tracking(self):
         if not self.env.user.has_group(STAFF):
-            raise AccessError(_('只有庫存人員可以同步順豐貨況。'))
+            raise AccessError(_("Only inventory staff can synchronise SF tracking."))
         self.check_access('write')
         for picking in self:
             if (picking.delivery_type != 'sf_iuop' or picking.picking_type_code != 'outgoing'
                     or picking.state == 'cancel' or not picking.carrier_tracking_ref):
-                raise UserError(_('請選擇已有順豐單號且未取消的出貨單。'))
+                raise UserError(_(
+                    "Choose an outgoing transfer that has an SF waybill number and is not cancelled."))
             picking._sf_iuop_refresh_tracking()
         return True
 
@@ -113,8 +114,8 @@ class StockPicking(models.Model):
         events = (picking.sf_iuop_tracking_events or []) if (
             picking.sf_iuop_tracking_waybill == picking.carrier_tracking_ref
             and picking.state != 'cancel') else []
-        warehouse = (_('已取消') if picking.state == 'cancel' else
-                     _('倉庫已出貨') if picking.state == 'done' else _('備貨中'))
+        warehouse = (_('Cancelled') if picking.state == 'cancel' else
+                     _('Shipped from the warehouse') if picking.state == 'done' else _('Preparing'))
         return {
             'name': picking.name, 'warehouse_status': warehouse,
             'cancelled': picking.state == 'cancel',
